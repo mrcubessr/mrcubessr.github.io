@@ -144,6 +144,50 @@
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
+  /* ===== A4 题纸模式（v2.3.2） ===== */
+  .print-setup {
+    display: flex; gap: 14px; justify-content: center; align-items: center;
+    flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .print-setup label { font-size: 13px; color: var(--fg-2); display: inline-flex; align-items: center; gap: 6px; }
+  .print-setup select, .print-setup input {
+    font-family: inherit; font-size: 13px; padding: 5px 8px;
+    border: 1px solid var(--line, rgba(120,140,170,.35));
+    background: var(--surface); color: var(--fg);
+  }
+  .print-setup input { width: 84px; }
+  .print-summary { text-align: center; font-size: 13px; color: var(--fg-2); margin-bottom: 16px; }
+  /* A4 题纸标签下隐藏旧版通用工具条，避免两组「出题 / 打印」按钮并存 */
+  body.assoc-print-tab .toolbar { display: none; }
+
+  /* 屏幕预览按 A4 实际尺寸画纸，打印时去掉纸张外壳 */
+  .print-page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 20px;
+    padding: 14mm 16mm; box-sizing: border-box;
+    background: #fff; color: #111;
+    box-shadow: 0 3px 18px rgba(0,0,0,.16);
+    display: flex; flex-direction: column;
+  }
+  .print-page__head { border-bottom: 2px solid #111; padding-bottom: 6px; }
+  .print-page__title { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: bold; }
+  .print-page__meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; margin-top: 8px; color: #333; }
+  .print-items {
+    flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly;
+    padding: 8mm 0;
+  }
+  .print-item {
+    display: flex; align-items: baseline; gap: 16px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 14px; letter-spacing: 2px; line-height: 1.2;
+  }
+  .print-page.is-few .print-item { font-size: 17px; letter-spacing: 3px; }
+  .print-num { min-width: 32px; color: #333; font-size: 12px; }
+  .print-codes { white-space: pre; }
+  .print-page__foot {
+    border-top: 1px solid #999; padding-top: 5px;
+    font-size: 10px; color: #555; display: flex; justify-content: space-between;
+  }
+
   @media print {
     @page { size: A4 portrait; margin: 15mm 12mm; }
     body { background: white; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -162,6 +206,17 @@
     .groups-grid { gap: 10px; }
     .group-box-header { background: var(--brand-strong) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .group-box-letters span { font-size: 14px; }
+    /* A4 题纸：沿用 @page 的 15mm 上下边距，每张 .print-page 强制另起一页 */
+    .header, .print-setup, .print-summary, .site-footer, [data-site-nav], .tabs { display: none !important; }
+    body { padding: 0 !important; }
+    .paper { padding: 0 !important; box-shadow: none !important; }
+    .print-page {
+      width: auto; min-height: 0; margin: 0; padding: 0;
+      box-shadow: none; background: #fff !important; color: #111 !important;
+      break-after: page; page-break-after: always;
+    }
+    .print-page:last-child { break-after: auto; page-break-after: auto; }
+    .print-items { min-height: 215mm; padding: 0; }
   }
 
   /* 移动端适配 */
@@ -178,6 +233,13 @@
     .group-box-letters span { font-size: 13px; }
     .group-box-header { font-size: 12px; }
     .btn-group-row { flex-wrap: wrap; }
+    /* 题纸屏幕预览在手机上缩成栏宽；打印样式不受此媒体查询影响 */
+    .print-setup { gap: 8px; }
+    .print-page { width: 100%; min-height: 0; padding: 14px; margin-bottom: 12px; }
+    .print-items { min-height: 0; padding: 8px 0; gap: 8px; }
+    .print-item, .print-page.is-few .print-item { font-size: 13px; letter-spacing: 1px; gap: 10px; }
+    .print-page__title { font-size: 13px; }
+    .print-page__meta { gap: 8px; font-size: 10px; }
   }
 
   </style>
@@ -198,6 +260,7 @@
   <div class="tabs">
     <button class="tab active" onclick="switchTab('quiz')">📝 练习题模式</button>
     <button class="tab" onclick="switchTab('groups')">🎯 字母组模式</button>
+    <button class="tab" onclick="switchTab('print')">📄 A4 题纸生成</button>
   </div>
 
   <div class="toolbar">
@@ -232,6 +295,26 @@
       <div class="btn-group-row">
         <button class="btn btn--secondary" onclick="generateGroups()">🔄 换一组</button>
       </div>
+    </div>
+
+    <!-- A4 题纸模式：每题由 N 组联想词字母码组成，按页分组，直接打印 -->
+    <div class="tab-content" id="tab-print">
+      <div class="print-setup" id="printSetup">
+        <label>每页题数
+          <select id="printPerPage"><option value="20" selected>20 题</option><option value="10">10 题</option></select>
+        </label>
+        <label>总题数 <input id="printTotal" type="number" min="1" max="500" step="1" value="100"></label>
+        <label>每题组数
+          <select id="printGroups">
+            <option value="3">3 组</option><option value="4">4 组</option>
+            <option value="5" selected>5 组</option><option value="6">6 组</option>
+          </select>
+        </label>
+        <button class="btn btn--primary" id="printGen" type="button">🎲 生成题纸</button>
+        <button class="btn btn--secondary" id="printDo" type="button">🖨️ 打印题纸</button>
+      </div>
+      <div class="print-summary" id="printSummary"></div>
+      <div id="printPages"></div>
     </div>
 
   </div>
@@ -399,6 +482,84 @@ function generateGroups() {
   document.getElementById('stats').textContent = `字母组模式 · 20组×6个 · 共 ${CODES.length} 个联想词可选`;
 }
 
+// ===== A4 题纸模式：每题 N 组字母码，题内不重复、首字母尽量不同 =====
+function pickCodes(n) {
+  var pool = shuffle(CODES);
+  var buckets = {};
+  pool.forEach(function (c) { (buckets[c[0]] || (buckets[c[0]] = [])).push(c); });
+  var letters = shuffle(Object.keys(buckets));
+  var picked = [], used = {};
+  /* 先按首字母分桶各取一个（例：AH CW BR TX WD），避免同一字母扎堆 */
+  for (var i = 0; i < letters.length && picked.length < n; i++) {
+    var arr = buckets[letters[i]];
+    if (arr && arr.length) {
+      var c = arr.pop();
+      if (!used[c]) { used[c] = 1; picked.push(c); }
+    }
+  }
+  /* 极端情况下桶不够再从余池补齐，保证码本身绝不重复 */
+  for (var j = 0; j < pool.length && picked.length < n; j++) {
+    if (!used[pool[j]]) { used[pool[j]] = 1; picked.push(pool[j]); }
+  }
+  return shuffle(picked);
+}
+
+function savePrintCfg(per, total, groups) {
+  try { localStorage.setItem('assoc_print_cfg', JSON.stringify({ per: per, total: total, groups: groups })); } catch (e) {}
+}
+
+function generatePrint() {
+  var perEl = document.getElementById('printPerPage');
+  var totalEl = document.getElementById('printTotal');
+  var groupsEl = document.getElementById('printGroups');
+  var per = parseInt(perEl.value, 10) || 20;
+  var total = parseInt(totalEl.value, 10);
+  var groups = parseInt(groupsEl.value, 10) || 5;
+  if (!isFinite(total) || total < 1) total = 100;
+  total = Math.min(500, Math.max(1, total));
+  totalEl.value = total;
+  savePrintCfg(per, total, groups);
+
+  var pages = Math.ceil(total / per);
+  var out = [], no = 1;
+  for (var p = 0; p < pages; p++) {
+    var count = Math.min(per, total - p * per);
+    var items = '';
+    for (var k = 0; k < count; k++) {
+      var codes = pickCodes(groups);
+      items += '<div class="print-item"><span class="print-num">' + (no++) + '.</span>' +
+        '<span class="print-codes">' + codes.join('    ') + '</span></div>';
+    }
+    out.push('<section class="print-page' + (per === 10 ? ' is-few' : '') + '">' +
+      '<div class="print-page__head">' +
+        '<div class="print-page__title"><span>三盲联想词 · 字母题纸</span><span>第 ' + (p + 1) + ' / ' + pages + ' 页</span></div>' +
+        '<div class="print-page__meta"><span>姓名：________________</span><span>日期：____________</span>' +
+        '<span>用时：__________</span><span>得分：__________</span></div>' +
+      '</div>' +
+      '<div class="print-items">' + items + '</div>' +
+      '<div class="print-page__foot"><span>根据字母写出对应联想词</span>' +
+        '<span>共 ' + total + ' 题 · 每题 ' + groups + ' 组</span></div>' +
+      '</section>');
+  }
+  document.getElementById('printPages').innerHTML = out.join('');
+  document.getElementById('printSummary').textContent =
+    '已生成 ' + total + ' 题 / ' + pages + ' 页 · 每题 ' + groups + ' 组 · 每页 ' + per + ' 题（打印时按 A4 自动分页）';
+  var statsEl = document.getElementById('stats');
+  if (statsEl && document.body.classList.contains('assoc-print-tab')) {
+    statsEl.textContent = 'A4 题纸模式 · ' + total + ' 题 / ' + pages + ' 页 · 共 ' + CODES.length + ' 个联想词可选';
+  }
+}
+
+function restorePrintCfg() {
+  try {
+    var s = JSON.parse(localStorage.getItem('assoc_print_cfg') || 'null');
+    if (!s) return;
+    if (s.per === 10 || s.per === 20) document.getElementById('printPerPage').value = String(s.per);
+    if (isFinite(s.total) && s.total > 0 && s.total <= 500) document.getElementById('printTotal').value = String(s.total);
+    if (s.groups >= 3 && s.groups <= 6) document.getElementById('printGroups').value = String(s.groups);
+  } catch (e) {}
+}
+
 // ===== 切换标签 =====
 function switchTab(tab) {
   /* 注意：按钮类名是 .tab（不是 .tab-btn），写错会导致查不到元素、
@@ -409,6 +570,14 @@ function switchTab(tab) {
   var pane = document.getElementById(`tab-${tab}`);
   if (btn) btn.classList.add('active');
   if (pane) pane.classList.add('active');
+  document.body.classList.toggle('assoc-print-tab', tab === 'print');
+  if (tab === 'print') {
+    var st = document.getElementById('stats');
+    var sum = document.getElementById('printSummary');
+    if (st && sum && sum.textContent) {
+      st.textContent = sum.textContent.replace('已生成 ', 'A4 题纸模式 · ');
+    }
+  }
 }
 
 function printPaper() { window.print(); }
@@ -416,6 +585,10 @@ function printPaper() { window.print(); }
 // 初始化
 generate();
 generateGroups();
+restorePrintCfg();
+generatePrint();
+document.getElementById('printGen').addEventListener('click', generatePrint);
+document.getElementById('printDo').addEventListener('click', function () { window.print(); });
 </script>
 <script src="/assets/js/site-nav.js"></script>
 <footer class="site-footer">
