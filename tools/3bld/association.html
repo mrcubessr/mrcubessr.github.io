@@ -176,12 +176,16 @@
     padding: 8mm 0;
   }
   .print-item {
-    display: flex; align-items: baseline; gap: 16px;
+    /* 整块居中：题目内容（序号 + 字母码）作为一组水平居中，
+       序号列定宽右对齐 → 各行字母码起点仍然对齐 */
+    display: flex; align-items: baseline; justify-content: center; gap: 14px;
+    width: 100%; max-width: 140mm; margin: 0 auto;
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 14px; letter-spacing: 2px; line-height: 1.2;
+    font-size: 21px; letter-spacing: 2px; line-height: 1.35;
   }
-  .print-page.is-few .print-item { font-size: 17px; letter-spacing: 3px; }
-  .print-num { min-width: 32px; color: #333; font-size: 12px; }
+  .print-page.is-few .print-item { font-size: 27px; letter-spacing: 2px; max-width: 168mm; }
+  .print-num { flex: 0 0 38px; text-align: right; color: #333; font-size: 16px; }
+  .print-page.is-few .print-num { flex-basis: 46px; font-size: 20px; }
   .print-codes { white-space: pre; }
   .print-page__foot {
     border-top: 1px solid #999; padding-top: 5px;
@@ -216,7 +220,13 @@
       break-after: page; page-break-after: always;
     }
     .print-page:last-child { break-after: auto; page-break-after: auto; }
-    .print-items { min-height: 215mm; padding: 0; }
+    /* 打印时 .print-page 高度跟随内容，min-height 撑满整张纸（267mm 版心 − 页眉 13.5 − 页脚 5.3） */
+    .print-items { min-height: 244mm; padding: 0; justify-content: space-evenly; }
+    /* 打印时再放大一档，保证出纸字大、居中，不用再缩 */
+    .print-item { font-size: 21px; max-width: 140mm; margin-left: auto; margin-right: auto; }
+    .print-page.is-few .print-item { font-size: 27px; max-width: 168mm; }
+    .print-page__title { font-size: 16px; }
+    .print-page__meta { font-size: 12px; }
   }
 
   /* 移动端适配 */
@@ -237,7 +247,10 @@
     .print-setup { gap: 8px; }
     .print-page { width: 100%; min-height: 0; padding: 14px; margin-bottom: 12px; }
     .print-items { min-height: 0; padding: 8px 0; gap: 8px; }
-    .print-item, .print-page.is-few .print-item { font-size: 13px; letter-spacing: 1px; gap: 10px; }
+    .print-item, .print-page.is-few .print-item {
+      font-size: 15px; letter-spacing: 1px; gap: 10px; max-width: none;
+    }
+    .print-num, .print-page.is-few .print-num { flex-basis: 26px; font-size: 13px; }
     .print-page__title { font-size: 13px; }
     .print-page__meta { gap: 8px; font-size: 10px; }
   }
