@@ -333,9 +333,12 @@
   </div>
 </div>
 
+<script src="/tools/srs/data/assoc-words.js"></script>
 <script>
 // ========== 联想词数据库 ==========
-const WORDS = {
+/* 词库唯一源：/tools/srs/data/assoc-words.js（552 条，含 I / O 两组 46 条）。
+   下面这张内联表只是早期快照（474 条，缺 I/O 码），仅作脚本加载失败时的兜底。 */
+const WORDS_BUILTIN = {
   AB:'阿波罗',AC:'鹌鹑蛋',AD:'AD钙奶',AE:'阿尔卑斯糖',AF:'埃弗尔铁塔',
   AG:'阿哥',AH:'暗黑',AJ:'埃及',AK:'AK47',AL:'阿拉伯',
   AM:'阿妹',AN:'安妮',AP:'阿飘',AQ:'安全带',AR:'矮人',
@@ -440,7 +443,37 @@ const WORDS = {
   ZY:'庄园',ZZ:'ZZ'
 };
 
-const CODES = Object.keys(WORDS).filter(k => k[0] !== k[1]);
+const WORDS = (function () {
+  var out = {};
+  try {
+    if (window.SRS_ASSOC && window.SRS_ASSOC.length) {
+      window.SRS_ASSOC.forEach(function (x) { if (x && x.c) out[x.c] = x.w; });
+    }
+  } catch (e) {}
+  Object.keys(WORDS_BUILTIN).forEach(function (k) { if (!out[k]) out[k] = WORDS_BUILTIN[k]; });
+  return out;
+})();
+
+/* 棱块字母表（与 tools/edge-trainer 完全同源，勿各自维护）：
+   12 条棱 × 2 个字母。同一条棱上的两个字母是同一块的两面，
+   不可能互为下一个目标，所以「同棱内组合」是无效编码对。
+   ⚠️ 用户点名要剔除的 EF / GH / OP / KL 全部属于这一类。 */
+const EDGE_LETTERS = {
+  'UR': 'GH', 'UF': 'AB', 'UL': 'CD', 'UB': 'EF',
+  'DR': 'OP', 'DF': 'IJ', 'DL': 'KL', 'DB': 'MN',
+  'FR': 'QR', 'FL': 'ST', 'BL': 'WX', 'BR': 'YZ'
+};
+const SAME_EDGE_PAIR = (function () {
+  var s = {};
+  Object.keys(EDGE_LETTERS).forEach(function (k) {
+    var a = EDGE_LETTERS[k][0], b = EDGE_LETTERS[k][1];
+    s[a + b] = 1;
+    s[b + a] = 1;
+  });
+  return s;   // AB BA CD DC EF FE GH HG IJ JI KL LK MN NM OP PO QR RQ ST TS WX XW YZ ZY
+})();
+
+const CODES = Object.keys(WORDS).filter(k => k[0] !== k[1] && !SAME_EDGE_PAIR[k]);
 
 function shuffle(arr) {
   const a = [...arr];
