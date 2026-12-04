@@ -649,6 +649,16 @@
   /* 三盲解法面板的显隐：默认“计时后才显示”（复盘用），也可在参数里设为“立即显示”。
      showAfter=true 时：仅在计时完成（state=confirm）后显示；立即显示时随时可见。 */
   function updateBldReveal() {
+    applyBldReveal();
+    /* 显隐一变，桌面抽屉的「上展开图 / 下读码块」分高模式也要跟着切（见 syncDrawerBldClass） */
+    syncDrawerBldClass();
+  }
+  /* 桌面抽屉：只有三盲（或复盘）才有下方读码块，速拧时展开图应整列到底。
+     用 body 类而不是 CSS :has()，老内核也能兼容。 */
+  function syncDrawerBldClass() {
+    document.body.classList.toggle("tm-drawer-bld", !!(els.bld && !els.bld.hidden));
+  }
+  function applyBldReveal() {
     if (opt.event !== "bld" || !els.bld) { if (els.bld) els.bld.hidden = true; return; }
     var showAfter = !opt.bld || opt.bld.showAfter !== false;
     /* v2.2.7：复盘是「无条件显示解法」的最高优先级场景。
@@ -710,6 +720,8 @@
   /* 打乱区的回放态 / 当前态切换；withSolution = 是否连解法一起回放（三盲） */
   function setReplayUI(on, num, dnfReason, withSolution) {
     var blk = els.scrambleBlock || els.scramble;
+    /* 回放会直接改 els.bld.hidden（三盲显示、速拧隐藏），桌面抽屉的分高模式同步 */
+    if (typeof syncDrawerBldClass === "function") syncDrawerBldClass();
     if (els.replayBar) els.replayBar.hidden = !on;
     if (on && els.replayTxt) {
       els.replayTxt.innerHTML = "正在回放 <b>#" + num + "</b> 的打乱" +
@@ -2614,6 +2626,31 @@
     r.style.setProperty("--tm-time-scale", String(opt.timeScale));
     if (els.fontScrambleVal) els.fontScrambleVal.textContent = Math.round(opt.scrambleScale * 100) + "%";
     if (els.fontTimeVal) els.fontTimeVal.textContent = Math.round(opt.timeScale * 100) + "%";
+    syncSideHeight();   /* 字号变了，左栏工具宫格的按钮行高跟着变 */
+  }
+
+  /* ---------- 桌面左栏：工具面板高度跟随内容（v2.5.1） ----------
+     面板是 fixed 在左上角的方块，列表用 padding-top 给它让位。原来两处都用
+     --tm-side-w（正方形），宽屏 420px 时按钮其实只排到 ~215px，于是成绩列表
+     上方空出两百多像素的空白。这里量出面板真实高度写进 --tm-side-h，
+     面板 height 与列表 padding-top 都改用它，空白消失、列表能多显示几行。 */
+  var _sideTimer = 0;
+  function syncSideHeight() {
+    var doc = document.documentElement;
+    var panel = document.getElementById("tm-tools-panel");
+    if (!panel) return;
+    var desk = window.matchMedia && window.matchMedia("(min-width: 1025px) and (min-height: 660px)").matches;
+    if (!desk) { doc.style.removeProperty("--tm-side-h"); return; }
+    var prev = panel.style.height;
+    panel.style.height = "auto";
+    var h = panel.offsetHeight;
+    panel.style.height = prev;
+    if (!h) return;
+    doc.style.setProperty("--tm-side-h", h + "px");
+  }
+  function scheduleSideHeight() {
+    clearTimeout(_sideTimer);
+    _sideTimer = setTimeout(syncSideHeight, 120);
   }
 
   /* ---------- 展开图皮肤 / 大小 / 打乱颜色（v2.2.0-D） ----------
@@ -3743,6 +3780,9 @@
     if (!els.stage) return;
 
     loadData(); loadOpt(); applyFontScale(); applyNetStyle(); syncNetSettingsUI();
+    /* 字体/图标加载完再量一次左栏工具面板高度（首帧量到的是回退字体下的行高） */
+    if (document.readyState === "complete") setTimeout(scheduleSideHeight, 60);
+    else window.addEventListener("load", function () { setTimeout(scheduleSideHeight, 60); });
 
     /* 云端同步把数据写进 localStorage 后自动重读并重绘（下载/双向同步后无需手动刷新）。
        引擎在应用远端快照后会派发 sync:status，detail 里带 result.kind。 */
@@ -4133,16 +4173,41 @@
     /* 工具面板（桌面横版）：入口点击弹出右下角面板，点面板外收起（v2.2.0-B） */
     /* 桌面锁屏：右侧展开图/读码抽屉的开关（手机端按钮由 CSS 隐藏，不参与） */
     function toggleDrawer(on) {
-      var open = on == null ? !document.body.classList.contains("tm-drawer-open") : !!on;
+      var wasOpen = document.body.classList.contains("tm-drawer-open");
+      var open = on == null ? !wasOpen : !!on;
       document.body.classList.toggle("tm-drawer-open", open);
       if (els.drawerToggle) {
         els.drawerToggle.setAttribute("aria-expanded", String(open));
         els.drawerToggle.textContent = open ? "▦ 收起展开图" : "▦ 展开图";
       }
+      syncDrawerBldClass();
       syncDisplaySettingsUI();
+      /* 抽屉把展开图从「栏内小图」换成「整幅大图」：容器宽度变了，而 canvas 的
+         style.width 是按绘制当时的容器宽算死的（cube-net.js），必须等一帧布局
+         稳定后按新宽度重绘，否则会被 max-width 拉伸、贴纸变糊。 */
+      if (open !== wasOpen) {
+        requestAnimationFrame(function () { renderNet(); });
+      }
     }
     if (els.drawerToggle) els.drawerToggle.addEventListener("click", function () { toggleDrawer(); });
     if (els.drawerClose) els.drawerClose.addEventListener("click", function () { toggleDrawer(false); });
+    /* 弹窗与展开图抽屉互斥：弹窗是真正意义上的模态层，抽屉留在下面既会从玻璃底
+       透出来（设置/统计弹窗是半透明的），又抢不到焦点。任一弹窗转成可见就收起抽屉，
+       用户关掉弹窗可以再点一次「展开图」拿回来。 */
+    (function watchModalOpen() {
+      if (typeof MutationObserver !== "function") return;
+      var modals = document.querySelectorAll(".tm-modal");
+      if (!modals.length) return;
+      var mo = new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].target.hidden) continue;
+          if (!document.body.classList.contains("tm-drawer-open")) return;
+          toggleDrawer(false);
+          return;
+        }
+      });
+      for (var i = 0; i < modals.length; i++) mo.observe(modals[i], { attributes: true, attributeFilter: ["hidden"] });
+    })();
     if (els.toolsLaunch && els.toolsWrap) {
       els.toolsLaunch.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -4225,6 +4290,7 @@
     window.addEventListener("resize", function () {
       clearTimeout(_rpTimer);
       _rpTimer = setTimeout(relocateBldParams, 150);
+      scheduleSideHeight();   /* 左栏工具面板高度随宽度/断点变化 */
     });
 
     /* 网页放大 / 缩放（Ctrl+、系统缩放、窗口调整）后布局宽度变化：
