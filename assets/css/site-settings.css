@@ -1,0 +1,378 @@
+/* =========================================================
+   站点设置 · site-settings.css
+   ---------------------------------------------------------
+   把原来散在三处的主题相关设置收拢成一个组件：
+     ① 主题（明暗：跟随系统 / 浅色 / 深色）—— 原 theme.js
+     ② 配色（6 套配色方案）            —— 原 palette.js
+     ③ 玻璃外观（开关 / 壁纸 / 常用滑杆） —— 原 glass-theme.js
+   一个组件、两种挂载：
+     <div data-site-settings="dialog">   全站：导航「⚙ 站点设置」→ 模态框
+     <div data-site-settings="inline">   主页：内联「设置」板块（不重复导航入口）
+   样式全部走 token，随当前配色与明暗自动换肤；沿用站点直角风格。
+   ========================================================= */
+
+/* ---------- ① 导航入口：顶替原来的「切换主题」「玻璃外观」两个按钮 ---------- */
+/* 旧按钮仍由 theme.js / glass-theme.js 注入，这里只隐藏，不动它们的逻辑；
+   万一读到旧版 site-nav.js（浏览器缓存）注入了 .nav-theme-item，也一并隐藏。 */
+.site-nav .nav-theme-btn,
+.site-nav .nav-glass-btn,
+.site-nav .nav-theme-item{
+  display:none !important;
+}
+
+.site-nav .nav-settings-btn{
+  order:9;
+  flex:0 0 auto;
+  width:auto;
+  height:46px;
+  margin:0;
+  padding:0 18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  background:transparent;
+  border:0;
+  border-top:1px solid var(--nav-line, rgba(100,180,255,.16));
+  color:var(--fg-2, #b9c0cf);
+  font:inherit;
+  font-size:.9rem;
+  font-weight:600;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background var(--t-fast,.15s) ease, color var(--t-fast,.15s) ease;
+}
+.site-nav .nav-settings-btn::after{
+  content:"站点设置";
+  font-size:.86rem;
+  font-weight:500;
+}
+.site-nav .nav-settings-btn:hover{
+  color:var(--fg, #E6EAF2);
+  background:var(--brand-soft, rgba(100,180,255,.10));
+}
+.site-nav .nav-settings-btn:focus-visible{
+  outline:2px solid var(--nav-accent, #64b4ff);
+  outline-offset:-2px;
+}
+.site-nav .nav-settings-btn svg{ display:block; }
+
+/* 窄屏顶部条：与原来的主题按钮同位置、同尺寸（图标按钮，文字藏进 aria-label） */
+@media (max-width:1024px){
+  .site-nav .nav-settings-btn{
+    order:2;
+    width:38px;
+    height:38px;
+    padding:0;
+    justify-content:center;
+    margin-left:auto;
+    border:1px solid var(--line-2, rgba(255,255,255,.14));
+    border-top-color:var(--line-2, rgba(255,255,255,.14));
+  }
+  .site-nav .nav-settings-btn::after{ content:none; }
+  .site-nav .nav-toggle-btn{ order:3; }
+  /* 抽屉里的那一项（.nav-settings-item）才是带文字的主入口 */
+}
+
+/* 抽屉内「站点设置」入口：桌面隐藏，≤1024 显示 */
+.site-nav .nav-settings-item{
+  display:none;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  border:0;
+  font-family:inherit;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--nav-accent, #64b4ff);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.site-nav .nav-settings-item:hover{
+  color:var(--nav-accent, #64b4ff);
+  background:var(--brand-soft, rgba(100,180,255,.12));
+}
+@media (max-width:1024px){
+  .site-nav .nav-settings-item{
+    display:block;
+    margin-top:6px;
+    border-top:1px solid var(--nav-line, rgba(100,180,255,.16));
+  }
+}
+@media (max-width:480px){
+  .site-nav .nav-settings-btn{ width:34px; height:34px; }
+}
+
+/* ---------- ② 模态框 ---------- */
+.sst-modal{
+  position:fixed;
+  inset:0;
+  /* 要压住页面内一切浮层：导航 1000、玻璃/配色面板 1000 级、计时器抽屉 95–98、
+     公式训练器全屏练习层 10001 —— 所以给到 10050。 */
+  z-index:10050;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(10px,6vh,64px) 14px 24px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.sst-modal[hidden]{ display:none; }
+.sst-modal__mask{
+  position:fixed;
+  inset:0;
+  background:rgba(3,6,12,.58);
+}
+.sst-modal__panel{
+  position:relative;
+  width:min(560px, 100%);
+  min-height:min(380px, calc(100dvh - 40px));
+  max-height:calc(100dvh - clamp(20px,8vh,88px));
+  display:flex;
+  flex-direction:column;
+  background:var(--surface, #141826);
+  color:var(--fg, #EEF2F8);
+  border:1px solid var(--line-2, rgba(255,255,255,.14));
+  box-shadow:var(--sh-lg, 0 16px 44px rgba(0,0,0,.5));
+  animation:sst-in .18s ease both;
+}
+@keyframes sst-in{
+  from{ opacity:0; transform:translateY(-6px); }
+  to{ opacity:1; transform:none; }
+}
+body.sst-lock{ overflow:hidden; }
+
+/* ---------- ③ 头 / 选项卡 ---------- */
+.sst-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 14px;
+  border-bottom:1px solid var(--line, rgba(255,255,255,.08));
+}
+.sst-head__icon{ color:var(--brand, #5B8DEF); display:flex; }
+.sst-head__title{
+  margin:0;
+  font-size:.98rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--fg, #EEF2F8);
+}
+.sst-head__sub{
+  font-size:.72rem;
+  color:var(--fg-3, #7C8798);
+}
+.sst-x{
+  margin-left:auto;
+  flex:0 0 auto;
+  width:32px;
+  height:32px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:1px solid var(--line-2, rgba(255,255,255,.14));
+  color:var(--fg-2, #AEB8CA);
+  font-size:1rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background var(--t-fast,.15s) ease, color var(--t-fast,.15s) ease;
+}
+.sst-x:hover{ color:var(--fg,#fff); background:var(--brand-soft, rgba(100,180,255,.12)); }
+.sst-x:focus-visible{ outline:2px solid var(--brand, #5B8DEF); outline-offset:2px; }
+
+.sst-tabs{
+  flex:0 0 auto;
+  display:flex;
+  gap:2px;
+  padding:0 14px;
+  border-bottom:1px solid var(--line, rgba(255,255,255,.08));
+}
+.sst-tab{
+  position:relative;
+  padding:11px 14px 10px;
+  background:transparent;
+  border:0;
+  border-bottom:2px solid transparent;
+  color:var(--fg-3, #7C8798);
+  font:inherit;
+  font-size:.86rem;
+  font-weight:600;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color var(--t-fast,.15s) ease, border-color var(--t-fast,.15s) ease;
+}
+.sst-tab:hover{ color:var(--fg, #EEF2F8); }
+.sst-tab.is-active{
+  color:var(--brand, #5B8DEF);
+  border-bottom-color:var(--brand, #5B8DEF);
+}
+.sst-tab:focus-visible{ outline:2px solid var(--brand,#5B8DEF); outline-offset:-2px; }
+
+/* ---------- ④ 内容区 ---------- */
+.sst-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:6px 14px 16px;
+}
+.sst-pane{ display:none; }
+.sst-pane.is-active{ display:block; }
+
+.sst-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 12px;
+  padding:12px 0;
+  border-bottom:1px dashed var(--line, rgba(255,255,255,.08));
+}
+.sst-row:last-child{ border-bottom:0; }
+.sst-row--stack{
+  display:block;
+  padding:12px 0 14px;
+  border-bottom:1px dashed var(--line, rgba(255,255,255,.08));
+}
+.sst-lab{
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--fg-2, #AEB8CA);
+  white-space:nowrap;
+}
+.sst-hint{
+  margin:10px 0 0;
+  font-size:.75rem;
+  line-height:1.65;
+  color:var(--fg-3, #7C8798);
+}
+.sst-hint b{ color:var(--fg-2, #AEB8CA); font-weight:600; }
+.sst-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  background:transparent;
+  border:1px solid var(--line-2, rgba(255,255,255,.14));
+  color:var(--fg-2, #AEB8CA);
+  font:inherit;
+  font-size:.8rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background var(--t-fast,.15s) ease, color var(--t-fast,.15s) ease, border-color var(--t-fast,.15s) ease;
+}
+.sst-link:hover{
+  color:var(--fg, #EEF2F8);
+  border-color:var(--brand-line, rgba(100,180,255,.30));
+  background:var(--brand-soft, rgba(100,180,255,.10));
+}
+.sst-link:focus-visible{ outline:2px solid var(--brand,#5B8DEF); outline-offset:2px; }
+
+/* 分段控件（复用 components.css 的 .seg / .seg__btn）
+   注意：必须允许收缩 + 换行，否则 4 项（极光A/极光B/纯色/我的图片）
+   会撑破弹窗右边界被裁掉。 */
+.sst-row .seg{
+  flex:0 1 auto;
+  max-width:100%;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  margin-left:auto;
+}
+
+/* ---------- ⑤ 配色卡片 ---------- */
+.sst-pals{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:8px;
+  padding:12px 0 2px;
+}
+.sst-pal{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:8px;
+  text-align:left;
+  background:var(--surface-2, #1A2130);
+  border:1px solid var(--line, rgba(255,255,255,.08));
+  color:var(--fg, #EEF2F8);
+  font:inherit;
+  cursor:pointer;
+  transition:border-color var(--t-fast,.15s) ease, background var(--t-fast,.15s) ease;
+}
+.sst-pal:hover{ background:var(--surface-3, rgba(255,255,255,.08)); }
+.sst-pal:focus-visible{ outline:2px solid var(--brand,#5B8DEF); outline-offset:2px; }
+.sst-pal__sw{
+  display:block;
+  height:22px;
+  background:linear-gradient(118deg, var(--a, #5B8DEF) 0 34%, var(--b, #A78BFA) 34% 66%, var(--c, #0B0D14) 66% 100%);
+}
+.sst-pal__nm{
+  font-size:.8rem;
+  font-weight:600;
+  line-height:1.2;
+}
+.sst-pal__ds{
+  font-size:.68rem;
+  line-height:1.35;
+  color:var(--fg-3, #7C8798);
+}
+.sst-pal.is-active{
+  border-color:var(--brand, #5B8DEF);
+  box-shadow:inset 0 0 0 1px var(--brand, #5B8DEF);
+}
+.sst-pal.is-active .sst-pal__nm{ color:var(--brand, #5B8DEF); }
+
+/* ---------- ⑥ 滑杆 ---------- */
+.sst-slider{
+  display:grid;
+  grid-template-columns:74px minmax(0,1fr) 52px;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+}
+.sst-slider__v{
+  font-family:var(--font-mono, "SF Mono", Consolas, monospace);
+  font-size:.76rem;
+  color:var(--fg-3, #7C8798);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.sst-slider input[type="range"]{
+  width:100%;
+  height:22px;
+  margin:0;
+  background:transparent;
+  accent-color:var(--brand, #5B8DEF);
+  cursor:pointer;
+}
+.sst-slider input[type="range"]:focus-visible{ outline:2px solid var(--brand,#5B8DEF); outline-offset:2px; }
+
+/* 玻璃关闭时，下面的细分项压暗但仍可点（点了会自动开启） */
+.sst-glass-off .sst-dim{ opacity:.45; }
+
+/* ---------- ⑦ 主页内联版 ---------- */
+.sst-inline{
+  background:var(--surface, #141826);
+  border:1px solid var(--line, rgba(255,255,255,.08));
+  padding:2px 14px 14px;
+}
+.sst-inline .sst-tabs{ padding:0; }
+.sst-inline .sst-body{ overflow:visible; padding:4px 0 0; }
+.sst-inline .sst-pals{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+
+@media (max-width:560px){
+  .sst-pals,
+  .sst-inline .sst-pals{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .sst-slider{ grid-template-columns:64px minmax(0,1fr) 46px; }
+  .sst-tabs{ padding:0 10px; }
+  .sst-body{ padding:6px 10px 14px; }
+  .sst-tab{ padding:10px 10px 9px; font-size:.82rem; }
+}
+
+/* 减少动态效果：与站点其它动效保持一致 */
+@media (prefers-reduced-motion: reduce){
+  .sst-modal__panel{ animation:none; }
+  .sst-tab, .sst-x, .sst-link, .sst-pal{ transition:none; }
+}

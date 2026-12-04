@@ -20,7 +20,7 @@
    docs/sw-changelog.md（原来把 150 行 changelog 堆在这里，代码要到第 164 行才开始）。
    规则不变：**凡是改动 APP_SHELL 清单里的文件，都要递增下面的 CACHE 常量**，
    否则已安装的 PWA 用户会一直拿到旧缓存。 */
-const CACHE = 'fto-timer-v55';
+const CACHE = 'fto-timer-v56';
 
 /* 运行时缓存：装「用户实际访问过」的页面与资源，与版本化的外壳缓存分开。
    分开的理由：外壳缓存按版本整批作废，运行时缓存靠 stale-while-revalidate
@@ -43,6 +43,7 @@ const APP_SHELL = [
   '/assets/js/theme.js',
   '/assets/js/sync-boot.js',
   '/assets/js/site-nav.js',
+  '/assets/js/site-settings.js',
   '/assets/js/bld-engine.js',
   '/assets/js/bld-scramble-core.js',
   '/assets/js/cube-net.js',
@@ -52,6 +53,7 @@ const APP_SHELL = [
   '/assets/css/site-layout.css',
   '/assets/css/site-shell.css',
   '/assets/css/site-wide.css',
+  '/assets/css/site-settings.css',
   '/assets/css/palettes.css',
   '/assets/css/glass.css',
   '/assets/js/glass-theme.js',

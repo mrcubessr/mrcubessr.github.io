@@ -263,6 +263,17 @@
     </div>
   </section>
 
+  <!-- ⑥ 站点设置（v2.6.0）：主题 / 配色 / 玻璃外观 三个原本分散的入口收拢成一块，
+       组件本体是 assets/js/site-settings.js + assets/css/site-settings.css，
+       由 site-nav.js 自动加载；这里只留一个挂载点，改内容不用动本页。
+       导航底部（桌面）/ 抽屉里（窄屏）另有一个 ⚙ 站点设置入口，打开同名模态框，
+       两处共用同一套控件与同一份本地存储。 -->
+  <section class="group" aria-labelledby="settings-title">
+    <h2 class="section-title" id="settings-title">站点设置</h2>
+    <p class="group-lead">明暗、配色方案与玻璃外观都收在这里，改完立即生效并记在本机浏览器。</p>
+    <div data-site-settings="inline"></div>
+  </section>
+
   <!-- ⑦ 联系管理员（内容由 assets/js/vip-gate.js 注入，联系方式与之共用单一来源） -->
   <div data-contact="card"></div>
 
