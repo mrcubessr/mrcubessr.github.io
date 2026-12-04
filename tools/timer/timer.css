@@ -346,6 +346,11 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
 }
 .tm-list-head span:not(:first-child) { text-align: right; }
 .tm-list { list-style: none; margin: 0; padding: 0; max-height: min(62vh, 620px); overflow-y: auto; }
+/* 表头与数据行共用一套 grid 列宽，但表头在滚动容器外面：Windows 滚动条占 15px，
+   行宽比表头窄 15px，「时间 / ao5 / ao12 / ao100」就会整体比数字右移一列宽（v2.6.2 修）。
+   用 margin 而不是 padding 让位：本文件后面多处用 padding 简写重置内边距，
+   margin 不会被带掉；--tm-sbw 由 timer.js 实测写入，macOS / 手机覆盖式滚动条为 0。 */
+.tm-list-head { margin-right: var(--tm-sbw, 0px); }
 .tm-list__item { border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .tm-list__item:last-child { border-bottom: 0; }
 .tm-list__item:hover { background: var(--surface-2); }
@@ -382,6 +387,12 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--line-2); border-radius: 0;
   box-shadow: var(--menu-shadow);
+}
+/* 玻璃主题会把 .tm-modal__panel 一起做成磨砂半透明；计时页弹窗背后正好是 340px
+   的计时数字，会直接透上来糊住标题和输入框（v2.6.2 修）。这两处强制实色。 */
+html[data-glass="on"] #tm-settings-modal .tm-modal__panel,
+html[data-glass="on"] #tm-modal .tm-modal__panel {
+  background: var(--surface-solid, var(--surface));
 }
 .tm-modal__head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -801,6 +812,12 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   .tm-scramble-block.is-big .tm-bld-net-side canvas { width: 230px; }
   /* 窄屏解法改回一竖列：两列会挤掉编码 */
   .tm-bld__rows { grid-template-columns: 1fr; }
+}
+/* 设置弹窗「观察」区块：.seg 是 display:inline-flex，紧跟的说明文字是 display:inline，
+   两个行内级盒子会落在同一行盒里 —— 390px 下按钮与说明重叠 34px（v2.6.2 修）。
+   说明文字改成块级、与按钮留 6px 间距；桌面端保持原来的行内排布。 */
+@media (max-width: 640px) {
+  #tm-settings-inspect-wrap .tm-bld-params__hint { display: block; margin-top: 6px; }
 }
 
 /* =========================================================
@@ -1368,6 +1385,13 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
     flex: 0 0 auto; justify-content: center;
     background: transparent; border: 0; border-top: 1px solid var(--line-2);
   }
+  /* 抽屉打开后主区只剩 ~430px，5 列 KPI 每列约 85px：「次数」「当前 ao100」被挤成
+     竖排两行（v2.6.2 修）。改成 3 列两行，并把边框重排成真正的表格线。 */
+  body.tm-drawer-open .tm-main > .tm-strip { grid-template-columns: repeat(3, 1fr); }
+  body.tm-drawer-open .tm-kpi { border-top: 1px solid var(--line); }
+  body.tm-drawer-open .tm-kpi:nth-child(-n + 3) { border-top: 0; }
+  body.tm-drawer-open .tm-kpi:nth-child(3n),
+  body.tm-drawer-open .tm-kpi:nth-child(5) { border-right: 0; }
 
   /* ---------- 右侧展开图抽屉（v2.5.1 重做） ----------
      旧版是 position:fixed 直接压在主区右上角 —— 打乱公式正好在那块，一打开就

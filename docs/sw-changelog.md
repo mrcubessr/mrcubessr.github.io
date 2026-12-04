@@ -4,6 +4,12 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v57（2026-12-04）
+
+- 计时器 UI 体检修复（v2.6.2）：成绩列表表头列错位、抽屉打开时 KPI 折行、
+  手机设置弹窗重叠、玻璃下弹窗透字、明暗主题弱化文字对比度。
+- 递增原因：`/tools/timer/timer.css`、`/tools/timer/timer.js` 属 APP_SHELL 预缓存资源。
+
 ## v56（2026-12-04）
 
 v2.6.0 站点设置三合一 + iPad 横屏导航修复：新增 `assets/js/site-settings.js`、`assets/css/site-settings.css`（两者已加入 APP_SHELL），改动 `assets/js/site-nav.js`（CAN_HOVER 能力检测、触屏默认展开、peek 门禁、设置入口）、`assets/js/glass-theme.js`（`GlassTheme.profile()/setProfile()`）、`index.html`（主页设置区块）。CACHE v55 → v56，清单结构有新增。

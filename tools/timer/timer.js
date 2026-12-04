@@ -1761,6 +1761,37 @@
   }
 
   /* ---------- 成绩列表 ---------- */
+  /* 表头与数据行共用同一套 grid 列宽，但表头在 .tm-list 这个滚动容器外面：
+     Windows 下滚动条占 15px，行宽比表头窄 15px，后五列整体错位（体检报告 P1-1）。
+     这里把实测差值写进 --tm-sbw，timer.css 的表头用 margin-right 让位；
+     macOS / 手机的覆盖式滚动条差值本来就是 0，不会误推。 */
+  var _sbwFrame = 0;
+  var _sbwTimer = 0;
+  var _sbwRO = null;
+  function syncListScrollbar() {
+    var l = els.list;
+    if (!l) return;
+    /* 滚动条会随行数 / 高度晚一拍出现或消失；用 ResizeObserver 兜住所有后续变化
+       （窗口缩放、字号调整、抽屉让位），否则会留下「已经不滚了但还在让位」的错位。 */
+    if (_sbwRO === null && window.ResizeObserver) {
+      try {
+        _sbwRO = new ResizeObserver(function () { scheduleListScrollbar(); });
+        _sbwRO.observe(l);
+      } catch (e) { _sbwRO = false; }
+    }
+    var w = Math.max(0, l.offsetWidth - l.clientWidth);
+    document.documentElement.style.setProperty("--tm-sbw", w + "px");
+  }
+  function scheduleListScrollbar() {
+    if (_sbwFrame) return;
+    _sbwFrame = requestAnimationFrame(function () {
+      _sbwFrame = 0;
+      syncListScrollbar();
+      /* 第二拍：行刚插进去时高度还在变，滚动条可能还没出现，180ms 后再校一次 */
+      clearTimeout(_sbwTimer);
+      _sbwTimer = setTimeout(syncListScrollbar, 180);
+    });
+  }
   function renderList() {
     var arr = solves(), list = els.list;
     list.innerHTML = "";
@@ -1782,7 +1813,7 @@
 
     refreshAo();
 
-    if (!has) return;
+    if (!has) { scheduleListScrollbar(); return; }
 
     var show = Math.min(arr.length, MAX_ROWS);
     var s = S.sessionStats(arr);
@@ -1892,6 +1923,7 @@
       frag.appendChild(more);
     }
     list.appendChild(frag);
+    scheduleListScrollbar();   /* 行数 / 内容宽度变了，滚动条是否出现也会变 */
   }
   function avgCell(v) {
     var sp = document.createElement("span");
@@ -4333,6 +4365,7 @@
       clearTimeout(_rpTimer);
       _rpTimer = setTimeout(relocateBldParams, 150);
       scheduleSideHeight();   /* 左栏工具面板高度随宽度/断点变化 */
+      scheduleListScrollbar();   /* 列表可能从「不滚动」变成「要滚动条」，差值要重算 */
     });
 
     /* 网页放大 / 缩放（Ctrl+、系统缩放、窗口调整）后布局宽度变化：
