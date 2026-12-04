@@ -406,3 +406,16 @@
     border-top: 1px solid var(--nav-line, rgba(100,180,255,.16));
   }
 }
+
+/* ==================== 触屏导航点按面积补偿（v2.6.3） ====================
+   手机 390px 实测：站点 Logo 链接高 33px、菜单按钮 40×40、账户按钮 34px、
+   抽屉里的导航项 40px —— 都低于触屏舒适值 44×44。统一抬到 44，
+   桌面端（鼠标）不受影响。 */
+@media (max-width: 1024px), (pointer: coarse) {
+  .nav-logo { min-height: 44px; display: flex; align-items: center; }
+  #navToggle { min-width: 44px; min-height: 44px; }
+  #acctChip { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .nav-link, .nav-menu a { min-height: 44px; }
+  .nav-drawer .nav-link, .nav-menu .nav-link { min-height: 44px; }
+  .site-nav .nav-menu .nav-menu-sep { min-height: 24px; font-size: 12px; padding: 10px 14px 8px; }
+}

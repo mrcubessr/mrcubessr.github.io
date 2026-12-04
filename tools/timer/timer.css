@@ -1333,10 +1333,10 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
   .tm-tools__panel > .btn,
   .tm-tools__panel > .tm-menu-wrap {
     flex: 0 0 calc(33.3333% - 3px); min-width: 0;
-    min-height: 38px; padding: 3px 2px; font-size: 10px; line-height: 1.15;
-    overflow: hidden; white-space: normal; text-align: center;
+    min-height: 40px; padding: 4px 2px; font-size: 12px; line-height: 1.15;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center;
   }
-  .tm-tools__panel > .tm-menu-wrap > .btn { width: 100%; min-height: 38px; padding: 4px 2px; font-size: 11px; }
+  .tm-tools__panel > .tm-menu-wrap > .btn { width: 100%; min-height: 40px; padding: 4px 2px; font-size: 12px; }
   .tm-tools__panel > #tm-inspect-label,
   .tm-tools__panel > #tm-inspect-seg,
   .tm-tools__panel .tm-tools__hint { display: none !important; }
@@ -1780,3 +1780,68 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
   border-bottom: 1px solid var(--line); font-family: var(--font-mono); }
 .tm-view-dock .btn { margin-top: 10px; min-height: 36px; }
 .tm-view-bld .tm-bld__rows { grid-template-columns: 1fr; }
+
+/* ==================== 手机 / 平板触控与字号补偿（v2.6.3） ====================
+   UI 体检结论：390×844 下有 38 个可点元素小于 44×44 ——「分组下拉只有 24px 高」
+   「删除 ✕ 22×22」「全屏按钮 34×34」最容易点错；另有 19 处文字小于 12px
+   （列表序号、成绩行平均、底部导航标签）。
+   WCAG 2.2 AA（2.5.8 Target Size Minimum）的硬下限是 24×24，触屏舒适值是 44×44：
+   这里统一按 44 抬，密集行内的删除按钮也让行高从 ~32 长到 44
+   （每屏少显示约 2 行，换来点得准，误删概率明显下降）。
+   只在窄屏 / 粗指针设备生效，桌面端布局不受影响。 */
+@media (max-width: 1024px), (pointer: coarse) {
+  /* —— 舞台与顶部按钮 —— */
+  .tm-fs-btn { width: 44px; height: 44px; font-size: 19px; }
+  .seg__btn { min-height: 44px; }
+  .seg__btn--sm, .seg--dense .seg__btn { min-height: 40px; }
+
+  /* —— 分组下拉 / 新建 / 展开 —— */
+  .tm-group__sel, select#tm-group-sel { padding: 10px 6px; font-size: 12px; height: 44px; }
+  #tm-group-new { padding: 10px 10px; font-size: 11px; }
+  .tm-list-expand, #tm-list-expand { min-height: 44px; padding: 10px 8px; font-size: 12px; }
+  .tm-p-auto { min-width: 44px; }
+  .tm-check { min-height: 44px; }
+
+  /* —— 成绩列表：行高与删除按钮一起放大 —— */
+  .tm-list-head, .tm-list__item {
+    grid-template-columns: 30px minmax(48px, 1fr) 52px 52px 44px;
+    min-height: 44px; padding: 6px;
+  }
+  .tm-list__del { width: 44px; height: 44px; font-size: 14px; }
+  .tm-list-head, .tm-list__idx, .tm-list__a { font-size: 12px; }
+  .tm-list__t { font-size: 15px; }
+  .tm-list__more { font-size: 12px; padding: 10px; }
+  .tm-list__cmplx, .tm-list__split, .tm-list__tps { font-size: 11px; }
+
+  /* —— 底部导航条 —— */
+  .tm-bottom-bar { height: 54px; }
+  .tm-bottom-bar__lbl { font-size: 12px; }
+  .tm-bottom-bar > * { min-height: 48px; }
+
+  /* —— 其余 11px 以下的小字一并抬到 12px（手机不再出现「看不清的灰字」） —— */
+  .btn.btn--sm { font-size: 12px !important; min-height: 40px; }
+  .tm-bar-settings .tm-bottom-bar__lbl { font-size: 12px; }
+  .tm-p-grp__h, .tm-p-preset__nm, .tm-p-auto, .tm-check { font-size: 12px !important; }
+
+  /* —— ao 胶囊 —— */
+  .tm-ao { font-size: 12px; padding: 6px 10px; }
+
+  /* —— 设置弹窗：按钮 / 滑杆 / 色块 / 复选框 —— */
+  #tm-settings-modal .btn,
+  #tm-settings-modal .seg__btn { min-height: 44px; }
+  #tm-settings-modal .seg__btn { min-width: 44px; }
+  #tm-settings-modal input[type="range"] { height: 44px; }
+  #tm-settings-modal input[type="color"] { width: 44px; height: 44px; }
+  #tm-settings-modal input[type="checkbox"] { width: 22px; height: 22px; }
+  #tm-settings-close { min-width: 44px; min-height: 44px; }
+
+  /* —— 详情 / 确认弹窗里的按钮 —— */
+  .tm-modal .btn, .tm-modal .seg__btn { min-height: 44px; }
+  .tm-modal .seg__btn { min-width: 44px; }
+
+  /* —— 1024 竖屏平板仍在粗指针范围：工具宫格 / 输入框 / KPI 标签补齐 —— */
+  .tm-tools__panel > .btn, .tm-main .btn, #tm-group-new, #tm-group-ren, #tm-group-del,
+  #themeBtn, #tm-new, #tm-copy, #tm-note-draft { min-height: 44px; }
+  .tm-side-brand { min-height: 44px; display: flex; align-items: center; }
+  .tm-cell__k, #tm-bld-net-cap, #k-count-k, #k-best-k, #k-ao5-k, #k-ao12-k, #k-ao100-k { font-size: 12px; }
+}

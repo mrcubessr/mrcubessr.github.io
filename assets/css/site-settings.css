@@ -61,8 +61,8 @@
 @media (max-width:1024px){
   .site-nav .nav-settings-btn{
     order:2;
-    width:38px;
-    height:38px;
+    width:44px;
+    height:44px;
     padding:0;
     justify-content:center;
     margin-left:auto;
@@ -100,7 +100,7 @@
   }
 }
 @media (max-width:480px){
-  .site-nav .nav-settings-btn{ width:34px; height:34px; }
+  .site-nav .nav-settings-btn{ width:44px; height:44px; }
 }
 
 /* ---------- ② 模态框 ---------- */
