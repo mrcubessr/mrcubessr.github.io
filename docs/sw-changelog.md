@@ -4,6 +4,16 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v55（2026-12-04）
+
+v2.5.1 + v2.5.2 两版计时器改动合并递增一次：`tools/timer/timer.css`（成绩列表列宽/左栏 clamp、
+打乱条加高、展开图抽屉让位重写、长按充能条）、`tools/timer/timer.js`（`--tm-side-h` 同步、
+`syncDrawerBldClass`、抽屉重绘、充能条 `holdBarStart/Stop/Reset/Flash`）、
+`tools/timer/index.html`（`#tm-holdbar` 节点）。三文件均在 APP_SHELL 内 → CACHE v54 → v55。
+无清单结构变化。
+
+> 注：v2.5.1 发布时漏递增（当时只改了这三个文件的内容），本次一并补上。
+
 ## v54（2026-11-28）
 
 v2.3.1 三盲题型参数面板改就地展开：`tools/timer/timer.js`（新增纯 UI 态 `scrPanelOpen`、
