@@ -288,6 +288,13 @@
     background: var(--st-danger);
     border-radius: 0;
   }
+  /* 公式字号控件：贴标签右侧，A−/A+ 改倍率，装不下由 fitFormula 自动回收 */
+  .font-ctrl {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--muted);
+  }
+  .font-ctrl .mini-btn { min-width: 30px; font-weight: 800; }
+  .font-ctrl .val { min-width: 38px; text-align: center; font-variant-numeric: tabular-nums; }
   /* 六字母覆盖校验徽标 */
   .cover-badge {
     margin-left: 4px;
@@ -1223,6 +1230,12 @@
     display: flex; align-items: center; justify-content: center;
   }
   .fs__drill-canvas canvas { max-width: 100%; max-height: 100%; display: block; }
+  /* 右侧动画优先用站点现成的 CubeEngine（WebGL）；它自己往容器里插 canvas。
+     老 2D canvas 留作 2x2 / 无 WebGL 兜底，两者必须互斥显示。 */
+  .fs__cube-host { display: none; width: 100%; height: 100%; }
+  .fs__cube-host.is-on { display: block; }
+  .fs__drill-canvas canvas[hidden] { display: none; }
+  .fs__cube-host canvas { pointer-events: none; }
   .fs__drill-formula {
     flex: 0 0 auto; min-height: 108px;
     display: flex; align-items: center; justify-content: center;
@@ -1338,7 +1351,15 @@
 
     <!-- 右下：公式区 -->
     <div class="formula-zone">
-      <div class="zone-label">打乱公式 <span class="badge" id="coverBadge">✓ R U F L B D 齐全</span></div>
+      <div class="zone-label">
+        打乱公式 <span class="badge" id="coverBadge">✓ R U F L B D 齐全</span>
+        <span class="font-ctrl">
+          <span>字号</span>
+          <button class="mini-btn" id="fontMinus" title="缩小公式字号">A−</button>
+          <span class="val" id="fontSizeVal">120%</span>
+          <button class="mini-btn" id="fontPlus" title="放大公式字号">A+</button>
+        </span>
+      </div>
       <div class="formula-display" id="formulaText"><div class="formula-inner" id="formulaInner">—</div></div>
 
       <!-- 难度设置 -->
@@ -1426,7 +1447,10 @@
       </div>
       <div class="fs__drill-right">
         <div class="fs__drill-caption">演示 · 从复原逐步打乱（循环）</div>
-        <div class="fs__drill-canvas"><canvas id="drillAnimCanvas"></canvas></div>
+        <div class="fs__drill-canvas">
+          <canvas id="drillAnimCanvas"></canvas>
+          <div class="fs__cube-host" id="drillCubeHost"></div>
+        </div>
         <div class="fs__drill-ctrl">
           <button class="fs__drill-btn" id="drillPlay" title="播放/暂停">⏸ 暂停</button>
           <button class="fs__drill-btn" id="drillReplay" title="从头重播">↺ 重播</button>
@@ -2155,6 +2179,150 @@ function drawScramble3D(alg, canvasId, size){
   });
 }
 
+/* ====================================================================
+ * 演练动画专用：逐贴纸 3D 渲染器（平滑层转动）
+ * 与上面「按面取色」的静态 drawScramble3D 不同：这里直接拿物理引擎维护的
+ * 每张贴纸 (pos, nrm, color)，对「正在转的那一层」套任意角度 Rodrigues 旋转，
+ * 再按法线做背面剔除、按深度从远到近画 —— 于是转的过程中能看到贴纸真的在动，
+ * 而不是每隔一拍整块换成新颜色。只服务右侧循环动画，静态大图仍走老渲染器。
+ * ==================================================================== */
+/* 任意角 Rodrigues：v 绕单位轴 a 转 theta（a·v 是平行分量，叉乘是垂直分量） */
+function _animRot(v, a, theta){
+  const c = Math.cos(theta), s = Math.sin(theta);
+  const dot = a[0]*v[0] + a[1]*v[1] + a[2]*v[2];
+  const cx = a[1]*v[2] - a[2]*v[1];
+  const cy = a[2]*v[0] - a[0]*v[2];
+  const cz = a[0]*v[1] - a[1]*v[0];
+  return [ v[0]*c + cx*s + a[0]*dot*(1-c),
+           v[1]*c + cy*s + a[1]*dot*(1-c),
+           v[2]*c + cz*s + a[2]*dot*(1-c) ];
+}
+/* 该贴纸是否属于 move 要转的那一层（与 _pApplyAlg 同一判定口径） */
+/* cubie 是否在要转的层里（用 cubie 中心判定，与物理引擎同口径） */
+function _animInLayer(center, size, def){
+  const a = def.axis;
+  const tt = center[0]*a[0] + center[1]*a[1] + center[2]*a[2];
+  if (def.all) return true;
+  if (def.middle) return Math.abs(tt) < (size/2 - 0.5);
+  if (def.wide)   return (size <= 2) ? (tt > size/2 - 1) : (tt > size/2 - 2);
+  return tt > (size/2 - 1);
+}
+/* 复原态的 cubie 列表。每个 cubie = { center, axes:[3 个半轴向量], stickers:[{nrm,color}] }。
+   axes 让转动中间态的立方块本体也跟着旋转（否则斜着的块会露出黑洞）。 */
+function _animSolvedStickers(size){
+  const stepSz = size === 2 ? 2 : 1;
+  const half = stepSz/2;
+  const map = new Map();
+  for (const st of _pbuildSolved(size)){
+    const cc = [ st.pos[0]-st.nrm[0]*half, st.pos[1]-st.nrm[1]*half, st.pos[2]-st.nrm[2]*half ];
+    const key = cc.map(v=>v.toFixed(3)).join(',');
+    if (!map.has(key)) map.set(key, {
+      center: cc,
+      axes: [[half,0,0],[0,half,0],[0,0,half]],
+      stickers: []
+    });
+    map.get(key).stickers.push({ nrm: st.nrm.slice(), color: st.color });
+  }
+  return { cubies: [...map.values()], half, stepSz };
+}
+/* 在 base 上把 move 转 frac 比例（0→1，1 即完整 90°/180°）。
+   dir: 1=顺时针, -1=逆时针, 2=180°；sign 与物理引擎一致（dir=2 取 +）。
+   整块 cubie 连同半轴、贴纸法线一起转 —— 这是「实心块在转」的关键。 */
+function _animApplyMove(base, size, move, frac){
+  if (!move || frac <= 0) return base;
+  const def = _PTD[move.face];
+  if (!def) return base;
+  const dir = move.dir;
+  const quarter = dir === 2 ? Math.PI : Math.PI/2;
+  const sign = dir === 2 ? 1 : -dir;
+  const theta = sign * quarter * frac;
+  return {
+    cubies: base.cubies.map(cu => {
+      if (!_animInLayer(cu.center, size, def)) return cu;
+      return {
+        center: _animRot(cu.center, def.axis, theta),
+        axes: cu.axes.map(ax => _animRot(ax, def.axis, theta)),
+        stickers: cu.stickers.map(s => ({ nrm: _animRot(s.nrm, def.axis, theta), color: s.color }))
+      };
+    }),
+    half: base.half, stepSz: base.stepSz
+  };
+}
+/* 画一帧：遍历 cubie，按深度从远到近画（画家算法）。每个 cubie 先画可见的
+   深色实体面（保证斜转时不漏黑洞），再在该面上贴彩色贴纸。 */
+function drawAnimFrame(base, canvas, size){
+  if (!canvas || !base) return;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const availW = Math.max(Math.floor(rect.width) - 2, 60);
+  const availH = Math.max(Math.floor(rect.height) - 2, 60);
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const pad = 8;
+  const baseS = Math.max(4, Math.min((availW - pad*2) / (2*CUBE_HALF_W), (availH - pad*2) / (2*CUBE_HALF_H)));
+  const s = baseS * (size === 2 ? 3/4 : 1);
+  const W = 2*CUBE_HALF_W*baseS, H = 2*CUBE_HALF_H*baseS;
+  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const cx = W/2, cy = H/2;
+  const dk = (function(){
+    try {
+      const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+      if (!m) return false;
+      return (0.299*+m[0] + 0.587*+m[1] + 0.114*+m[2]) < 128;
+    } catch(e){ return false; }
+  })();
+  const FRAME = dk ? '#cbd5e1' : '#1f2937';
+  const camDir = [ -CUBE_SIN_Y*CUBE_COS_P, CUBE_SIN_P, CUBE_COS_Y*CUBE_COS_P ]; /* 指向相机 */
+  const half = base.half;
+  const proj = q => { const m = cubeProj(q[0],q[1],q[2]); return [cx + m[0]*s, cy + m[1]*s]; };
+  const dotDir = v => v[0]*camDir[0] + v[1]*camDir[1] + v[2]*camDir[2];
+  const poly = (corners, fill, stroke, lw) => {
+    const pts = corners.map(proj);
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke){ ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
+  };
+  const sorted = base.cubies.slice().sort((a,b) => dotDir(a.center) - dotDir(b.center));
+  for (const cu of sorted){
+    /* ① cubie 本体：6 个面里朝向相机的画深色实心，作为块的立体支撑 */
+    for (let i=0;i<3;i++){
+      for (const sgn of [1,-1]){
+        const na = cu.axes[i].map(v => v/half*sgn);      /* 单位法线（旋转后） */
+        if (dotDir(na) <= 0.02) continue;
+        const fc = cu.center.map((v,k)=>v + cu.axes[i][k]*sgn);
+        const ax = cu.axes[(i+1)%3], bx = cu.axes[(i+2)%3];
+        poly([
+          [fc[0]-ax[0]-bx[0], fc[1]-ax[1]-bx[1], fc[2]-ax[2]-bx[2]],
+          [fc[0]+ax[0]-bx[0], fc[1]+ax[1]-bx[1], fc[2]+ax[2]-bx[2]],
+          [fc[0]+ax[0]+bx[0], fc[1]+ax[1]+bx[1], fc[2]+ax[2]+bx[2]],
+          [fc[0]-ax[0]+bx[0], fc[1]-ax[1]+bx[1], fc[2]-ax[2]+bx[2]]
+        ], FRAME, null, 0);
+      }
+    }
+    /* ② 彩色贴纸：法线朝相机才画；面内两轴由法线叉乘得到，收 8% 成缝 */
+    for (const st of cu.stickers){
+      const n = st.nrm;
+      if (dotDir(n) <= 0.02) continue;
+      const ref = Math.abs(n[1]) < 0.9 ? [0,1,0] : [1,0,0];
+      let u = [ n[1]*ref[2]-n[2]*ref[1], n[2]*ref[0]-n[0]*ref[2], n[0]*ref[1]-n[1]*ref[0] ];
+      const ul = Math.hypot(u[0],u[1],u[2]) || 1; u = [u[0]/ul,u[1]/ul,u[2]/ul];
+      const v = [ n[1]*u[2]-n[2]*u[1], n[2]*u[0]-n[0]*u[2], n[0]*u[1]-n[1]*u[0] ];
+      const pc = cu.center.map((val,k)=>val + n[k]*half);
+      const hh = half*0.92;
+      poly([
+        [pc[0]-u[0]*hh-v[0]*hh, pc[1]-u[1]*hh-v[1]*hh, pc[2]-u[2]*hh-v[2]*hh],
+        [pc[0]+u[0]*hh-v[0]*hh, pc[1]+u[1]*hh-v[1]*hh, pc[2]+u[2]*hh-v[2]*hh],
+        [pc[0]+u[0]*hh+v[0]*hh, pc[1]+u[1]*hh+v[1]*hh, pc[2]+u[2]*hh+v[2]*hh],
+        [pc[0]-u[0]*hh+v[0]*hh, pc[1]-u[1]*hh+v[1]*hh, pc[2]-u[2]*hh+v[2]*hh]
+      ], NET_COLORS[st.color] || '#e5e7eb', FRAME, Math.max(1, W*0.003));
+    }
+  }
+}
+
 function drawNetFace(ctx, cube, face, ox, oy, stickerSize, colors){
   const s = cube.size;
   const faceData = cube.getFace(face);
@@ -2373,24 +2541,44 @@ function renderFormula(moves) {
   el.innerHTML = html;
 }
 
-/**
- * 公式字号：CSS 基准（clamp，按视口高度/宽度自适应，教室投影级大字），
- * 只在「装不下」时往下缩，绝不放大——保证任何缩放倍率、任何步数下整条公式都能读完，
- * 不会出现「公式被裁掉一半」或「控件被公式顶出屏幕」。
- * v2.1.6：原实现是空函数（字号写死 88px），浏览器放大后必然溢出。
- */
+/* 公式字号倍率：默认 120%（用户反馈原 clamp 基准偏小），0.8–2.0 可调并持久化。
+   基准仍由 CSS clamp 按视口自适应，倍率只做乘法；装不下时 fitFormula 再等比回收，
+   所以放大也不会把公式裁掉一半或把控件顶出屏幕。 */
+const FORMULA_SCALE_KEY = 'scr_formula_scale_v1';
+const FORMULA_SCALE_MIN = 0.8, FORMULA_SCALE_MAX = 2, FORMULA_SCALE_STEP = 0.1;
+let formulaScale = 1.2;
+try {
+  const saved = parseFloat(localStorage.getItem(FORMULA_SCALE_KEY));
+  if (isFinite(saved)) formulaScale = Math.min(FORMULA_SCALE_MAX, Math.max(FORMULA_SCALE_MIN, saved));
+} catch (e) {}
+window.__scrFontScale = formulaScale;
+
+function setFormulaFontSize(el){
+  if (!el) return 0;
+  el.style.fontSize = '';                       // 先回到 CSS 的 clamp 基准
+  const base = parseFloat(getComputedStyle(el).fontSize) || 16;
+  const size = Math.round(base * formulaScale * 10) / 10;
+  el.style.fontSize = size + 'px';
+  return size;
+}
+function applyFormulaScale(){
+  window.__scrFontScale = formulaScale;
+  fitFormula();
+  setFormulaFontSize(document.getElementById('fsFormula'));
+  const val = document.getElementById('fontSizeVal');
+  if (val) val.textContent = Math.round(formulaScale * 100) + '%';
+  document.documentElement.style.setProperty('--scr-font-scale', formulaScale);
+}
+
 function fitFormula() {
   const inner = document.getElementById('formulaInner');
   if (!inner) return;
   inner.classList.remove('single');
-  inner.style.fontSize = '';   // 先回到 CSS 基准字号
+  let size = setFormulaFontSize(inner);        // CSS clamp 基准 × 用户倍率
   const box = inner.parentElement;
-  if (!box) return;
-  // 手机端有独立的单屏方案（公式框自身滚动），不参与缩放
+  if (!box || !size) return;
+  // 手机端公式框自身滚动，不再向下缩（但用户倍率照样生效）
   if (window.matchMedia && !window.matchMedia('(min-width: 769px)').matches) return;
-
-  let size = parseFloat(getComputedStyle(inner).fontSize) || 0;
-  if (!size) return;
   for (let i = 0; i < 16 && size > 20; i++) {
     if (box.scrollHeight <= box.clientHeight + 2) break;
     size = Math.max(20, Math.floor(size * 0.88));
@@ -3150,11 +3338,27 @@ let detailIdx = -1;
 
 /* 演练动画状态（桌面/大屏专用） */
 let drillMoves = [];        /* 当前题的着法快照 [{face,mod,dir}] */
-let drillStep = 0;          /* 当前播放到第几步（0 = 复原态，逐步递增） */
+let drillStep = 0;          /* 当前正在转第几步（1-based；0 = 复原态） */
 let drillSpeed = 1;         /* 倍速 */
 let drillPlaying = false;
-let drillTimer = 0;
 let drillRaf = 0;
+/* 平滑转动：base = 第 drillStep 步之前的逐贴纸状态；stepT = 本步已走时间(ms) */
+let drillBase = null;
+let stepT = 0;
+const TURN_MS = 620;        /* 单步转动时长（1×），占满大部分节拍，肉眼能看清转层 */
+const GAP_MS  = 130;        /* 转完到下一步之间的停顿（1×） */
+const STEP_MS = () => (TURN_MS + GAP_MS) / drillSpeed;
+
+/* 右侧动画优先复用站点现成的 CubeEngine（tools/3x3teach，three.js 实体转动）。
+   该引擎只建三阶 26 块，故 2x2 / 加载失败 / 无 WebGL 时回退到下面的 2D 渲染器。 */
+let drillEngine = null;
+let engineMode = false;
+let engineTokens = [];      /* 每一条公式对应的 CubeModel 记号数组（宽转=两层） */
+let engineBusy = false;     /* 本步转动 + 步间隔尚未走完 */
+let engineTimer = 0;
+let engineLoad = null;      /* 懒加载 promise 缓存 */
+let engineLoading = false;
+let drillGen = 0;           /* 异步加载完成时校验，避免污染已关闭/新开的演练 */
 
 const sizeNow = () => (window._currentCubeSize || 3);
 const itemsNow = () => (typeof legendItemsFor === 'function'
@@ -3230,7 +3434,8 @@ function fitDrillFormula(){
   const inner = $('drillFormula');
   if (!box || !inner) return;
   inner.style.fontSize = '';
-  const size0 = parseFloat(getComputedStyle(inner).fontSize) || 60;
+  const size0 = (parseFloat(getComputedStyle(inner).fontSize) || 60) * (window.__scrFontScale || 1);
+  inner.style.fontSize = size0 + 'px';
   for (let s = size0, i = 0; i < 14 && s > 26; i++) {
     if (inner.scrollWidth <= box.clientWidth - 16 && inner.scrollHeight <= box.clientHeight - 8) break;
     s = Math.max(26, Math.floor(s * 0.9));
@@ -3246,11 +3451,104 @@ function highlightDrillStep(){
   $('drillStepNum').textContent = Math.max(1, drillStep) + ' / ' + n;
 }
 
-/* 右半：画「从复原执行到第 drillStep 步」的状态；step 0 = 复原 */
+/* ---------- 复用站点现有 CubeEngine ----------
+   训练器与 CubeModel 都是「位置 + 法向 + 颜色」模型，但记号约定不同：
+   CubeModel 的 L/D/B/M/E 不带撇时绕 +轴转的方向与训练器相反，必须补撇号；
+   小写宽转在 CubeModel 里要拆成「外片 + 中片」两个记号。
+   整套映射已用 59 例（18 个面 × 3 种变体 + 组合公式）与训练器物理对拍 0 差异，
+   脚本：.workbuddy/outputs/verify_cube_engine_mapping.js。 */
+const ENGINE_FACE_MAP = {
+  R:['R'], L:["L'"], U:['U'], D:["D'"], F:['F'], B:["B'"],
+  M:["M'"], E:["E'"], S:['S'],
+  r:['R','M'], l:["L'","M'"], u:['U','E'], d:["D'","E'"], f:['F','S'], b:["B'","S'"],
+  x:['X'], y:['Y'], z:['Z']
+};
+function toEngineTokens(mv){
+  const base = ENGINE_FACE_MAP[mv.face];
+  if (!base) return [];
+  if (mv.mod === '2') return base.map(t => t[0] + '2');
+  if (mv.mod === "'") return base.map(t => t.endsWith("'") ? t[0] : t + "'");
+  return base.slice();
+}
+function buildEngineTokens(moves){ return moves.map(toEngineTokens); }
+
+function loadScript(src){
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = false;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('脚本加载失败: ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function ensureCubeEngine(){
+  if (window.CubeEngine && window.CubeModel && window.THREE) return true;
+  try {
+    if (!window.THREE)     await loadScript('../3x3teach/js/three.min.js');
+    if (!window.CubeModel) await loadScript('../3x3teach/js/cube-model.js');
+    if (!window.CubeEngine) await loadScript('../3x3teach/js/cube-engine.js');
+  } catch (e) {
+    console.warn('3D 引擎加载失败，演练回退 2D 渲染', e);
+    return false;
+  }
+  return !!(window.CubeEngine && window.CubeModel && window.THREE);
+}
+function initCubeEngine(host){
+  const CM = window.CubeModel;
+  /* CubeModel 默认 U=黄 / F=蓝，训练器是 U=白 / F=绿；统一成 NET_COLORS 那套 */
+  Object.assign(CM.FACE_COLOR, {
+    '1,0,0':'红', '-1,0,0':'橘', '0,1,0':'白', '0,-1,0':'黄',
+    '0,0,1':'绿', '0,0,-1':'蓝'
+  });
+  Object.assign(CM.COLOR, {
+    '红':'#C41E3A', '橘':'#FF5800', '白':'#FFFFFF',
+    '黄':'#FFD500', '绿':'#009E60', '蓝':'#0051BA'
+  });
+  const eng = new window.CubeEngine(host);
+  /* 相机对齐左侧静态图的 yaw −40° / 俯视 30°（默认 45°/54° 看着不一样） */
+  eng.defaultCam = { theta: 40 * Math.PI / 180, phi: Math.PI / 3, radius: 7.6 };
+  eng.resetView();
+  eng.renderer.domElement.style.pointerEvents = 'none';  /* 演练只读，不能被拖拽改状态 */
+  return eng;
+}
+/* 每执行完一条公式再排下一条。暂停在当前步转完后生效，保证引擎状态与步数始终一致。 */
+function enginePlayStep(index){
+  if (!engineMode || !drillEngine) return;
+  let i = index;
+  if (i >= drillMoves.length){          /* 循环：整块复原后从头来 */
+    drillEngine.reset();
+    i = 0;
+  }
+  engineBusy = true;
+  drillStep = i + 1;
+  highlightDrillStep();
+  const toks = engineTokens[i] || [];
+  const dur = Math.max(80, TURN_MS / drillSpeed / Math.max(1, toks.length));
+  let k = 0;
+  const next = () => {
+    if (!engineMode) return;
+    if (k < toks.length){
+      const tok = toks[k++];
+      /* 用 0 延时把下一步推到 CubeEngine._finishAnim 收尾之后，避免两条转动抢 pivot */
+      drillEngine.playMove(tok, dur, () => setTimeout(next, 0));
+      return;
+    }
+    engineBusy = false;
+    if (drillPlaying) engineTimer = setTimeout(() => enginePlayStep(drillStep), GAP_MS / drillSpeed);
+  };
+  next();
+}
+
+/* 右半：画「第 drillStep 步转到 stepT 进度」的中间态。
+   stepT/TURN_MS ∈ [0,1] → 0 = 转之前，1 = 转完；超过 1 停在完整态等下一步。 */
 function paintDrillAnim(){
   if (view !== 'drill') return;
-  const alg = drillMoves.slice(0, drillStep).map(m => m.face + m.mod).join(' ');
-  drawScramble3D(alg, $('drillAnimCanvas'), sizeNow());
+  if (engineMode){ highlightDrillStep(); return; }   /* 引擎自绘，老 canvas 已隐藏 */
+  if (!drillBase) return;
+  const frac = Math.max(0, Math.min(1, stepT * drillSpeed / TURN_MS));
+  const mv = drillMoves[drillStep - 1];
+  const st = _animApplyMove(drillBase, sizeNow(), mv, frac);
+  drawAnimFrame(st, $('drillAnimCanvas'), sizeNow());
   highlightDrillStep();
 }
 
@@ -3260,25 +3558,45 @@ function paintDrillStatic(){
   drawScramble3D(window._currentText || '', $('drillStaticCanvas'), sizeNow());
 }
 
-function drillTick(){
+/* 每帧推进本步计时；转完固化成新的 base，进入下一步（到末尾则循环回复原态） */
+let _drillLastTs = 0;
+function drillTick(ts){
   if (!drillPlaying || view !== 'drill') return;
-  const n = drillMoves.length;
-  drillStep++;
-  if (drillStep > n) drillStep = 1;          /* 循环：回到第一步（复原态一闪而过） */
+  if (!_drillLastTs) _drillLastTs = ts;
+  const dt = Math.min(ts - _drillLastTs, 120);   /* 切回标签页时避免一次跳很多 */
+  _drillLastTs = ts;
+  stepT += dt * drillSpeed;
+  if (stepT >= STEP_MS()){
+    /* 固化这一步：把 base 推进到「完整转完 mv」的状态 */
+    drillBase = _animApplyMove(drillBase, sizeNow(), drillMoves[drillStep - 1], 1);
+    stepT = 0;
+    drillStep++;
+    if (drillStep > drillMoves.length){          /* 循环：复原态重新来 */
+      drillBase = _animSolvedStickers(sizeNow());
+      drillStep = 1;
+    }
+  }
   paintDrillAnim();
-  const base = 900 / drillSpeed;
-  drillTimer = setTimeout(drillTick, base);
+  drillRaf = requestAnimationFrame(drillTick);
 }
 
 function stopDrill(){
   drillPlaying = false;
-  if (drillTimer) { clearTimeout(drillTimer); drillTimer = 0; }
+  if (drillRaf) { cancelAnimationFrame(drillRaf); drillRaf = 0; }
+  if (engineTimer) { clearTimeout(engineTimer); engineTimer = 0; }
+  _drillLastTs = 0;
 }
 
 function startDrill(){
   if (drillPlaying) return;
   drillPlaying = true;
-  drillTick();
+  if (engineMode){
+    /* 若正卡在某步中途暂停，engineBusy=true，转动收尾时会自己接上下一步 */
+    if (!engineBusy && !engineTimer) enginePlayStep(Math.max(0, drillStep - 1));
+    return;
+  }
+  _drillLastTs = 0;
+  drillRaf = requestAnimationFrame(drillTick);
 }
 
 function openDrill(){
@@ -3292,6 +3610,14 @@ function openDrill(){
   $('fsTools').innerHTML = '';
   showOnly('drill');
   drillStep = 1; drillSpeed = 1;
+  drillBase = _animSolvedStickers(sizeNow());   /* 从复原态开始 */
+  stepT = 0;
+  /* 每次开演练先回 2D 兜底画面，现成引擎加载完再切过去 */
+  const gen = ++drillGen;
+  stopDrill();
+  engineMode = false; engineBusy = false; engineTokens = [];
+  $('drillAnimCanvas').hidden = false;
+  $('drillCubeHost').classList.remove('is-on');
   renderDrillFormula();
   /* 速度按钮复位 */
   document.querySelectorAll('#fsDrill [data-spd]').forEach(b => {
@@ -3299,19 +3625,41 @@ function openDrill(){
   });
   $('drillPlay').textContent = '⏸ 暂停';
   requestAnimationFrame(() => {
-    if (view !== 'drill') return;
+    if (view !== 'drill' || gen !== drillGen) return;
     paintDrillStatic();
     paintDrillAnim();
-    startDrill();
+    if (sizeNow() !== 3){ startDrill(); return; }   /* CubeEngine 只建三阶 26 块 */
+    engineLoading = true;
+    if (!engineLoad) engineLoad = ensureCubeEngine();
+    engineLoad.then(ok => {
+      engineLoading = false;
+      if (!ok){
+        if (view === 'drill' && gen === drillGen) startDrill();
+        return;
+      }
+      if (view !== 'drill' || gen !== drillGen) return;
+      const host = $('drillCubeHost');
+      try {
+        if (!drillEngine) drillEngine = initCubeEngine(host);
+      } catch (e) {
+        console.warn('CubeEngine 初始化失败，回退 2D 动画', e);
+        startDrill();
+        return;
+      }
+      engineMode = true;
+      engineTokens = buildEngineTokens(drillMoves);
+      $('drillAnimCanvas').hidden = true;
+      host.classList.add('is-on');
+      drillEngine.reset();
+      drillPlaying = true;
+      enginePlayStep(0);
+    });
   });
 }
 
 function setDrillSpeed(sp){
   drillSpeed = sp;
-  if (drillPlaying) {
-    clearTimeout(drillTimer);
-    drillTimer = setTimeout(drillTick, 900 / drillSpeed);
-  }
+  /* 老渲染器的 rAF dt 与引擎版的下一步时长都在下一拍读取新倍速，无需重排当前步 */
 }
 
 /* ---------- 对照图：网格 + 单符号大图 ---------- */
@@ -3395,6 +3743,7 @@ function openLegend(index){
 }
 
 function close(){
+  drillGen++;                 /* 让尚未完成的引擎懒加载回调失效 */
   stopDrill();
   isOpen = false; view = null; detailIdx = -1;
   const fs = $('fs');
@@ -3409,14 +3758,27 @@ $('fsPrev').addEventListener('click', () => stepDetail(-1));
 $('fsNext').addEventListener('click', () => stepDetail(1));
 /* 演练控制 */
 $('drillPlay').addEventListener('click', () => {
+  if (engineLoading) return;      /* 引擎脚本还在加载，别让两套动画同时起 */
   if (drillPlaying) { stopDrill(); $('drillPlay').textContent = '▶ 播放'; }
   else { startDrill(); $('drillPlay').textContent = '⏸ 暂停'; }
 });
 $('drillReplay').addEventListener('click', () => {
-  clearTimeout(drillTimer);
-  drillStep = 1;                      /* 回到复原后第 1 步；保持当前播放/暂停状态 */
+  if (engineLoading) return;
+  if (drillRaf) { cancelAnimationFrame(drillRaf); drillRaf = 0; }
+  if (engineTimer) { clearTimeout(engineTimer); engineTimer = 0; }
+  engineBusy = false;
+  _drillLastTs = 0;
+  drillStep = 1;                      /* 回到复原态第 1 步；保持当前播放/暂停状态 */
+  drillBase = _animSolvedStickers(sizeNow());
+  stepT = 0;
+  if (engineMode && drillEngine){
+    drillEngine.reset();
+    paintDrillAnim();
+    if (drillPlaying) enginePlayStep(0);
+    return;
+  }
   paintDrillAnim();
-  if (drillPlaying) drillTimer = setTimeout(drillTick, 900 / drillSpeed);
+  if (drillPlaying) drillRaf = requestAnimationFrame(drillTick);
 });
 document.querySelectorAll('#fsDrill [data-spd]').forEach(b => {
   b.addEventListener('click', () => {
@@ -3462,8 +3824,41 @@ window.FSViewer = {
   openDrill,
   close,
   isOpenNet(){ return isOpen && view === 'net'; },
-  onNetModeChange(){ if (isOpen && view === 'net') { renderNet(); } }
+  onNetModeChange(){ if (isOpen && view === 'net') { renderNet(); } },
+  onFontScaleChange(){
+    if (view === 'drill') { fitDrillFormula(); paintDrillAnim(); }
+    if (isOpen) setFormulaFontSize($('fsFormula'));
+  },
+  /* 只读调试口：冒烟脚本据此确认是否真的走站点引擎、转动是否连续 */
+  debug(){
+    return {
+      engineMode, engineBusy, engineLoading, step: drillStep, tokens: engineTokens,
+      anim: !!(drillEngine && drillEngine.anim),
+      pivot: drillEngine ? { x:drillEngine.pivot.rotation.x, y:drillEngine.pivot.rotation.y, z:drillEngine.pivot.rotation.z } : null,
+      loaded: !!(window.CubeEngine && window.CubeModel && window.THREE)
+    };
+  }
 };
+})();
+
+/* 字号控件：A−/A+ 调整倍率 → 立即重排主公式、全屏公式与演练公式并落盘 */
+(function initFormulaFontControl(){
+  const minus = document.getElementById('fontMinus');
+  const plus  = document.getElementById('fontPlus');
+  function commit(){
+    try { localStorage.setItem(FORMULA_SCALE_KEY, String(formulaScale)); } catch (e) {}
+    applyFormulaScale();
+    if (window.FSViewer && window.FSViewer.onFontScaleChange) window.FSViewer.onFontScaleChange();
+  }
+  if (minus) minus.addEventListener('click', () => {
+    formulaScale = Math.max(FORMULA_SCALE_MIN, Math.round((formulaScale - FORMULA_SCALE_STEP) * 10) / 10);
+    commit();
+  });
+  if (plus) plus.addEventListener('click', () => {
+    formulaScale = Math.min(FORMULA_SCALE_MAX, Math.round((formulaScale + FORMULA_SCALE_STEP) * 10) / 10);
+    commit();
+  });
+  commit();                       // 首屏按已保存倍率生效
 })();
 
 </script>
