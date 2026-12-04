@@ -1340,23 +1340,64 @@
     renderList();
   }
 
+  /* ---------- 长按充能条（v2.5.2） ----------
+     与按下 / 松开严格同步：holdBarStart 写时长并重启动画，holdBarFlash 在到达
+     阈值那一刻把条打满、转绿、放光环，420ms 后收起（此时表已经起/已就绪）。
+     CSS 的动画时长取 --tm-hold-ms，改阈值时这里和 CSS 不用各改一遍。 */
+  var _holdFlash = 0;
+  function holdBarStart(ms) {
+    if (!els.stage) return;
+    clearTimeout(_holdFlash);
+    els.stage.classList.remove("is-charged", "is-holding");
+    els.stage.style.setProperty("--tm-hold-ms", Math.max(80, ms | 0) + "ms");
+    void els.stage.offsetWidth;   /* 强制回流：连续按住时动画才会从 0 重新走 */
+    els.stage.classList.add("is-holding");
+  }
+  function holdBarStop() {
+    /* 只收“充能中”，不动“已上弦”的绿色闪现：松手起表那 420ms 要留给闪一下，
+       否则按下→松开间隔太短时用户根本看不到条充满。 */
+    if (!els.stage) return;
+    els.stage.classList.remove("is-holding");
+  }
+  function holdBarReset() {
+    if (!els.stage) return;
+    clearTimeout(_holdFlash);
+    els.stage.classList.remove("is-holding", "is-charged");
+  }
+  function holdBarFlash() {
+    if (!els.stage) return;
+    els.stage.classList.remove("is-holding");
+    els.stage.classList.add("is-charged");
+    clearTimeout(_holdFlash);
+    _holdFlash = setTimeout(function () {
+      if (els.stage) els.stage.classList.remove("is-charged");
+    }, 420);
+  }
+
   /* ---------- 按键 / 指针 ---------- */
   function press() {
     if (holding) return;
     holding = true;
     if (state === "idle") {
       /* 长按才触发，避免手机上点按 / 误触直接开始计时 */
-      if (els.stage) els.stage.classList.add("is-holding");
+      holdBarStart(ARM_MS);
       paint();   /* 显示“保持按住…”提示 */
       holdTimer = setTimeout(function () {
         if (state !== "idle" || !holding) return;
-        if (els.stage) els.stage.classList.remove("is-holding");
+        holdBarFlash();
         if (opt.inspect > 0) startInspect(); else toReady();
         paint();
       }, ARM_MS);
       return;
     }
-    if (state === "inspect") { holdTimer = setTimeout(toReady, HOLD_MS); return; }
+    if (state === "inspect") {
+      holdBarStart(HOLD_MS);
+      holdTimer = setTimeout(function () {
+        holdBarFlash();
+        toReady();
+      }, HOLD_MS);
+      return;
+    }
     if (state === "running") {
       /* 三盲分段计时：全程只用空格 —— 第一下标记「记忆结束」，第二下才停表。
          非三盲或关闭分段时维持原样：一下停表。 */
@@ -1368,11 +1409,12 @@
   function release(cancel) {
     holding = false;
     clearTimeout(holdTimer);
-    if (els.stage) els.stage.classList.remove("is-holding");
+    holdBarStop();
     if (cancel) return;       /* 滑动取消：不进入计时 */
     if (state === "ready") startRun();
   }
   function abortKey() {
+    holdBarReset();
     if (state === "confirm") { discard(); return; }
     if (state === "running" || state === "inspect" || state === "ready") {
       stopRaf();
