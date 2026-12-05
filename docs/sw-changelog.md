@@ -4,6 +4,12 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v55（2026-12-05）
+
+v2.4.1 补「联想词出题」导航入口：`assets/js/site-nav.js` 在「魔方教练工具箱 → 公开工具」
+下新增 `assoc` 项（`/tools/3bld/association.html`，排在「棱块训练」之后）。
+该文件在 APP_SHELL 内 → CACHE v54 → v55。无清单结构变化。
+
 ## v54（2026-11-28）
 
 v2.3.1 三盲题型参数面板改就地展开：`tools/timer/timer.js`（新增纯 UI 态 `scrPanelOpen`、
