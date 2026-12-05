@@ -4,6 +4,11 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v59（2026-12-05）
+- 导航新增「联想词出题」入口（v2.6.4）：`/assets/js/site-nav.js` 在「魔方教练工具箱 → 公开工具」
+  下加 `assoc` 项，指向 `/tools/3bld/association.html`。
+- 递增原因：`/assets/js/site-nav.js` 属 APP_SHELL 预缓存资源。
+
 ## v58（2026-12-04）
 - 计时器触屏可点面积与字号补齐（v2.6.3）：`/tools/timer/timer.css` 在 `max-width:1024px` / `pointer:coarse` 下整体调整。
 - 递增原因：`/tools/timer/timer.css` 属 APP_SHELL 预缓存资源。
