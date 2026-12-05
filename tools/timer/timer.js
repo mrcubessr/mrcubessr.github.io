@@ -649,6 +649,16 @@
   /* 三盲解法面板的显隐：默认“计时后才显示”（复盘用），也可在参数里设为“立即显示”。
      showAfter=true 时：仅在计时完成（state=confirm）后显示；立即显示时随时可见。 */
   function updateBldReveal() {
+    applyBldReveal();
+    /* 显隐一变，桌面抽屉的「上展开图 / 下读码块」分高模式也要跟着切（见 syncDrawerBldClass） */
+    syncDrawerBldClass();
+  }
+  /* 桌面抽屉：只有三盲（或复盘）才有下方读码块，速拧时展开图应整列到底。
+     用 body 类而不是 CSS :has()，老内核也能兼容。 */
+  function syncDrawerBldClass() {
+    document.body.classList.toggle("tm-drawer-bld", !!(els.bld && !els.bld.hidden));
+  }
+  function applyBldReveal() {
     if (opt.event !== "bld" || !els.bld) { if (els.bld) els.bld.hidden = true; return; }
     var showAfter = !opt.bld || opt.bld.showAfter !== false;
     /* v2.2.7：复盘是「无条件显示解法」的最高优先级场景。
@@ -710,6 +720,8 @@
   /* 打乱区的回放态 / 当前态切换；withSolution = 是否连解法一起回放（三盲） */
   function setReplayUI(on, num, dnfReason, withSolution) {
     var blk = els.scrambleBlock || els.scramble;
+    /* 回放会直接改 els.bld.hidden（三盲显示、速拧隐藏），桌面抽屉的分高模式同步 */
+    if (typeof syncDrawerBldClass === "function") syncDrawerBldClass();
     if (els.replayBar) els.replayBar.hidden = !on;
     if (on && els.replayTxt) {
       els.replayTxt.innerHTML = "正在回放 <b>#" + num + "</b> 的打乱" +
@@ -1328,23 +1340,64 @@
     renderList();
   }
 
+  /* ---------- 长按充能条（v2.5.2） ----------
+     与按下 / 松开严格同步：holdBarStart 写时长并重启动画，holdBarFlash 在到达
+     阈值那一刻把条打满、转绿、放光环，420ms 后收起（此时表已经起/已就绪）。
+     CSS 的动画时长取 --tm-hold-ms，改阈值时这里和 CSS 不用各改一遍。 */
+  var _holdFlash = 0;
+  function holdBarStart(ms) {
+    if (!els.stage) return;
+    clearTimeout(_holdFlash);
+    els.stage.classList.remove("is-charged", "is-holding");
+    els.stage.style.setProperty("--tm-hold-ms", Math.max(80, ms | 0) + "ms");
+    void els.stage.offsetWidth;   /* 强制回流：连续按住时动画才会从 0 重新走 */
+    els.stage.classList.add("is-holding");
+  }
+  function holdBarStop() {
+    /* 只收“充能中”，不动“已上弦”的绿色闪现：松手起表那 420ms 要留给闪一下，
+       否则按下→松开间隔太短时用户根本看不到条充满。 */
+    if (!els.stage) return;
+    els.stage.classList.remove("is-holding");
+  }
+  function holdBarReset() {
+    if (!els.stage) return;
+    clearTimeout(_holdFlash);
+    els.stage.classList.remove("is-holding", "is-charged");
+  }
+  function holdBarFlash() {
+    if (!els.stage) return;
+    els.stage.classList.remove("is-holding");
+    els.stage.classList.add("is-charged");
+    clearTimeout(_holdFlash);
+    _holdFlash = setTimeout(function () {
+      if (els.stage) els.stage.classList.remove("is-charged");
+    }, 420);
+  }
+
   /* ---------- 按键 / 指针 ---------- */
   function press() {
     if (holding) return;
     holding = true;
     if (state === "idle") {
       /* 长按才触发，避免手机上点按 / 误触直接开始计时 */
-      if (els.stage) els.stage.classList.add("is-holding");
+      holdBarStart(ARM_MS);
       paint();   /* 显示“保持按住…”提示 */
       holdTimer = setTimeout(function () {
         if (state !== "idle" || !holding) return;
-        if (els.stage) els.stage.classList.remove("is-holding");
+        holdBarFlash();
         if (opt.inspect > 0) startInspect(); else toReady();
         paint();
       }, ARM_MS);
       return;
     }
-    if (state === "inspect") { holdTimer = setTimeout(toReady, HOLD_MS); return; }
+    if (state === "inspect") {
+      holdBarStart(HOLD_MS);
+      holdTimer = setTimeout(function () {
+        holdBarFlash();
+        toReady();
+      }, HOLD_MS);
+      return;
+    }
     if (state === "running") {
       /* 三盲分段计时：全程只用空格 —— 第一下标记「记忆结束」，第二下才停表。
          非三盲或关闭分段时维持原样：一下停表。 */
@@ -1356,11 +1409,12 @@
   function release(cancel) {
     holding = false;
     clearTimeout(holdTimer);
-    if (els.stage) els.stage.classList.remove("is-holding");
+    holdBarStop();
     if (cancel) return;       /* 滑动取消：不进入计时 */
     if (state === "ready") startRun();
   }
   function abortKey() {
+    holdBarReset();
     if (state === "confirm") { discard(); return; }
     if (state === "running" || state === "inspect" || state === "ready") {
       stopRaf();
@@ -1707,6 +1761,37 @@
   }
 
   /* ---------- 成绩列表 ---------- */
+  /* 表头与数据行共用同一套 grid 列宽，但表头在 .tm-list 这个滚动容器外面：
+     Windows 下滚动条占 15px，行宽比表头窄 15px，后五列整体错位（体检报告 P1-1）。
+     这里把实测差值写进 --tm-sbw，timer.css 的表头用 margin-right 让位；
+     macOS / 手机的覆盖式滚动条差值本来就是 0，不会误推。 */
+  var _sbwFrame = 0;
+  var _sbwTimer = 0;
+  var _sbwRO = null;
+  function syncListScrollbar() {
+    var l = els.list;
+    if (!l) return;
+    /* 滚动条会随行数 / 高度晚一拍出现或消失；用 ResizeObserver 兜住所有后续变化
+       （窗口缩放、字号调整、抽屉让位），否则会留下「已经不滚了但还在让位」的错位。 */
+    if (_sbwRO === null && window.ResizeObserver) {
+      try {
+        _sbwRO = new ResizeObserver(function () { scheduleListScrollbar(); });
+        _sbwRO.observe(l);
+      } catch (e) { _sbwRO = false; }
+    }
+    var w = Math.max(0, l.offsetWidth - l.clientWidth);
+    document.documentElement.style.setProperty("--tm-sbw", w + "px");
+  }
+  function scheduleListScrollbar() {
+    if (_sbwFrame) return;
+    _sbwFrame = requestAnimationFrame(function () {
+      _sbwFrame = 0;
+      syncListScrollbar();
+      /* 第二拍：行刚插进去时高度还在变，滚动条可能还没出现，180ms 后再校一次 */
+      clearTimeout(_sbwTimer);
+      _sbwTimer = setTimeout(syncListScrollbar, 180);
+    });
+  }
   function renderList() {
     var arr = solves(), list = els.list;
     list.innerHTML = "";
@@ -1728,7 +1813,7 @@
 
     refreshAo();
 
-    if (!has) return;
+    if (!has) { scheduleListScrollbar(); return; }
 
     var show = Math.min(arr.length, MAX_ROWS);
     var s = S.sessionStats(arr);
@@ -1838,6 +1923,7 @@
       frag.appendChild(more);
     }
     list.appendChild(frag);
+    scheduleListScrollbar();   /* 行数 / 内容宽度变了，滚动条是否出现也会变 */
   }
   function avgCell(v) {
     var sp = document.createElement("span");
@@ -2614,6 +2700,31 @@
     r.style.setProperty("--tm-time-scale", String(opt.timeScale));
     if (els.fontScrambleVal) els.fontScrambleVal.textContent = Math.round(opt.scrambleScale * 100) + "%";
     if (els.fontTimeVal) els.fontTimeVal.textContent = Math.round(opt.timeScale * 100) + "%";
+    syncSideHeight();   /* 字号变了，左栏工具宫格的按钮行高跟着变 */
+  }
+
+  /* ---------- 桌面左栏：工具面板高度跟随内容（v2.5.1） ----------
+     面板是 fixed 在左上角的方块，列表用 padding-top 给它让位。原来两处都用
+     --tm-side-w（正方形），宽屏 420px 时按钮其实只排到 ~215px，于是成绩列表
+     上方空出两百多像素的空白。这里量出面板真实高度写进 --tm-side-h，
+     面板 height 与列表 padding-top 都改用它，空白消失、列表能多显示几行。 */
+  var _sideTimer = 0;
+  function syncSideHeight() {
+    var doc = document.documentElement;
+    var panel = document.getElementById("tm-tools-panel");
+    if (!panel) return;
+    var desk = window.matchMedia && window.matchMedia("(min-width: 1025px) and (min-height: 660px)").matches;
+    if (!desk) { doc.style.removeProperty("--tm-side-h"); return; }
+    var prev = panel.style.height;
+    panel.style.height = "auto";
+    var h = panel.offsetHeight;
+    panel.style.height = prev;
+    if (!h) return;
+    doc.style.setProperty("--tm-side-h", h + "px");
+  }
+  function scheduleSideHeight() {
+    clearTimeout(_sideTimer);
+    _sideTimer = setTimeout(syncSideHeight, 120);
   }
 
   /* ---------- 展开图皮肤 / 大小 / 打乱颜色（v2.2.0-D） ----------
@@ -3743,6 +3854,9 @@
     if (!els.stage) return;
 
     loadData(); loadOpt(); applyFontScale(); applyNetStyle(); syncNetSettingsUI();
+    /* 字体/图标加载完再量一次左栏工具面板高度（首帧量到的是回退字体下的行高） */
+    if (document.readyState === "complete") setTimeout(scheduleSideHeight, 60);
+    else window.addEventListener("load", function () { setTimeout(scheduleSideHeight, 60); });
 
     /* 云端同步把数据写进 localStorage 后自动重读并重绘（下载/双向同步后无需手动刷新）。
        引擎在应用远端快照后会派发 sync:status，detail 里带 result.kind。 */
@@ -4133,16 +4247,41 @@
     /* 工具面板（桌面横版）：入口点击弹出右下角面板，点面板外收起（v2.2.0-B） */
     /* 桌面锁屏：右侧展开图/读码抽屉的开关（手机端按钮由 CSS 隐藏，不参与） */
     function toggleDrawer(on) {
-      var open = on == null ? !document.body.classList.contains("tm-drawer-open") : !!on;
+      var wasOpen = document.body.classList.contains("tm-drawer-open");
+      var open = on == null ? !wasOpen : !!on;
       document.body.classList.toggle("tm-drawer-open", open);
       if (els.drawerToggle) {
         els.drawerToggle.setAttribute("aria-expanded", String(open));
         els.drawerToggle.textContent = open ? "▦ 收起展开图" : "▦ 展开图";
       }
+      syncDrawerBldClass();
       syncDisplaySettingsUI();
+      /* 抽屉把展开图从「栏内小图」换成「整幅大图」：容器宽度变了，而 canvas 的
+         style.width 是按绘制当时的容器宽算死的（cube-net.js），必须等一帧布局
+         稳定后按新宽度重绘，否则会被 max-width 拉伸、贴纸变糊。 */
+      if (open !== wasOpen) {
+        requestAnimationFrame(function () { renderNet(); });
+      }
     }
     if (els.drawerToggle) els.drawerToggle.addEventListener("click", function () { toggleDrawer(); });
     if (els.drawerClose) els.drawerClose.addEventListener("click", function () { toggleDrawer(false); });
+    /* 弹窗与展开图抽屉互斥：弹窗是真正意义上的模态层，抽屉留在下面既会从玻璃底
+       透出来（设置/统计弹窗是半透明的），又抢不到焦点。任一弹窗转成可见就收起抽屉，
+       用户关掉弹窗可以再点一次「展开图」拿回来。 */
+    (function watchModalOpen() {
+      if (typeof MutationObserver !== "function") return;
+      var modals = document.querySelectorAll(".tm-modal");
+      if (!modals.length) return;
+      var mo = new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].target.hidden) continue;
+          if (!document.body.classList.contains("tm-drawer-open")) return;
+          toggleDrawer(false);
+          return;
+        }
+      });
+      for (var i = 0; i < modals.length; i++) mo.observe(modals[i], { attributes: true, attributeFilter: ["hidden"] });
+    })();
     if (els.toolsLaunch && els.toolsWrap) {
       els.toolsLaunch.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -4225,6 +4364,8 @@
     window.addEventListener("resize", function () {
       clearTimeout(_rpTimer);
       _rpTimer = setTimeout(relocateBldParams, 150);
+      scheduleSideHeight();   /* 左栏工具面板高度随宽度/断点变化 */
+      scheduleListScrollbar();   /* 列表可能从「不滚动」变成「要滚动条」，差值要重算 */
     });
 
     /* 网页放大 / 缩放（Ctrl+、系统缩放、窗口调整）后布局宽度变化：

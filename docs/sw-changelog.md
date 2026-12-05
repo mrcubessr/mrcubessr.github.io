@@ -4,11 +4,29 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
-## v55（2026-12-05）
+## v58（2026-12-04）
+- 计时器触屏可点面积与字号补齐（v2.6.3）：`/tools/timer/timer.css` 在 `max-width:1024px` / `pointer:coarse` 下整体调整。
+- 递增原因：`/tools/timer/timer.css` 属 APP_SHELL 预缓存资源。
 
-v2.4.1 补「联想词出题」导航入口：`assets/js/site-nav.js` 在「魔方教练工具箱 → 公开工具」
-下新增 `assoc` 项（`/tools/3bld/association.html`，排在「棱块训练」之后）。
-该文件在 APP_SHELL 内 → CACHE v54 → v55。无清单结构变化。
+## v57（2026-12-04）
+
+- 计时器 UI 体检修复（v2.6.2）：成绩列表表头列错位、抽屉打开时 KPI 折行、
+  手机设置弹窗重叠、玻璃下弹窗透字、明暗主题弱化文字对比度。
+- 递增原因：`/tools/timer/timer.css`、`/tools/timer/timer.js` 属 APP_SHELL 预缓存资源。
+
+## v56（2026-12-04）
+
+v2.6.0 站点设置三合一 + iPad 横屏导航修复：新增 `assets/js/site-settings.js`、`assets/css/site-settings.css`（两者已加入 APP_SHELL），改动 `assets/js/site-nav.js`（CAN_HOVER 能力检测、触屏默认展开、peek 门禁、设置入口）、`assets/js/glass-theme.js`（`GlassTheme.profile()/setProfile()`）、`index.html`（主页设置区块）。CACHE v55 → v56，清单结构有新增。
+
+## v55（2026-12-04）
+
+v2.5.1 + v2.5.2 两版计时器改动合并递增一次：`tools/timer/timer.css`（成绩列表列宽/左栏 clamp、
+打乱条加高、展开图抽屉让位重写、长按充能条）、`tools/timer/timer.js`（`--tm-side-h` 同步、
+`syncDrawerBldClass`、抽屉重绘、充能条 `holdBarStart/Stop/Reset/Flash`）、
+`tools/timer/index.html`（`#tm-holdbar` 节点）。三文件均在 APP_SHELL 内 → CACHE v54 → v55。
+无清单结构变化。
+
+> 注：v2.5.1 发布时漏递增（当时只改了这三个文件的内容），本次一并补上。
 
 ## v54（2026-11-28）
 

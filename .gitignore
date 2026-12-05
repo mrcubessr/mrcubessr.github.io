@@ -17,3 +17,6 @@ tools/srs/scripts/raz-pipeline/_ocr_tmp.png
 
 # 抓取类构建脚本的本地缓存（源站 html，可重新抓取）
 tools/cfop/scripts/.cache/
+
+# WorkBuddy 编辑器的会话标记文件（本地工具产物，不进仓库）
+.wbapp_*.genie

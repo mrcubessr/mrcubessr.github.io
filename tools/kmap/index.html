@@ -169,6 +169,47 @@ body{
 .formula-grid .fg-item .fg-form{color:var(--fg-2);font-size:15px}
 .fg-hard code{color:var(--km-red)!important}
 
+/* 公式 · B站手法视频入口（每条公式右侧小按钮） */
+.formula-grid .fg-item{display:flex;align-items:baseline;gap:8px}
+.fg-vid{
+  margin-left:auto;flex-shrink:0;align-self:center;
+  display:inline-flex;align-items:center;gap:3px;
+  padding:1px 7px;font-size:10.5px;font-weight:700;letter-spacing:.5px;line-height:1.7;
+  color:var(--km-teal-l);background:rgba(46,168,154,.10);
+  border:1px solid rgba(46,168,154,.35);text-decoration:none;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.fg-vid::before{content:'▶';font-size:9px}
+.fg-vid:hover{background:rgba(46,168,154,.22);border-color:var(--km-teal-l);color:var(--km-teal)}
+.fg-vid:focus-visible{outline:2px solid var(--km-teal-l);outline-offset:2px}
+.fg-note{font-size:11px;color:var(--fg-3);letter-spacing:.5px;margin:-2px 0 14px;line-height:1.7}
+.fg-note a{color:var(--km-teal-l);text-decoration:none;border-bottom:1px dashed rgba(46,168,154,.5)}
+.fg-note a:hover{color:var(--km-teal)}
+
+/* 顶部 · B站视频合集入口（内容区横幅） */
+.vid-band{
+  display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--km-teal);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.vid-band:hover{background:rgba(46,168,154,.07);transform:translateY(-1px)}
+.vid-band:focus-visible{outline:2px solid var(--km-teal-l);outline-offset:2px}
+.vid-band__ic{
+  width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--km-teal-l);background:rgba(46,168,154,.12);
+  border:1px solid rgba(46,168,154,.32);
+}
+.vid-band__tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vid-band__tx b{font-size:14px;font-weight:700;letter-spacing:1px;color:var(--fg)}
+.vid-band__tx i{font-size:12px;font-style:normal;color:var(--fg-3);letter-spacing:.3px;line-height:1.5}
+.vid-band__go{
+  margin-left:auto;flex-shrink:0;font-size:12px;font-weight:700;letter-spacing:1px;
+  color:var(--km-teal-l);background:rgba(46,168,154,.10);
+  border:1px solid rgba(46,168,154,.35);padding:7px 14px;
+  transition:background .2s,border-color .2s;
+}
+.vid-band:hover .vid-band__go{background:rgba(46,168,154,.2);border-color:var(--km-teal-l)}
+
 /* 角块编码联想记忆图 */
 .cm-band{background:var(--surface);border-radius:0;border:1px solid var(--line);padding:22px;grid-column:1/-1}
 .cm-band .block-title{margin-bottom:12px}
@@ -218,6 +259,9 @@ body{
   .mm-node.final{width:50px;height:50px;font-size:20px}
   .mm-arrow{font-size:15px}
   .panel-bottom{grid-template-columns:1fr}
+  .vid-band{flex-wrap:wrap;gap:10px;padding:14px}
+  .vid-band__tx{flex:1 1 60%}
+  .vid-band__go{width:100%;margin-left:0;text-align:center}
 }
 </style>
 <script>(function(){try{var d=document.documentElement,q=location.search;var off=/[?&]glass=off(?:&|$)/.test(q)||localStorage.getItem('mf_glass_on')==='0';d.setAttribute('data-glass',off?'off':'on');var w=localStorage.getItem('mf_glass_wall');d.setAttribute('data-g-wall',(w==='aurora'||w==='aurora-b'||w==='none'||w==='image')?w:'aurora');}catch(e){document.documentElement.setAttribute('data-glass','on');}})();</script>
@@ -288,6 +332,16 @@ body{
 
 <!-- ======== 中央面板 ======== -->
 <div class="panel-c">
+
+<!-- 配套视频 · B站合集入口（全站大标题被 site-shell 隐藏，入口放内容区顶部） -->
+<a class="vid-band" href="https://www.bilibili.com/video/BV1Dusg6VEnd" target="_blank" rel="noopener noreferrer" title="在 B 站打开合集：二阶魔方盲拧公式手法演示">
+  <span class="vid-band__ic">▶</span>
+  <span class="vid-band__tx">
+    <b>配套视频 · 二阶魔方盲拧公式手法演示</b>
+    <i>B站合集 16 条，逐条演示手法 —— 下方每条公式右侧的「▶ 手法」可直接跳到对应视频</i>
+  </span>
+  <span class="vid-band__go">观看合集 ↗</span>
+</a>
 
 <div style="display:grid;grid-template-columns:1fr 420px;gap:16px;margin-bottom:4px">
   <!-- 盲拧实战流程 -->
@@ -443,6 +497,7 @@ body{
   <!-- 全部公式速查（合并原 G拓展/D拓展/特殊/全部） -->
   <div class="block">
     <div class="block-title orange">全部 17 条公式 · 分类速查</div>
+    <div class="fg-note">点公式后的 <b>▶ 手法</b> 可看该条公式的 B 站手法演示视频，完整合集见 <a href="https://www.bilibili.com/video/BV1Dusg6VEnd" target="_blank" rel="noopener noreferrer">二阶魔方盲拧公式手法演示</a>（已录 16 条；G / D 两条基础互换暂未收录）。</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 24px">
 
       <!-- G族 -->
@@ -455,20 +510,20 @@ body{
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--yellow-l);letter-spacing:1px;margin:10px 0 6px">G 拓展（背面）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item"><code>S</code><span class="fg-form">弹 + G + 背</span></div>
-          <div class="fg-item"><code>E</code><span class="fg-form">背 + G + 弹</span></div>
-          <div class="fg-item"><code>O</code><span class="fg-form">背背 + G + 弹弹</span></div>
+          <div class="fg-item"><code>S</code><span class="fg-form">弹 + G + 背</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEBH" target="_blank" rel="noopener noreferrer" title="B站手法演示 · S 公式" aria-label="S 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>E</code><span class="fg-form">背 + G + 弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEEU" target="_blank" rel="noopener noreferrer" title="B站手法演示 · E 公式" aria-label="E 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>O</code><span class="fg-form">背背 + G + 弹弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Susg6VEbR" target="_blank" rel="noopener noreferrer" title="B站手法演示 · O 公式" aria-label="O 公式手法演示视频">手法</a></div>
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--blue-l);letter-spacing:1px;margin:10px 0 6px">G 拓展（上下）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item"><code>A</code><span class="fg-form">上上 + 背背 + G + 弹弹 + 下下</span></div>
-          <div class="fg-item"><code>F</code><span class="fg-form">上 + 背背 + G + 弹弹 + 下</span></div>
-          <div class="fg-item"><code>N</code><span class="fg-form">下 + 背背 + G + 弹弹 + 上</span></div>
+          <div class="fg-item"><code>A</code><span class="fg-form">上上 + 背背 + G + 弹弹 + 下下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEnd" target="_blank" rel="noopener noreferrer" title="B站手法演示 · A 公式" aria-label="A 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>F</code><span class="fg-form">上 + 背背 + G + 弹弹 + 下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1husg65EG3" target="_blank" rel="noopener noreferrer" title="B站手法演示 · F 公式" aria-label="F 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>N</code><span class="fg-form">下 + 背背 + G + 弹弹 + 上</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1gusg65EYR" target="_blank" rel="noopener noreferrer" title="B站手法演示 · N 公式" aria-label="N 公式手法演示视频">手法</a></div>
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;margin:10px 0 6px">特殊（基于 G）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item"><code>C</code><span class="fg-form">上 + 背 + G + 弹 + 下</span></div>
-          <div class="fg-item"><code>M</code><span class="fg-form">上上 + 背 + G + 弹 + 下下</span></div>
+          <div class="fg-item"><code>C</code><span class="fg-form">上 + 背 + G + 弹 + 下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Susg6VEbV" target="_blank" rel="noopener noreferrer" title="B站手法演示 · C 公式" aria-label="C 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>M</code><span class="fg-form">上上 + 背 + G + 弹 + 下下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV18usg65ExE" target="_blank" rel="noopener noreferrer" title="B站手法演示 · M 公式" aria-label="M 公式手法演示视频">手法</a></div>
         </div>
       </div>
 
@@ -482,20 +537,20 @@ body{
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--blue-l);letter-spacing:1px;margin:10px 0 6px">D 拓展（背面）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item"><code>I</code><span class="fg-form">弹 + D + 背</span></div>
-          <div class="fg-item"><code>Q</code><span class="fg-form">背 + D + 弹</span></div>
-          <div class="fg-item"><code>R</code><span class="fg-form">背背 + D + 弹弹</span></div>
+          <div class="fg-item"><code>I</code><span class="fg-form">弹 + D + 背</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEPy" target="_blank" rel="noopener noreferrer" title="B站手法演示 · I 公式" aria-label="I 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>Q</code><span class="fg-form">背 + D + 弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1gusg65Eyu" target="_blank" rel="noopener noreferrer" title="B站手法演示 · Q 公式" aria-label="Q 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>R</code><span class="fg-form">背背 + D + 弹弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEg9" target="_blank" rel="noopener noreferrer" title="B站手法演示 · R 公式" aria-label="R 公式手法演示视频">手法</a></div>
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--purple-l);letter-spacing:1px;margin:10px 0 6px">D 拓展（上下）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item"><code>W</code><span class="fg-form">上上 + D + 下下</span></div>
-          <div class="fg-item"><code>B</code><span class="fg-form">上 + D + 下</span></div>
-          <div class="fg-item"><code>P</code><span class="fg-form">下 + D + 上</span></div>
+          <div class="fg-item"><code>W</code><span class="fg-form">上上 + D + 下下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEJA" target="_blank" rel="noopener noreferrer" title="B站手法演示 · W 公式" aria-label="W 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>B</code><span class="fg-form">上 + D + 下</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEV7" target="_blank" rel="noopener noreferrer" title="B站手法演示 · B 公式" aria-label="B 公式手法演示视频">手法</a></div>
+          <div class="fg-item"><code>P</code><span class="fg-form">下 + D + 上</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEY6" target="_blank" rel="noopener noreferrer" title="B站手法演示 · P 公式" aria-label="P 公式手法演示视频">手法</a></div>
         </div>
         <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;margin:10px 0 6px">特殊（基于 D）</div>
         <div class="formula-grid" style="grid-template-columns:1fr">
-          <div class="fg-item fg-hard"><code>T</code><span class="fg-form">背下 + D + 上弹</span></div>
-          <div class="fg-item fg-hard"><code>H</code><span class="fg-form">背背下 + D + 上弹弹</span></div>
+          <div class="fg-item fg-hard"><code>T</code><span class="fg-form">背下 + D + 上弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV1Dusg6VEeA" target="_blank" rel="noopener noreferrer" title="B站手法演示 · T 公式" aria-label="T 公式手法演示视频">手法</a></div>
+          <div class="fg-item fg-hard"><code>H</code><span class="fg-form">背背下 + D + 上弹弹</span><a class="fg-vid" href="https://www.bilibili.com/video/BV13usg65EFd" target="_blank" rel="noopener noreferrer" title="B站手法演示 · H 公式" aria-label="H 公式手法演示视频">手法</a></div>
         </div>
       </div>
     </div>

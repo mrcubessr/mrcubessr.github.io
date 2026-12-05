@@ -947,7 +947,18 @@
     close: close,
     enable: function (v) { state.on = !!v; apply(); save(true); },
     set: function (k, v) { state[k] = v; apply(); save(true); },
-    state: function () { return clone(state); }
+    state: function () { return clone(state); },
+    /* v2.6.0：数值项是「深色/浅色各一套」存在 state.dark / state.light 里的，
+       上面那个 set() 只写顶层键，写不进明暗档案。统一设置面板要用到，
+       这里补两个口子：profile() 读当前档位，setProfile(k,v) 写当前档位。 */
+    profile: function () { return clone(prof()); },
+    setProfile: function (k, v) {
+      var o = state[mode()];
+      if (!o) { o = state[mode()] = (mode() === 'light' ? profileLight() : profileDark()); }
+      o[k] = v;
+      apply();
+      save(true);
+    }
   };
 
   if (document.readyState === 'loading') {

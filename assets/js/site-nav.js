@@ -132,9 +132,11 @@
       h += '</div></div>';
     }
 
-    /* 手机端抽屉里的「主题」项：桌面端由导航右上的图标按钮承担，此项在桌面隐藏。
-       文案由 theme.js 的 syncButtons() 写入，显示的是「点一下会切到哪个模式」。 */
-    h += '<button type="button" class="nav-link nav-theme-item" id="navThemeItem" data-theme-toggle></button>';
+    /* 窄屏抽屉里的「站点设置」项（v2.6.0）：原来这里是「主题」单项，
+       现在主题 / 配色 / 玻璃外观三个入口统一收进 site-settings.js 的同一个面板，
+       抽屉里只留一个总入口；桌面端由导航底部的 ⚙ 按钮承担，此项在桌面隐藏。 */
+    h += '<button type="button" class="nav-link nav-settings-item" id="navSettingsItem">'
+       + '<span aria-hidden="true">⚙</span> 站点设置</button>';
 
     h += '</div></div></nav>';
     return h;
@@ -260,14 +262,33 @@
   var NAV_HIDDEN_KEY = 'site_nav_hidden_v2';
   var NAV_HIDDEN_LEGACY_KEY = 'site_nav_hidden_v1';
 
+  /* v2.6.0 · 指针能力检测（修 iPad 横屏「导航点开就闪退」）
+     ---------------------------------------------------------
+     触屏没有真正的 hover：Safari 在手指按下时会补发一次合成的 mouseenter。
+     于是「悬停展开」在 iPad 上表现为 —— 按下 → nav-peek 滑出并把左缘『导航』条
+     display:none（见 site-shell.css）→ 抬起时 click 已经落不到那条上了
+     → mouseleave 后 160ms 撤掉 peek，侧栏滑回 = 用户说的「点出来就闪退」。
+     鼠标设备保留悬停展开；触屏设备直接禁用 peek，改成「点一下固定展开」。 */
+  var CAN_HOVER = (function () {
+    try {
+      if (!window.matchMedia) return true;
+      return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    } catch (e) { return true; }
+  })();
+
   function isNavHidden() {
     try {
       /* 一次性清理旧版永久记忆键 */
       try { localStorage.removeItem(NAV_HIDDEN_LEGACY_KEY); } catch (e2) {}
-      /* v2.0.56：默认收起 —— 无记录或 '1' 都视为收起，仅 '0'（用户曾固定展开）才展开。
-         配合下方悬停展开：进入任意页面侧栏都是收起的，鼠标移到左缘『导航』条才临时滑出。 */
-      return sessionStorage.getItem(NAV_HIDDEN_KEY) !== '0';
-    } catch (e) { return true; }      /* 隐私模式 / 禁用存储时静默降级：保守收起 */
+      /* v2.0.56 起默认收起，配合悬停展开。
+         v2.6.0：触屏（iPad 横屏等）没有悬停，默认收起等于导航基本不可达，
+         所以无记录时改为「能不能悬停」决定默认值：鼠标收起、触屏展开。
+         显式记忆（'0' 展开 / '1' 收起）始终优先。 */
+      var saved = sessionStorage.getItem(NAV_HIDDEN_KEY);
+      if (saved === '0') return false;
+      if (saved === '1') return true;
+      return CAN_HOVER;
+    } catch (e) { return CAN_HOVER; }   /* 隐私模式 / 禁用存储时静默降级 */
   }
 
   function setNavHidden(hidden) {
@@ -299,18 +320,21 @@
   }
 
   /* 悬停展开（v2.0.56）：默认收起时，鼠标移到左缘『导航』条或侧栏上即临时滑出，离开自动收回。
-     不写 storage —— 纯临时态；想固定常驻展开就点侧栏内的收起按钮（钉住，写 '0'）。 */
+     不写 storage —— 纯临时态；想固定常驻展开就点侧栏内的收起按钮（钉住，写 '0'）。
+     v2.6.0：只在真正有 hover 的设备上启用（见 CAN_HOVER），触屏一律走点击钉住。 */
   var navPeekTimer = null;
   function openNavPeek() {
+    if (!CAN_HOVER) return;                     /* 触屏合成 mouseenter 会让 peek 变成「闪退」 */
     if (!isDesktop()) return;                   /* 窄屏是顶部条 + 抽屉，不收起、不 peek */
     if (!isNavHidden()) return;                 /* 已固定展开则无需 peek */
     if (navPeekTimer) { clearTimeout(navPeekTimer); navPeekTimer = null; }
     document.body.classList.add('nav-peek');
   }
   function closeNavPeek() {
+    if (!CAN_HOVER) return;
     if (navPeekTimer) clearTimeout(navPeekTimer);
     navPeekTimer = setTimeout(function () {
-      document.body.classList.remove('nav-peek');
+      document.body.classList.remove("nav-peek");
       navPeekTimer = null;
     }, 160);
   }
@@ -573,6 +597,42 @@
   }
 
   /* ---------------------------------------------------------
+     站点设置组件：运行时注入 assets/js/site-settings.js（v2.6.0）
+     把原来分散的三处主题相关入口——theme.js 的主题按钮、palette.js 的配色面板、
+     glass-theme.js 的玻璃面板——收拢成一个「主题 / 配色 / 玻璃外观」面板。
+     组件自己注入 site-settings.css 并在导航里放 ⚙ 入口，所以全站 80 个页面
+     零改动：只要引了 site-nav.js 的页面自动获得统一设置入口。
+     三个引擎本身的 localStorage 键与首屏防闪逻辑完全不动。
+     --------------------------------------------------------- */
+  var SETTINGS_JS = '/assets/js/site-settings.js';
+
+  function ensureSettingsJS() {
+    if (window.SiteSettings) return;
+    if (document.querySelector('script[data-site-settings-js]')) return;
+    var s = document.createElement('script');
+    s.src = SETTINGS_JS;
+    s.async = true;
+    s.setAttribute('data-site-settings-js', '');
+    document.head.appendChild(s);
+  }
+
+  /* 打开设置面板；脚本还没就绪时先等它加载完再开（避免点了没反应） */
+  function openSettings() {
+    if (window.SiteSettings) { window.SiteSettings.open(); return; }
+    ensureSettingsJS();
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries += 1;
+      if (window.SiteSettings) {
+        clearInterval(iv);
+        window.SiteSettings.open();
+      } else if (tries > 40) {
+        clearInterval(iv);
+      }
+    }, 100);
+  }
+
+  /* ---------------------------------------------------------
      交互控件 ARIA 状态同步（阶段四 · 可访问性收尾）
      分段按钮 / 选项卡原本只用 .active 类表达选中态，屏幕阅读器读不到。
      这里统一补 aria-pressed，并用 MutationObserver 跟随 .active 类变化自动同步，
@@ -625,6 +685,7 @@
     ensureFavicon();
     ensureManifest();
     ensureServiceWorker();
+    ensureSettingsJS();
     initAriaState(document);
     var placeholder = document.querySelector('[data-site-nav]');
     if (placeholder && !document.getElementById('siteNav')) {
@@ -636,14 +697,14 @@
     bindNav(nav);
     initNavCollapse();
 
-    /* 手机端抽屉里的「主题」项：接上 theme.js 引擎（浅色 ↔ 深色），
-       点完顺手收起抽屉，好让用户立刻看到整页换了主题。
-       注意：主题按钮自身会 stopPropagation，所以收抽屉要单独绑。 */
-    var themeItem = document.getElementById('navThemeItem');
-    if (themeItem && window.Theme && window.Theme.attach) {
-      window.Theme.attach(themeItem);
-      themeItem.addEventListener('click', function () {
+    /* 窄屏抽屉里的「站点设置」项：打开统一设置面板（主题 / 配色 / 玻璃外观）。
+       点完顺手收起抽屉，好让用户立刻看到整页变化。
+       桌面端这一项被 CSS 隐藏，入口换成导航底部的 ⚙ 按钮（由 site-settings.js 注入）。 */
+    var settingsItem = document.getElementById('navSettingsItem');
+    if (settingsItem) {
+      settingsItem.addEventListener('click', function () {
         setDrawer(false);
+        openSettings();
       });
     }
 

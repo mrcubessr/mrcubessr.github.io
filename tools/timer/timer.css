@@ -346,6 +346,11 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
 }
 .tm-list-head span:not(:first-child) { text-align: right; }
 .tm-list { list-style: none; margin: 0; padding: 0; max-height: min(62vh, 620px); overflow-y: auto; }
+/* 表头与数据行共用一套 grid 列宽，但表头在滚动容器外面：Windows 滚动条占 15px，
+   行宽比表头窄 15px，「时间 / ao5 / ao12 / ao100」就会整体比数字右移一列宽（v2.6.2 修）。
+   用 margin 而不是 padding 让位：本文件后面多处用 padding 简写重置内边距，
+   margin 不会被带掉；--tm-sbw 由 timer.js 实测写入，macOS / 手机覆盖式滚动条为 0。 */
+.tm-list-head { margin-right: var(--tm-sbw, 0px); }
 .tm-list__item { border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .tm-list__item:last-child { border-bottom: 0; }
 .tm-list__item:hover { background: var(--surface-2); }
@@ -370,8 +375,10 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
 .tm-list__del:hover { border-color: var(--red); color: var(--red); }
 .tm-empty { margin: 0; padding: 22px 16px; text-align: center; font-size: 13px; color: var(--fg-3); }
 
-/* ---------- 统计弹窗 ---------- */
-.tm-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; }
+/* ---------- 统计弹窗 ----------
+   z-index 80 → 98：桌面展开图抽屉（z-index 95–97）是后加的，弹窗必须压在它上面，
+   否则「开着展开图再点设置 / 成绩详情」时弹窗右半边藏在抽屉底下。 */
+.tm-modal { position: fixed; inset: 0; z-index: 98; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .tm-modal[hidden] { display: none; }
 .tm-modal__mask { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
 .tm-modal__panel {
@@ -380,6 +387,12 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--line-2); border-radius: 0;
   box-shadow: var(--menu-shadow);
+}
+/* 玻璃主题会把 .tm-modal__panel 一起做成磨砂半透明；计时页弹窗背后正好是 340px
+   的计时数字，会直接透上来糊住标题和输入框（v2.6.2 修）。这两处强制实色。 */
+html[data-glass="on"] #tm-settings-modal .tm-modal__panel,
+html[data-glass="on"] #tm-modal .tm-modal__panel {
+  background: var(--surface-solid, var(--surface));
 }
 .tm-modal__head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -535,17 +548,101 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
 .tm-bld__empty { font-size: 13px; color: var(--fg-3); }
 
 /* 计时长按时反馈：提示“保持按住” */
-.tm-stage.is-holding { border-color: var(--tm-accent); box-shadow: 0 0 0 3px var(--brand-soft); }
+.tm-stage.is-holding { border-color: var(--tm-accent); box-shadow: 0 0 0 3px var(--brand-soft), 0 0 26px -8px var(--tm-accent); }
+/* 充能期间数字外发一层冷色辉光，和充能条同调 */
+.tm-stage.is-holding .tm-time { text-shadow: 0 0 26px rgba(69, 208, 255, .4), 0 0 10px rgba(69, 208, 255, .28); }
 
-/* 长按启动的进度反馈（v2.0.55）：保持窗口内底部进度条从 0 涨到 100%，
-   把"要按多久才起表"变成看得见的东西 —— 之前只有边框变色，
-   新手短按没反应也不知道原因。时长必须与 timer.js 的 ARM_MS(350) 一致。 */
-.tm-stage.is-holding::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-  background: var(--tm-accent); transform: scaleX(0); transform-origin: left center;
-  animation: tm-hold-progress 350ms linear forwards;
+/* ---------- 长按启动的「充能条」（v2.5.2） ----------
+   按住空格 / 计时区时，数字下方浮出一条发光进度条：从左向右充满，前缘有个拖尾
+   光点，条内一道高光持续流动；充满的瞬间整条转绿、打出一圈扩散光环、数字轻跳
+   一下 —— 不用读提示文字也知道「现在可以松手了」。
+   时长由 timer.js 写入 --tm-hold-ms（速拧 = ARM_MS 350ms，观察态 = HOLD_MS
+   300ms），必须和实际 setTimeout 阈值保持一致，否则条走完了表还没起。
+   绝对定位：不占布局，出现/消失时数字不会上下跳。 */
+.tm-holdbar {
+  position: absolute; left: 50%; bottom: clamp(16px, 6%, 40px);
+  width: min(64%, 460px); height: 12px;
+  border-radius: 999px;
+  opacity: 0; transform: translate(-50%, 8px);
+  transition: opacity .18s ease, transform .18s cubic-bezier(.2, .7, .3, 1);
+  pointer-events: none; z-index: 2;
 }
-@keyframes tm-hold-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tm-stage.is-holding .tm-holdbar,
+.tm-stage.is-charged .tm-holdbar {
+  opacity: 1; transform: translate(-50%, 0);
+  box-shadow: 0 0 26px -6px rgba(69, 208, 255, .6), 0 0 12px -2px rgba(255, 210, 74, .45);
+}
+
+/* 轨道：内凹底 + 细刻度，像仪表 */
+.tm-holdbar::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    repeating-linear-gradient(90deg, rgba(127, 127, 127, .22) 0 1px, transparent 1px 20px),
+    var(--line);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .28);
+}
+/* 充能本体 */
+.tm-holdbar__fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+  border-radius: inherit; transform: scaleX(0); transform-origin: left center;
+  background: linear-gradient(90deg, #3f6fd8 0%, #45d0ff 34%, #ffd24a 70%, #fff 100%);
+  background-size: 170% 100%;
+  box-shadow: 0 0 10px var(--tm-accent), 0 0 3px var(--gold);
+  will-change: transform;
+}
+.tm-stage.is-holding .tm-holdbar__fill {
+  animation:
+    tm-hold-fill var(--tm-hold-ms, 350ms) linear forwards,
+    tm-hold-flow 1.15s linear infinite;
+}
+/* 前缘光点：跟着填充头一起走 */
+.tm-holdbar__head {
+  position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 2px, rgba(255, 255, 255, .8) 3.5px, rgba(255, 255, 255, 0) 9px);
+}
+.tm-stage.is-holding .tm-holdbar__head {
+  opacity: 1; animation: tm-hold-head var(--tm-hold-ms, 350ms) linear forwards;
+}
+@keyframes tm-hold-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tm-hold-flow { from { background-position: 0 0; } to { background-position: 170% 0; } }
+@keyframes tm-hold-head { from { left: 0%; } to { left: 100%; } }
+
+/* 充满 / 已上弦：整条转绿 + 闪一下 + 外圈光环散开 */
+.tm-stage.is-charged .tm-holdbar__fill {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, var(--tm-state-ready) 0%, #7fe3ab 100%);
+  box-shadow: 0 0 18px var(--tm-state-ready), 0 0 34px -8px var(--tm-state-ready);
+  animation: tm-hold-burst .42s ease-out;
+}
+.tm-stage.is-charged .tm-holdbar::after {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit;
+  border: 2px solid var(--tm-state-ready);
+  animation: tm-hold-ring .46s ease-out forwards;
+}
+.tm-stage.is-charged .tm-time { animation: tm-hold-pop .34s cubic-bezier(.2, .8, .3, 1); }
+@keyframes tm-hold-burst {
+  0% { filter: brightness(1); }
+  18% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
+}
+@keyframes tm-hold-ring {
+  from { transform: scale(1); opacity: .95; }
+  to { transform: scale(1.28, 2.4); opacity: 0; }
+}
+@keyframes tm-hold-pop {
+  0% { transform: scale(1); }
+  32% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* 系统开了「减少动态效果」：只保留一条瞬时满格，不做流动/光环/跳动 */
+@media (prefers-reduced-motion: reduce) {
+  .tm-stage.is-holding .tm-holdbar__fill,
+  .tm-stage.is-holding .tm-holdbar__head { animation-duration: 1ms; }
+  .tm-stage.is-charged .tm-holdbar__fill,
+  .tm-stage.is-charged .tm-holdbar::after,
+  .tm-stage.is-charged .tm-time { animation: none; }
+}
 
 /* ---------- 成绩列表：三盲复杂度角标 ---------- */
 .tm-list__cmplx { display: block; font-size: 10px; font-weight: 600; color: var(--fg-3); margin-top: 2px; }
@@ -715,6 +812,12 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   .tm-scramble-block.is-big .tm-bld-net-side canvas { width: 230px; }
   /* 窄屏解法改回一竖列：两列会挤掉编码 */
   .tm-bld__rows { grid-template-columns: 1fr; }
+}
+/* 设置弹窗「观察」区块：.seg 是 display:inline-flex，紧跟的说明文字是 display:inline，
+   两个行内级盒子会落在同一行盒里 —— 390px 下按钮与说明重叠 34px（v2.6.2 修）。
+   说明文字改成块级、与按钮留 6px 间距；桌面端保持原来的行内排布。 */
+@media (max-width: 640px) {
+  #tm-settings-inspect-wrap .tm-bld-params__hint { display: block; margin-top: 6px; }
 }
 
 /* =========================================================
@@ -1156,8 +1259,16 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
      约 29px，时间/平均值/DNF 标记会被折行；三盲的「记 x · 复 y」副行更是
      被挤成多行。统一走 --tm-side-w，避免工具宫格宽度、列表 padding-top
      与主区 grid 列宽三者不同步。
-     本块只在 ≥1025 且 ≥660 时生效，手机/矮屏仍走原来的滚动布局。 */
-  body { --tm-side-w: 360px; }
+     本块只在 ≥1025 且 ≥660 时生效，手机/矮屏仍走原来的滚动布局。
+     v2.5.1：360px → 420px —— 五阶单次/平均是 mm:ss.cc 七位字符，360px 栏里
+     时间列被 minmax(120px,1.5fr) 的下限吃掉后，ao5/ao12/ao100 每列只剩
+     约 45px，右对齐的等宽数字会向左侧溢出、压到时间列上（用户反馈
+     「成绩显示平均的时候有重叠」）。左栏加宽到 420px 后三列各约 55px。
+     工具宫格与本值同源，一改同步变宽，不会与列表错位。 */
+  /* v2.5.1：420px → clamp(340px, 29vw, 420px)。1025–1280 的窄桌面若也固定
+     420px，主区只剩 600 出头、抽屉再一开就挤成 380，公式会折成一堆短行。
+     宽屏仍给足 420px（三列平均各 ~65px）。 */
+  body { --tm-side-w: clamp(340px, 29vw, 420px); }
   html, body { height: 100%; overflow: hidden; }
   body [data-site-nav], .tm-nav-handle, body > .site-footer,
   #navExpandTab, .nav-expand-tab { display: none !important; }
@@ -1189,7 +1300,9 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
     display: flex; flex-direction: column;
     grid-column: 1; grid-row: 1;
     height: 100dvh; min-height: 0; overflow: hidden;
-    padding: calc(var(--tm-side-w) + 8px) 8px 8px;
+    /* 顶部预留 = 工具面板真实高度（--tm-side-h 由 timer.js 测量写入，
+       面板内容比正方形矮时不再在列表上方留一大块空白） */
+    padding: calc(var(--tm-side-h, var(--tm-side-w)) + 8px) 8px 8px;
     border: 0; border-right: 1px solid var(--line-2);
     background: var(--surface-solid, var(--surface));
   }
@@ -1204,7 +1317,7 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
     display: flex !important;
     position: fixed; left: 0; top: 0; z-index: 90;
     flex-flow: row wrap; align-content: flex-start; gap: 4px;
-    width: var(--tm-side-w); height: var(--tm-side-w); margin: 0; padding: 6px;
+    width: var(--tm-side-w); height: var(--tm-side-h, var(--tm-side-w)); margin: 0; padding: 6px;
     overflow: hidden;
     background: var(--surface-solid, var(--surface));
     border: 0; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
@@ -1220,10 +1333,10 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   .tm-tools__panel > .btn,
   .tm-tools__panel > .tm-menu-wrap {
     flex: 0 0 calc(33.3333% - 3px); min-width: 0;
-    min-height: 38px; padding: 3px 2px; font-size: 10px; line-height: 1.15;
-    overflow: hidden; white-space: normal; text-align: center;
+    min-height: 40px; padding: 4px 2px; font-size: 12px; line-height: 1.15;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center;
   }
-  .tm-tools__panel > .tm-menu-wrap > .btn { width: 100%; min-height: 38px; padding: 4px 2px; font-size: 11px; }
+  .tm-tools__panel > .tm-menu-wrap > .btn { width: 100%; min-height: 40px; padding: 4px 2px; font-size: 12px; }
   .tm-tools__panel > #tm-inspect-label,
   .tm-tools__panel > #tm-inspect-seg,
   .tm-tools__panel .tm-tools__hint { display: none !important; }
@@ -1231,17 +1344,33 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   .tm-bottom-bar { display: none !important; }
   #tm-list-toggle { display: inline-flex; }
 
-  /* 顶部打乱条：横贯主区，高度跟随内容（组合题型展开时自动增高，最多 190px） */
+  /* 顶部打乱条：横贯主区，高度跟随内容（组合题型展开时自动增高）
+     v2.5.1：上限 190px → min(360px, 48vh)。五阶 60 步公式在 130% 字号下约 5 行
+     （≈170px）+ 项目/题型两行 ≈ 65px，190px 顶到上限后整条开始内部滚动、最后一行
+     被裁掉，看起来就是「字号稍微放大就显示不下」。加高后放大到 200% 仍能整段显示。 */
   .tm-main > .tm-bar {
-    order: -2; flex: 0 0 auto; max-height: 190px; min-height: 0;
-    padding: 5px 0 6px; overflow-y: auto; overflow-x: hidden;
+    order: -2; flex: 0 0 auto; max-height: min(360px, 48vh); min-height: 0;
+    padding: 8px 0 10px; overflow-y: auto; overflow-x: hidden;
     background: transparent; border: 0; border-bottom: 1px solid var(--line-2);
+    scrollbar-width: thin;
   }
   .tm-main > .tm-review { flex: 0 0 auto; }
   .tm-scramble-block { flex-wrap: nowrap; align-items: center; min-height: 0; }
   .tm-scramble-main { min-height: 0; }
   .tm-bar .tm-bld, .tm-bar .tm-bld-net-side { display: none; }   /* 收进右侧抽屉 */
-  .tm-scramble__text { font-size: calc(19px * var(--tm-scramble-scale)); line-height: 1.35; }
+  /* 打乱公式：行距放宽一档，多行公式上下不挤在一起 */
+  .tm-scramble__text {
+    font-size: calc(19px * var(--tm-scramble-scale));
+    line-height: 1.5;
+    padding: 2px 0 4px;
+  }
+  /* 四阶/五阶：60 步公式本来就长 —— 字距与换行间距收紧，换来每行多放 2–3 步、
+     整体少一行；基础字号也提一档（用户反馈「五阶公式字体想再大一点」）。 */
+  .tm-scramble-block.is-big .tm-scramble__text {
+    font-size: calc(20px * var(--tm-scramble-scale));
+    letter-spacing: .5px;
+    gap: 3px 7px;
+  }
   .tm-scramble__btns .btn { min-height: 32px; padding: 5px 10px; }
 
   /* 主计时舞台：吃掉剩余全部高度，数字居中放大 */
@@ -1256,30 +1385,92 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
     flex: 0 0 auto; justify-content: center;
     background: transparent; border: 0; border-top: 1px solid var(--line-2);
   }
+  /* 抽屉打开后主区只剩 ~430px，5 列 KPI 每列约 85px：「次数」「当前 ao100」被挤成
+     竖排两行（v2.6.2 修）。改成 3 列两行，并把边框重排成真正的表格线。 */
+  body.tm-drawer-open .tm-main > .tm-strip { grid-template-columns: repeat(3, 1fr); }
+  body.tm-drawer-open .tm-kpi { border-top: 1px solid var(--line); }
+  body.tm-drawer-open .tm-kpi:nth-child(-n + 3) { border-top: 0; }
+  body.tm-drawer-open .tm-kpi:nth-child(3n),
+  body.tm-drawer-open .tm-kpi:nth-child(5) { border-right: 0; }
 
-  /* 右侧抽屉：展开图（上 52dvh）+ 三盲读码（下 48dvh），不占主计时区 */
+  /* ---------- 右侧展开图抽屉（v2.5.1 重做） ----------
+     旧版是 position:fixed 直接压在主区右上角 —— 打乱公式正好在那块，一打开就
+     被遮住；面板只有 min(420px,34vw) 宽、canvas 又按窄容器绘制，五阶 5×5
+     贴纸只有 ~21px，看不清。现在改成「让位 + 加宽 + 卡片化」：
+       1) 抽屉打开时给 .tm-main 加等宽右内边距，抽屉独占右列，主区整体左移，
+          打乱公式永远压在下面（不再有任何遮挡）；
+       2) 宽度走 --tm-drawer-w（min(720px,40vw)，1280 以下再收一档），canvas 按抽屉宽度重绘，
+          五阶贴纸提到 ~28px、三阶可到 37px（cube-net.js 的 1.1 倍上限）；
+       3) 速拧没有读码块（.tm-bld 带 hidden）时面板整列到底，标题做成胶囊，
+          ✕ 收进面板右上角，左侧圆角 + 投影，脱离「一块贴边的白板」观感。 */
+  /* 1440px 下 576px、1920px 下 720px：宽屏才给更大的展开图（五阶贴纸 ~33px） */
+  :root { --tm-drawer-w: min(720px, 40vw); }
+  body.tm-drawer-open .tm-main { padding-right: calc(var(--tm-drawer-w) + 14px); }
+  /* 抽屉打开时主区变窄，打乱公式会多折几行：把打乱条上限放宽，避免五阶 60 步
+     在 130% 字号下被裁成滚动条（仍是可滚动的，只是尽量让整条公式一次看完）。 */
+  body.tm-drawer-open .tm-main > .tm-bar { max-height: min(480px, 60vh); }
+  .tm-bld[hidden] { display: none !important; }   /* 速拧不该露出空读码块 */
   body.tm-drawer-open .tm-bar .tm-bld-net-side {
-    display: flex; position: fixed; right: 0; top: 0; z-index: 95;
-    width: min(420px, 34vw); height: 52dvh; padding: 12px;
-    flex-direction: column; align-items: center; justify-content: center;
+    display: flex; position: fixed; right: 0; top: 0; bottom: 0; z-index: 95;
+    width: var(--tm-drawer-w); height: auto; max-height: 100dvh;
+    /* 横向只留 6px：cube-net.js 按「父元素 getBoundingClientRect() 的宽」定画布尺寸，
+       而 rect 是边框盒（含这里的左右 padding），padding 越大画布比内容区越宽、越会被
+       max-width 整体缩小而发糊。左右各 6px 已足够留白。 */
+    padding: 50px 6px 16px;
+    flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    overflow: auto;
     background: var(--surface-solid, var(--surface));
-    border-left: 1px solid var(--line-2); box-shadow: -8px 0 24px rgba(0,0,0,.18);
+    border-left: 1px solid var(--line-2);
+    border-radius: 14px 0 0 14px;
+    box-shadow: -14px 0 36px rgba(0, 0, 0, .22);
   }
-  body.tm-drawer-open .tm-bar .tm-bld {
+  /* 三盲：上展开图 + 下读码块，按比例分高 */
+  body.tm-drawer-bld.tm-drawer-open .tm-bar .tm-bld-net-side {
+    bottom: 42dvh; border-radius: 14px 0 0 0;
+  }
+  body.tm-drawer-bld.tm-drawer-open .tm-bar .tm-bld:not([hidden]) {
     display: block; position: fixed; right: 0; bottom: 0; z-index: 96;
-    width: min(420px, 34vw); height: 48dvh; padding: 12px 14px;
+    width: var(--tm-drawer-w); height: 42dvh; padding: 14px 16px;
     overflow-y: auto;
     background: var(--surface-solid, var(--surface));
     border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2);
+    border-radius: 0 0 0 14px;
+    box-shadow: -10px 0 28px rgba(0, 0, 0, .18);
   }
-  body.tm-drawer-open .tm-bld-net-side canvas { max-width: 100%; max-height: calc(52dvh - 40px); }
+  /* 展开图本体：容器铺满、高度守住面板；height:auto!important 才能盖掉
+     cube-net.js 写死的内联 style.height —— 否则 max-width 收窄时高度不变，
+     五阶展开图会被横向压扁几个像素。 */
+  body.tm-drawer-open .tm-bld-net-side canvas {
+    max-width: 100%; max-height: calc(100dvh - 150px); height: auto !important;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+  }
+  body.tm-drawer-bld.tm-drawer-open .tm-bld-net-side canvas {
+    max-height: calc(58dvh - 150px);
+  }
+  /* 标题胶囊放到画布上方（DOM 里 cap 在 canvas 之后，用 order 提前） */
+  body.tm-drawer-open .tm-bld__net-cap {
+    order: -1;
+    font-size: 12px; letter-spacing: 1px; color: var(--fg-2);
+    padding: 3px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+    background: var(--surface-2, transparent);
+  }
   .tm-drawer-close { display: none; }
   body.tm-drawer-open .tm-drawer-close {
     display: inline-flex; align-items: center; justify-content: center;
-    position: fixed; right: min(420px, 34vw); top: 6px; z-index: 97;
-    width: 32px; height: 32px; cursor: pointer;
-    background: var(--surface-solid, var(--surface)); color: var(--fg);
+    position: fixed; right: 16px; top: 14px; z-index: 97;
+    width: 30px; height: 30px; cursor: pointer; border-radius: 50%;
+    background: var(--surface-2, var(--surface-solid)); color: var(--fg);
     border: 1px solid var(--line-2);
+    font-size: 14px; line-height: 1; padding: 0;
+  }
+  body.tm-drawer-open .tm-drawer-close:hover {
+    border-color: var(--gold, var(--brand)); color: var(--gold, var(--brand));
+  }
+  /* 窄桌面（1025–1279）：420px 左栏 + 抽屉同时展开时，抽屉收窄一档，
+     保证计时舞台还剩 ~260px；≥1280 才用 620px 的大图。 */
+  @media (max-width: 1279px) {
+    :root { --tm-drawer-w: min(440px, 36vw); }
   }
 
   /* 打乱区内部也要能收：三盲「解法/读码」块封顶并自滚，
@@ -1297,13 +1488,34 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   /* 列表列宽：右列只有 300–400px，原来那套写死列宽合计约 516px
      （62 + 90 + 92×3 + 34 + 40 gap）会横向溢出、数字被截。
      改成「时间列吃剩余、其余按比例」，列宽随右列自动收放。
-     ⚠️ 表头与数据行是两套独立的选择器，必须同时改，否则列对不齐。 */
+     ⚠️ 表头与数据行是两套独立的选择器，必须同时改，否则列对不齐。
+     v2.5.1：时间列下限 120px 会把剩余空间全占满，三个平均列各剩 ~45px，
+     「1:23.45」这类 mm:ss.cc 右对齐后向左侧溢出 → 与时间列叠字。
+     现改为时间列 minmax(0,2.3fr)，平均列保底 54px（420px 栏实测各约 55px、
+     时间列约 126px）。
+     时间列给到 2fr 还有一个原因：三盲成绩后面会跟「C9」复杂度徽章，
+     120px 宽才装得下「2:00.00C9」。 */
   .tm-list-head,
   .tm-list__item {
-    grid-template-columns: 34px minmax(120px, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 26px;
+    grid-template-columns:
+      34px minmax(0, 2.3fr)
+      minmax(54px, 1fr) minmax(54px, 1fr) minmax(54px, 1fr)
+      26px;
     gap: 6px;
     padding: 8px 10px;
-    white-space: nowrap;   /* 成绩行不再折行；时间列保底 120px 容纳三盲分段副行 */
+    white-space: nowrap;   /* 成绩行不再折行；时间列 min-width 归零，不再挤占平均列 */
+  }
+  /* 极端窄窗（仍 ≥1025）下平均列压到保底宽度时，字号略收，避免任何叠字 */
+  .tm-list__a { letter-spacing: -0.2px; }
+  /* 1025–1280 的窄桌面：左栏收到 340px 时，16px 的 mm:ss.cc 已经塞不进时间列，
+     整行降一档字号（列宽不变，只是字更小，仍然等宽对齐不叠字）。 */
+  @media (max-width: 1279px) {
+    .tm-list__t { font-size: calc(14px * var(--tm-ui-scale)); }
+    .tm-list__a { font-size: calc(11px * var(--tm-ui-scale)); }
+    /* 三盲的「记 0:45.00 · 复 1:15.00」副行约 120px，这里时间列只剩 ~90px：
+       允许折行（整行 nowrap 只对单行数字有意义，副行折开反而更好读）。 */
+    .tm-list__split { white-space: normal; line-height: 1.15; }
+    .tm-list__cmplx { font-size: 9px; }
   }
   .tm-list {
     flex: 1 1 auto; min-height: 0;
@@ -1568,3 +1780,68 @@ body.tm-scrtext-hidden .tm-scramble__text::after {
   border-bottom: 1px solid var(--line); font-family: var(--font-mono); }
 .tm-view-dock .btn { margin-top: 10px; min-height: 36px; }
 .tm-view-bld .tm-bld__rows { grid-template-columns: 1fr; }
+
+/* ==================== 手机 / 平板触控与字号补偿（v2.6.3） ====================
+   UI 体检结论：390×844 下有 38 个可点元素小于 44×44 ——「分组下拉只有 24px 高」
+   「删除 ✕ 22×22」「全屏按钮 34×34」最容易点错；另有 19 处文字小于 12px
+   （列表序号、成绩行平均、底部导航标签）。
+   WCAG 2.2 AA（2.5.8 Target Size Minimum）的硬下限是 24×24，触屏舒适值是 44×44：
+   这里统一按 44 抬，密集行内的删除按钮也让行高从 ~32 长到 44
+   （每屏少显示约 2 行，换来点得准，误删概率明显下降）。
+   只在窄屏 / 粗指针设备生效，桌面端布局不受影响。 */
+@media (max-width: 1024px), (pointer: coarse) {
+  /* —— 舞台与顶部按钮 —— */
+  .tm-fs-btn { width: 44px; height: 44px; font-size: 19px; }
+  .seg__btn { min-height: 44px; }
+  .seg__btn--sm, .seg--dense .seg__btn { min-height: 40px; }
+
+  /* —— 分组下拉 / 新建 / 展开 —— */
+  .tm-group__sel, select#tm-group-sel { padding: 10px 6px; font-size: 12px; height: 44px; }
+  #tm-group-new { padding: 10px 10px; font-size: 11px; }
+  .tm-list-expand, #tm-list-expand { min-height: 44px; padding: 10px 8px; font-size: 12px; }
+  .tm-p-auto { min-width: 44px; }
+  .tm-check { min-height: 44px; }
+
+  /* —— 成绩列表：行高与删除按钮一起放大 —— */
+  .tm-list-head, .tm-list__item {
+    grid-template-columns: 30px minmax(48px, 1fr) 52px 52px 44px;
+    min-height: 44px; padding: 6px;
+  }
+  .tm-list__del { width: 44px; height: 44px; font-size: 14px; }
+  .tm-list-head, .tm-list__idx, .tm-list__a { font-size: 12px; }
+  .tm-list__t { font-size: 15px; }
+  .tm-list__more { font-size: 12px; padding: 10px; }
+  .tm-list__cmplx, .tm-list__split, .tm-list__tps { font-size: 11px; }
+
+  /* —— 底部导航条 —— */
+  .tm-bottom-bar { height: 54px; }
+  .tm-bottom-bar__lbl { font-size: 12px; }
+  .tm-bottom-bar > * { min-height: 48px; }
+
+  /* —— 其余 11px 以下的小字一并抬到 12px（手机不再出现「看不清的灰字」） —— */
+  .btn.btn--sm { font-size: 12px !important; min-height: 40px; }
+  .tm-bar-settings .tm-bottom-bar__lbl { font-size: 12px; }
+  .tm-p-grp__h, .tm-p-preset__nm, .tm-p-auto, .tm-check { font-size: 12px !important; }
+
+  /* —— ao 胶囊 —— */
+  .tm-ao { font-size: 12px; padding: 6px 10px; }
+
+  /* —— 设置弹窗：按钮 / 滑杆 / 色块 / 复选框 —— */
+  #tm-settings-modal .btn,
+  #tm-settings-modal .seg__btn { min-height: 44px; }
+  #tm-settings-modal .seg__btn { min-width: 44px; }
+  #tm-settings-modal input[type="range"] { height: 44px; }
+  #tm-settings-modal input[type="color"] { width: 44px; height: 44px; }
+  #tm-settings-modal input[type="checkbox"] { width: 22px; height: 22px; }
+  #tm-settings-close { min-width: 44px; min-height: 44px; }
+
+  /* —— 详情 / 确认弹窗里的按钮 —— */
+  .tm-modal .btn, .tm-modal .seg__btn { min-height: 44px; }
+  .tm-modal .seg__btn { min-width: 44px; }
+
+  /* —— 1024 竖屏平板仍在粗指针范围：工具宫格 / 输入框 / KPI 标签补齐 —— */
+  .tm-tools__panel > .btn, .tm-main .btn, #tm-group-new, #tm-group-ren, #tm-group-del,
+  #themeBtn, #tm-new, #tm-copy, #tm-note-draft { min-height: 44px; }
+  .tm-side-brand { min-height: 44px; display: flex; align-items: center; }
+  .tm-cell__k, #tm-bld-net-cap, #k-count-k, #k-best-k, #k-ao5-k, #k-ao12-k, #k-ao100-k { font-size: 12px; }
+}

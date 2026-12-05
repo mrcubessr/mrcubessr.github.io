@@ -151,6 +151,51 @@
   .c2-bar select, .c2-bar input[type="search"] { min-height: 30px; }
   .c2-bar__toggle { display: none; }
 
+  /* ---------- 成绩记录浮层（逐条删除误操作的那一把） ---------- */
+  .c2-hist-open {
+    flex: 0 0 auto; min-height: 30px; font-size: 12px; font-weight: 600;
+    padding: 4px 12px; color: var(--fg-2, #AEB8CA);
+  }
+  .c2-hist-open:hover { color: var(--brand, #60a5fa); border-color: var(--brand, #60a5fa); }
+  /* 玻璃主题下 .c4-modal__box 的底色带 16% 透明度，成绩列表底下会透出卡片字母，
+     这里强制不透明 */
+  .c2-hist__box { width: min(520px, 96vw); background: var(--surface, #141826) !important; }
+  .c2-hist__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .c2-hist__top select { flex: 0 1 240px; min-height: 32px; }
+  .c2-hist__sum { flex: 1 1 auto; min-width: 0; text-align: right; font-size: 11.5px; color: var(--fg-3, #7C8798); }
+  .c2-hist__list {
+    max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    border-top: 1px dashed var(--line-2, rgba(255,255,255,.14));
+  }
+  .c2-hist__row {
+    display: flex; align-items: center; gap: 10px; padding: 6px 2px;
+    border-bottom: 1px solid var(--line-2, rgba(255,255,255,.08));
+  }
+  .c2-hist__idx { flex: 0 0 auto; width: 46px; font-size: 11px; color: var(--fg-3, #7C8798); }
+  .c2-hist__ms {
+    flex: 1 1 auto; text-align: right; color: var(--fg, #EEF2F8);
+    font-family: "Consolas","SF Mono",monospace; font-size: 15px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .c2-hist__tag { flex: 0 0 auto; font-size: 10.5px; color: var(--fg-3, #7C8798); }
+  .c2-hist__del {
+    flex: 0 0 auto; appearance: none; cursor: pointer; font: inherit; font-size: 12px;
+    font-weight: 600; padding: 4px 11px; min-height: 30px; border-radius: 0;
+    background: transparent; color: #ef4444; border: 1px solid rgba(239,68,68,.45);
+  }
+  .c2-hist__del:hover { background: rgba(239,68,68,.12); }
+  .c2-hist__empty { padding: 20px 4px; font-size: 12.5px; color: var(--fg-3, #7C8798); }
+  .c4-modal__acts button:disabled { opacity: .4; cursor: default; }
+
+  /* 全屏结果提示里的「撤销」小按钮（点错停表 / 计时误触时一键撤回） */
+  .c2-undoin {
+    appearance: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600;
+    margin-left: 8px; padding: 2px 10px; min-height: 26px; border-radius: 0;
+    background: transparent; color: var(--fg-2, #AEB8CA);
+    border: 1px solid var(--line-2, rgba(255,255,255,.28));
+  }
+  .c2-undoin:hover { color: var(--brand, #60a5fa); border-color: var(--brand, #60a5fa); }
+
   /* ---------- 训练总览（统计） ---------- */
   .c2-dash {
     display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
@@ -182,6 +227,12 @@
     .c2-bar__more .c2-bar__full { grid-column: 1 / -1; }
     .c2-bar { padding: 5px 8px; margin-bottom: 6px; }
     .c2-bar__toggle { min-height: 30px; font-size: 12px; }
+    /* 成绩记录按钮在手机上单独占一行，别跟「筛选」按钮挤成半宽 */
+    .c2-hist-open { width: 100%; margin-top: 6px; min-height: 32px; font-size: 12px; }
+    .c2-hist__list { max-height: 40vh; }
+    .c2-hist__top select { flex: 1 1 100%; }
+    .c2-hist__sum { flex: 1 1 100%; line-height: 1.5; }
+    .c2-hist__box { width: 100%; max-height: 88vh; }
     /* 仪表盘：手机上压成一行 6 列（基准/已练/总次数/不合格/需关注/最快），
        渐变条与 TOP10 收起来，把高度全让给卡片 */
     .c2-dash { flex-wrap: nowrap; gap: 0; padding: 3px 4px; }
@@ -301,6 +352,8 @@
               title="清空指标、搜索与筛选，全部复位">清空筛选</button>
       <span class="c4-filter-hint c2-bar__full" id="c2-filter-hint"></span>
     </div>
+    <button type="button" class="c4-navbtn c2-hist-open" id="c2-hist-open"
+            title="查看每个公式的全部成绩，逐条删除误操作的那一把">成绩记录 · 可删除</button>
   </div>
 
   <section class="c4-dash c2-dash" id="c2-dash">
@@ -341,7 +394,29 @@
     <div class="c4-fs__sheet-t" id="c2-fs-sheet-t">--</div>
     <div class="c4-fs__sheet-acts">
       <button type="button" class="is-primary" id="c2-fs-next">下一把 →</button>
+      <button type="button" id="c2-fs-undo">撤销本次</button>
       <button type="button" id="c2-fs-back">回卡片</button>
+    </div>
+  </div>
+</div>
+
+<!-- 成绩记录浮层：逐条删除（误计时 / 点错停表都能撤），复用 ft.css 的 .c4-modal -->
+<div class="c4-modal c2-hist" id="c2-hist" aria-hidden="true">
+  <div class="c4-modal__box c2-hist__box" role="dialog" aria-modal="true" aria-labelledby="c2-hist-title">
+    <div class="c4-modal__bar">
+      <span class="c4-modal__title" id="c2-hist-title">成绩记录</span>
+      <span class="c4-spacer"></span>
+      <button type="button" class="c4-modal__close" id="c2-hist-x" aria-label="关闭">×</button>
+    </div>
+    <div class="c2-hist__top">
+      <select id="c2-hist-key" aria-label="选择公式"></select>
+      <span class="c2-hist__sum" id="c2-hist-sum"></span>
+    </div>
+    <div class="c2-hist__list" id="c2-hist-list"></div>
+    <div class="c4-modal__acts">
+      <button type="button" id="c2-hist-undo" disabled>撤销删除</button>
+      <button type="button" id="c2-hist-clear" title="清空当前公式的全部成绩，可撤销">清空成绩</button>
+      <button type="button" id="c2-hist-close">关闭</button>
     </div>
   </div>
 </div>
@@ -852,6 +927,92 @@
     sessions = s;
   }
 
+  /* ================= 成绩记录：逐条删除 =================
+     times 与 sessions 是两本平行账（pushTime 同时 push 两本），所以删除时
+     优先按同下标一起删；两本长度对不上（老数据 / 云端合并过）就退化成
+     「按值删最近的一个」，保证 KPI 里那个「最近一次」不会残留被删掉的成绩。
+     删除不做二次确认（误删能一键撤回），只有「清空该公式」才 confirm。 */
+  var undoStack = [];
+  var UNDO_MAX = 30;
+
+  function pushUndo(rec) {
+    undoStack.push(rec);
+    if (undoStack.length > UNDO_MAX) { undoStack.shift(); }
+  }
+
+  function dropAttempt(k, i) {
+    var t = load(TIMES_KEY, {});
+    var arr = t[k] || [];
+    if (i < 0 || i >= arr.length) { return null; }
+    var v = arr[i];
+    arr.splice(i, 1);
+    if (!arr.length) { delete t[k]; } else { t[k] = arr; }
+
+    var s = load(SESSIONS_KEY, {});
+    var sarr = s[k] || [];
+    if (sarr.length === i + 1) { sarr.splice(i, 1); }
+    else {
+      var j = sarr.lastIndexOf(v);
+      if (j >= 0) { sarr.splice(j, 1); }
+    }
+    if (!sarr.length) { delete s[k]; } else { s[k] = sarr; }
+
+    save(TIMES_KEY, t);
+    save(SESSIONS_KEY, s);
+    times = t;
+    sessions = s;
+    pushUndo({ t: 'del', k: k, i: i, v: v });
+    return v;
+  }
+
+  /* 全屏里停完表马上发现「点错了 / 计时误触」：直接撤掉最后一把 */
+  function undoLastAttempt(k) {
+    var arr = times[k] || [];
+    if (!arr.length) { return false; }
+    dropAttempt(k, arr.length - 1);
+    return true;
+  }
+
+  function clearKeyAll(k) {
+    var t = load(TIMES_KEY, {});
+    var s = load(SESSIONS_KEY, {});
+    var hadT = (t[k] || []).slice();
+    var hadS = (s[k] || []).slice();
+    if (!hadT.length && !hadS.length) { return 0; }
+    delete t[k];
+    delete s[k];
+    save(TIMES_KEY, t);
+    save(SESSIONS_KEY, s);
+    times = t;
+    sessions = s;
+    pushUndo({ t: 'clear', k: k, times: hadT, sess: hadS });
+    return hadT.length;
+  }
+
+  function undoDelete() {
+    var rec = undoStack.pop();
+    if (!rec) { return ''; }
+    var t = load(TIMES_KEY, {});
+    var s = load(SESSIONS_KEY, {});
+    if (rec.t === 'del') {
+      var arr = t[rec.k] || [];
+      var at = Math.min(rec.i, arr.length);
+      arr.splice(at, 0, rec.v);
+      t[rec.k] = arr;
+      var sarr = s[rec.k] || [];
+      sarr.splice(Math.min(at, sarr.length), 0, rec.v);
+      s[rec.k] = sarr;
+    } else {
+      if (rec.times && rec.times.length) { t[rec.k] = rec.times; } else { delete t[rec.k]; }
+      if (rec.sess && rec.sess.length) { s[rec.k] = rec.sess; } else { delete s[rec.k]; }
+    }
+    save(TIMES_KEY, t);
+    save(SESSIONS_KEY, s);
+    times = t;
+    sessions = s;
+    return rec.k;
+  }
+
   function pStopTimer() {
     if (pState !== 'running') { return; }
     clearInterval(pTick);
@@ -874,10 +1035,11 @@
     if (isFinite(st.allavg)) { extra.push('平均 ' + fmt(st.allavg)); }
     var extraTxt = extra.length ? ' · ' + extra.join(' · ') : '';
     var thisTxt = '本次 <b style="color:' + col.text + '">' + fmt(total) + '</b>';
+    var undoBtn = '<button type="button" class="c2-undoin" data-undo-last="1">撤销</button>';
     if (fsAuto) {
-      setSub('done', '已保存 · ' + thisTxt + extraTxt + ' · 第 ' + st.n + ' 次 · 按住继续');
+      setSub('done', '已保存 · ' + thisTxt + extraTxt + ' · 第 ' + st.n + ' 次 · 按住继续' + undoBtn);
     } else {
-      setSub('done', '已保存 · ' + thisTxt + extraTxt + ' · 第 ' + st.n + ' 次');
+      setSub('done', '已保存 · ' + thisTxt + extraTxt + ' · 第 ' + st.n + ' 次' + undoBtn);
       fsSheetT.innerHTML = thisTxt + extraTxt;
       fsSheet.hidden = false;
     }
@@ -1003,6 +1165,23 @@
   });
   document.getElementById('c2-fs-back').addEventListener('click', fsClose);
 
+  /* 全屏里撤掉刚记的这一把：点错停表 / 手滑起表都靠它，撤回后这次会进
+     「撤销删除」栈，回卡片打开成绩记录还能再还原回来。 */
+  function fsUndoThis() {
+    var k = curKey;
+    if (!undoLastAttempt(k)) { return; }
+    refreshCard(k);
+    var st2 = statsOf(k);
+    setSub('done', '已撤销本次 · 现在共 ' + st2.n + ' 次' +
+      (isFinite(st2.best) ? ' · 最佳 ' + fmt(st2.best) : ''));
+    fsSheet.hidden = true;
+  }
+  document.getElementById('c2-fs-undo').addEventListener('click', fsUndoThis);
+  fsSub.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-undo-last]') : null;
+    if (b) { fsUndoThis(); }
+  });
+
   /* ================= 星标（五档循环切换） =================
      点星标 = 无标记 → 母公式 → 重点练 → 易错 → 已掌握 → 自定义 → 无标记。
      二阶页没有详情浮层，所以把「改颜色」做成一键循环，省掉二次弹层。 */
@@ -1019,6 +1198,118 @@
     else { stars[k] = { c: STAR_COLORS[idx + 1].k, n: cur.n || '' }; }
     save(STARS_KEY, stars);
     renderBoard();
+  }
+
+  /* ================= 成绩记录浮层 =================
+     两个训练项目共用这一层：切 tab 时 keysOf(view) 自动换成 18 条单个公式
+     或 6 组组合公式，标题也跟着换。 */
+  var histEl = document.getElementById('c2-hist');
+  var histKeySel = document.getElementById('c2-hist-key');
+  var histList = document.getElementById('c2-hist-list');
+  var histSum = document.getElementById('c2-hist-sum');
+  var histUndoBtn = document.getElementById('c2-hist-undo');
+  var histTitle = document.getElementById('c2-hist-title');
+  var histKey = '';
+
+  function refreshHistOptions() {
+    var opts = histKeySel.options;
+    for (var i = 0; i < opts.length; i++) {
+      var k = opts[i].value;
+      opts[i].textContent = k + ' · ' + ((times[k] || []).length) + ' 次';
+    }
+  }
+
+  function fillHistKeys() {
+    var list = keysOf(view);
+    if (list.indexOf(histKey) < 0) {
+      /* 默认落到「练得最多」的那条；都没练过就取第一条 */
+      histKey = list[0];
+      var most = -1;
+      list.forEach(function (k) {
+        var n = (times[k] || []).length;
+        if (n > most) { most = n; histKey = k; }
+      });
+    }
+    histKeySel.innerHTML = list.map(function (k) {
+      return '<option value="' + k + '">' + k + '</option>';
+    }).join('');
+    histKeySel.value = histKey;
+    refreshHistOptions();
+  }
+
+  function renderHist() {
+    var list = times[histKey] || [];
+    var st = statsOf(histKey);
+    histTitle.textContent = (view === 'combo' ? '组合公式 ' : '单个公式 ') + (histKey || '--') + ' · 成绩记录';
+    histSum.textContent = list.length
+      ? ('共 ' + list.length + ' 次 · 最佳 ' + fmt(st.best) + ' · 平均 ' + fmt(st.allavg))
+      : '暂无成绩';
+    if (!list.length) {
+      histList.innerHTML = '<div class="c2-hist__empty">「' + esc(histKey) +
+        '」还没有成绩。回卡片按住 0.3 秒起表，停表就会自动记一条。</div>';
+    } else {
+      var html = [];
+      for (var i = list.length - 1; i >= 0; i--) {
+        html.push('<div class="c2-hist__row">' +
+          '<span class="c2-hist__idx">#' + (i + 1) + '</span>' +
+          '<span class="c2-hist__tag">' + (i === list.length - 1 ? '最近' : '') + '</span>' +
+          '<span class="c2-hist__ms">' + fmt(list[i]) + '</span>' +
+          '<button type="button" class="c2-hist__del" data-del="' + i + '"' +
+            ' aria-label="删除第 ' + (i + 1) + ' 次成绩">删除</button></div>');
+      }
+      histList.innerHTML = html.join('');
+    }
+    histUndoBtn.disabled = !undoStack.length;
+    refreshHistOptions();
+  }
+
+  function openHist() {
+    document.body.style.overflow = 'hidden';
+    histEl.classList.add('is-open');
+    histEl.setAttribute('aria-hidden', 'false');
+    fillHistKeys();
+    renderHist();
+  }
+
+  function closeHist() {
+    histEl.classList.remove('is-open');
+    histEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    layout();
+  }
+
+  if (histEl) {
+    document.getElementById('c2-hist-open').addEventListener('click', openHist);
+    document.getElementById('c2-hist-x').addEventListener('click', closeHist);
+    document.getElementById('c2-hist-close').addEventListener('click', closeHist);
+    histEl.addEventListener('click', function (e) {
+      if (e.target === histEl) { closeHist(); }      /* 点遮罩关闭 */
+    });
+    histKeySel.addEventListener('change', function () {
+      histKey = this.value;
+      renderHist();
+    });
+    histList.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-del]') : null;
+      if (!b) { return; }
+      dropAttempt(histKey, parseInt(b.getAttribute('data-del'), 10));
+      renderHist();
+      renderBoard();
+    });
+    histUndoBtn.addEventListener('click', function () {
+      undoDelete();
+      renderHist();
+      renderBoard();
+    });
+    document.getElementById('c2-hist-clear').addEventListener('click', function () {
+      var n = (times[histKey] || []).length;
+      if (!n) { return; }
+      if (!window.confirm('清空「' + histKey + '」的全部 ' + n + ' 次成绩？\n' +
+        '删错了可以点「撤销删除」还原。')) { return; }
+      clearKeyAll(histKey);
+      renderHist();
+      renderBoard();
+    });
   }
 
   /* ================= 卡片与切换 ================= */
