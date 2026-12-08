@@ -37,7 +37,7 @@
     '/assets/js/cb-config.js',
     '/assets/js/cb-auth.js',
     '/assets/js/cb-store.js',
-    '/assets/js/sync-engine.js',
+    '/assets/js/sync-engine.js?v=2.6.6',
     '/assets/js/ls-provider.js',
     '/assets/js/account-ui.js'
   ];

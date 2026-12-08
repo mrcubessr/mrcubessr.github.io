@@ -275,6 +275,25 @@
     });
   }
 
+  /* 补推「本机有未同步改动」的 scope。
+     场景：本地改动后 3 秒防抖还没到就关页 / 刷新，push 被丢掉；
+     之后每次登录或周期只 pullAll，会把状态显示成「本机已是最新」，
+     但云端其实还是旧版，这条改动就永远悬着。
+     判定用 sync_mod_* > sync_ts_*：push 成功后 ts 会追平/超过 mod，条件自然消失。 */
+  function flushOne(p) {
+    if (!ready()) return Promise.resolve({ id: p.id, kind: 'skipped', detail: '未就绪' });
+    if (getMod(p.id) <= getTs(p.id)) {
+      return Promise.resolve({ id: p.id, kind: 'skipped', detail: '无本机改动' });
+    }
+    return pushScope(p, false).catch(function () {
+      return { id: p.id, kind: 'error', detail: '补传失败' };
+    });
+  }
+  function flushLocal() {
+    if (!ready()) return Promise.resolve([]);
+    return Promise.all(SyncEngine.providers().map(flushOne));
+  }
+
   function schedulePush(p) {
     if (timers[p.id]) clearTimeout(timers[p.id]);
     timers[p.id] = setTimeout(function () {
@@ -322,8 +341,9 @@
         } catch (e) { /* 订阅失败不影响其它功能 */ }
       }
 
-      // 已登录则立即拉一次
-      if (ready()) pullScope(p);
+      // 已登录则立即拉一次；随后补推本机未同步改动
+      // （provider 可能晚于账号就绪才注册，此时 onAuthChange 的 flushLocal 已经跑过了）
+      if (ready()) pullScope(p).then(function () { flushOne(p); });
       emit();
       return p;
     },
@@ -359,6 +379,9 @@
         return pushScope(p, true).catch(function () { return { id: p.id, kind: 'error', detail: '上传失败' }; });
       }));
     },
+
+    /** 只补推本机有未同步改动的 scope（登录 / 启动 / 周期兜底，不盲覆盖） */
+    flushLocal: flushLocal,
 
     /** 安全双向同步：先拉云端更新，再推本机改动（均为 LWW，不丢数据） */
     syncAll: function () {
@@ -414,7 +437,7 @@
       pullTimer = setInterval(function () {
         if (!ready()) return;
         if (global.document && global.document.hidden) return; // 后台标签页不打扰
-        SyncEngine.pullAll();
+        SyncEngine.pullAll().then(function () { flushLocal(); });
       }, PULL_INTERVAL);
     },
     stop: function () {
@@ -434,7 +457,7 @@
     }
     if (ready()) {
       SyncEngine.start();
-      SyncEngine.pullAll();
+      SyncEngine.pullAll().then(function () { flushLocal(); });
     } else {
       SyncEngine.stop();
       Object.keys(stat).forEach(function (id) { stat[id] = Object.assign({}, stat[id], { state: 'idle', error: '' }); });
@@ -447,12 +470,14 @@
     global.addEventListener('cb:change', onAuthChange);          // 兼容旧监听
   } catch (e) {}
 
-  // 若脚本加载时已登录，启动一次
-  try { if (ready()) { SyncEngine.start(); } } catch (e) {}
-  // CloudBase 会话是异步恢复的，恢复后再拉一次
+  // 若脚本加载时已登录，启动一次并补推本机未同步改动
+  try { if (ready()) { SyncEngine.start(); SyncEngine.pullAll().then(function () { flushLocal(); }); } } catch (e) {}
+  // CloudBase 会话是异步恢复的，恢复后再拉一次 + 补推
   try {
     if (global.CBAuth && global.CBAuth.onChange) {
-      global.CBAuth.onChange(function () { if (ready()) { SyncEngine.start(); SyncEngine.pullAll(); } });
+      global.CBAuth.onChange(function () {
+        if (ready()) { SyncEngine.start(); SyncEngine.pullAll().then(function () { flushLocal(); }); }
+      });
     }
   } catch (e) {}
 

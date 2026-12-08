@@ -4,6 +4,11 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v61（2026-12-08）
+- v2.6.6 计时数据补推修复：`/assets/js/sync-engine.js` 新增启动 / 登录 / 周期补推；
+  `/assets/js/sync-boot.js` 给该文件加 `?v=2.6.6`。
+- 递增原因：`/assets/js/sync-boot.js` 属 APP_SHELL 预缓存资源。
+
 ## v60（2026-12-08）
 - v2.6.5 三盲训练全链路补齐：`/tools/timer/timer.js`、`/tools/timer/timer.css`、
   `/tools/timer/index.html`、`/tools/timer/personal.js` 均有改动（参数设置、预设、看答案、
