@@ -7,6 +7,20 @@
    各断点的 font-size 都包了 calc(... * var(...))，改这里或 JS 即整体生效。 */
 :root { --tm-scramble-scale: 1; --tm-time-scale: 1; }
 
+/* v2.6.5 本地数码管字体（DSEG @0.46.0，SIL OFL-1.1；许可证见 assets/fonts/dseg/LICENSE.txt）。
+   禁止外部 CDN：字体文件随站点一起发布，PWA 离线也能用。 */
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('/assets/fonts/dseg/DSEG7Classic-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DSEG14 Classic';
+  src: url('/assets/fonts/dseg/DSEG14Classic-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+:root { --tm-scramble-font: var(--font-mono); }
+
 /* =========================================================
    个性化变量（v2.0.60）· 由 tools/timer/personal.js 写入
    ---------------------------------------------------------
@@ -122,7 +136,7 @@ body { margin: 0; }
 .tm-scramble { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .tm-scramble__text {
   flex: 1 1 300px; min-width: 0; max-width: 460px;
-  font-family: var(--font-mono); font-size: calc(17px * var(--tm-scramble-scale)); font-weight: 600; letter-spacing: 1px;
+  font-family: var(--tm-scramble-font, var(--font-mono)); font-size: calc(17px * var(--tm-scramble-scale)); font-weight: 600; letter-spacing: 1px;
   line-height: 1.6;
   /* v2.2.0-D：颜色可在设置里自选（--tm-scr-color），默认仍用金色 */
   color: var(--tm-scr-color, var(--gold));
@@ -138,15 +152,21 @@ body { margin: 0; }
    皮肤用 data-net-skin 切换：非 default 皮肤下 canvas 去掉自身底色，
    玻璃主题的底板直接透出来（融为一体），贴纸画法由 cube-net.js 的 opts.skin 控制。 */
 .tm-bld-net-side {
-  flex: 0 0 auto; width: calc(300px * var(--tm-net-zoom, 1)); max-width: 100%;
+  flex: 0 0 auto; width: calc(360px * var(--tm-net-zoom, 1)); max-width: 100%;
   display: flex; flex-direction: column; align-items: center; gap: 5px;
 }
-.tm-bld-net-side canvas { display: block; max-width: 100%; height: auto; background: var(--surface); }
+/* v2.6.5：展开图不带底板 —— 只要贴纸本身，不要那层难看的底色。
+   cube-net.js 里-default 皮肤还会画一层实心 plate，需同时把 netOpts().plate 设为 none。 */
+.tm-bld-net-side canvas { display: block; max-width: 100%; height: auto; background: transparent; }
 .tm-bld-net-side[data-net-skin="glass"] canvas,
 .tm-bld-net-side[data-net-skin="rounded"] canvas,
 .tm-bld-net-side[data-net-skin="outline"] canvas,
 .tm-bld-net-side[data-net-skin="flat"] canvas { background: transparent; }
 .tm-bld__net-cap { font-size: 11px; color: var(--fg-3); }
+/* v2.6.5 展开图 / 3D 图切换 */
+.tm-net-head { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 24px; }
+.tm-net-switch { padding: 0 !important; background: transparent !important; border: 0 !important; gap: 4px; }
+.tm-net-switch .seg__btn { min-height: 24px; padding: 2px 10px; font-size: 11px; }
 
 /* 四阶 / 五阶（v2.0.55）：每面 16 / 25 格贴纸，图区加宽一档。
    drawScrambleNet 是按容器宽等比缩放的，容器宽了单张贴纸才看得清。 */
@@ -402,6 +422,27 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
 .tm-modal__body { padding: 16px 18px 22px; overflow-y: auto; }
 .tm-h3 { margin: 20px 0 10px; font-size: 13px; letter-spacing: 1px; color: var(--brand); font-weight: 700; }
 .tm-h3:first-child { margin-top: 0; }
+/* v2.6.5 参数设置：分区小标题 */
+.tm-h4 { margin: 14px 0 8px; font-size: 12px; letter-spacing: .5px; color: var(--fg-2); font-weight: 700; }
+.tm-h4:first-child { margin-top: 0; }
+#tm-settings-param-host .tm-scrtypes { margin-bottom: 6px; }
+#tm-settings-param-host .tm-scrtype-cfg { border-radius: 6px; }
+/* v2.6.5 自定义预设管理 */
+.tm-scrtypes__mgr { min-height: 26px; padding: 2px 8px; font-size: 11px; white-space: nowrap; }
+.tm-preset-list { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; margin: 10px 0; }
+.tm-preset-item {
+  display: flex; align-items: center; gap: 8px; min-height: 38px;
+  padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 6px; cursor: pointer;
+}
+.tm-preset-item:hover { border-color: var(--brand); }
+.tm-preset-item.is-active { border-color: var(--brand); box-shadow: inset 3px 0 0 var(--brand); }
+.tm-preset-item__name { font-weight: 700; flex: 0 0 auto; }
+.tm-preset-item__cfg { color: var(--fg-3); font-size: 11px; flex: 1 1 auto; }
+.tm-preset-item__badge { font-size: 10px; color: var(--fg-3); flex: 0 0 auto; }
+.tm-preset-new { margin-top: 8px; }
+.tm-preset-new .input { flex: 1 1 auto; min-width: 0; }
+/* v2.6.5 看答案入口 */
+.tm-bld__reveal { color: var(--brand); }
 
 .tm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
   border: 1px solid var(--line); border-radius: 0; }
@@ -524,24 +565,36 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
 
 /* ---------- 三盲解法面板 ---------- */
 .tm-bld {
-  display: flex; flex-direction: column; gap: 8px; padding: 12px 16px;
-  background: var(--surface); border: 1px solid var(--gold); border-radius: 0;
+  display: flex; flex-direction: column; gap: 12px; padding: 16px 18px;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px;
 }
-.tm-bld__head { display: flex; align-items: center; gap: 10px; }
+.tm-bld__head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); }
 .tm-bld__meta { font-size: 12px; color: var(--fg-2); font-family: var(--font-mono); }
 .tm-bld__copy { margin-left: auto; }
-/* 解法左右分列：棱一组在左、角一组在右，宽窄屏都不塌成一竖列（窄屏见下方媒体查询） */
-.tm-bld__rows { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; align-items: start; }
-.tm-bld__rows > .tm-bld__row { grid-column: 1 / -1; }   /* 奇偶：跨两列独占一行 */
-.tm-bld__side { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.tm-bld__row { display: flex; gap: 8px; align-items: baseline; }
+/* v2.6.5 复盘排版：棱 / 角各自成卡、奇偶独占一张通栏卡，
+   行距与字号都放大，不再把四行挤在一小堆里。 */
+.tm-bld__rows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: stretch; }
+.tm-bld__rows > .tm-bld__row {
+  grid-column: 1 / -1; padding: 10px 12px;
+  border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2);
+}
+.tm-bld__side {
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 8px;
+  background: var(--surface-2);
+}
+.tm-bld__side-title {
+  font-size: 10px; letter-spacing: 1.5px; color: var(--fg-3); font-weight: 700;
+  border-bottom: 1px solid var(--line-2); padding-bottom: 6px;
+}
+.tm-bld__row { display: flex; gap: 10px; align-items: baseline; }
 /* 借位 = 蓝；归还 = 红 + 下划线（黑白打印也能分清，与题纸答案区一致） */
 .tm-bld__borrow { color: #1565c0; font-weight: 800; }
 .tm-bld__return { color: #c62828; font-weight: 800; text-decoration: underline; }
 [data-theme="dark"] .tm-bld__borrow { color: #6ab7ff; }
 [data-theme="dark"] .tm-bld__return { color: #ff8a80; }
-.tm-bld__k { font-size: 12px; color: var(--fg-3); flex: 0 0 52px; }
-.tm-bld__v { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--fg); word-break: break-word; }
+.tm-bld__k { font-size: 12px; color: var(--fg-3); flex: 0 0 58px; }
+.tm-bld__v { font-family: var(--font-mono); font-size: 17px; letter-spacing: 1px; font-weight: 700; color: var(--fg); word-break: break-word; }
 .tm-bld__v--mono { color: var(--fg); }
 .tm-bld__meta-line { font-size: 12px; color: var(--fg-2); }
 .tm-bld__meta-line b { font-family: var(--font-mono); color: var(--gold); }
@@ -1404,8 +1457,11 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
        3) 速拧没有读码块（.tm-bld 带 hidden）时面板整列到底，标题做成胶囊，
           ✕ 收进面板右上角，左侧圆角 + 投影，脱离「一块贴边的白板」观感。 */
   /* 1440px 下 576px、1920px 下 720px：宽屏才给更大的展开图（五阶贴纸 ~33px） */
-  :root { --tm-drawer-w: min(720px, 40vw); }
-  body.tm-drawer-open .tm-main { padding-right: calc(var(--tm-drawer-w) + 14px); }
+  :root { --tm-drawer-w: min(820px, 46vw); }
+  /* v2.6.5：让位要落在最外层 .tm-wrap 上。此前只给 .tm-main 加 padding，
+     而底栏 .tm-bottom-bar 在 .tm-main 之外，抽屉一开就压住整条底栏。 */
+  /* 单屏锁屏规则 body .tm-wrap 写了 padding:0!important，这里必须同样 !important 才能生效 */
+  body.tm-drawer-open .tm-wrap { padding-right: calc(var(--tm-drawer-w) + 14px) !important; }
   /* 抽屉打开时主区变窄，打乱公式会多折几行：把打乱条上限放宽，避免五阶 60 步
      在 130% 字号下被裁成滚动条（仍是可滚动的，只是尽量让整条公式一次看完）。 */
   body.tm-drawer-open .tm-main > .tm-bar { max-height: min(480px, 60vh); }
@@ -1419,18 +1475,19 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
     padding: 50px 6px 16px;
     flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     overflow: auto;
-    background: var(--surface-solid, var(--surface));
+    /* v2.6.5：展开图区不要卡片底色，直接融进页面；贴合感靠贴纸的描边和轻投影。 */
+    background: transparent;
     border-left: 1px solid var(--line-2);
-    border-radius: 14px 0 0 14px;
-    box-shadow: -14px 0 36px rgba(0, 0, 0, .22);
+    border-radius: 0;
+    box-shadow: none;
   }
   /* 三盲：上展开图 + 下读码块，按比例分高 */
   body.tm-drawer-bld.tm-drawer-open .tm-bar .tm-bld-net-side {
-    bottom: 42dvh; border-radius: 14px 0 0 0;
+    bottom: 46dvh; border-radius: 14px 0 0 0;
   }
   body.tm-drawer-bld.tm-drawer-open .tm-bar .tm-bld:not([hidden]) {
     display: block; position: fixed; right: 0; bottom: 0; z-index: 96;
-    width: var(--tm-drawer-w); height: 42dvh; padding: 14px 16px;
+    width: var(--tm-drawer-w); height: 46dvh; padding: 12px 16px;
     overflow-y: auto;
     background: var(--surface-solid, var(--surface));
     border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2);
@@ -1441,15 +1498,15 @@ html[data-glass="on"] #tm-modal .tm-modal__panel {
      cube-net.js 写死的内联 style.height —— 否则 max-width 收窄时高度不变，
      五阶展开图会被横向压扁几个像素。 */
   body.tm-drawer-open .tm-bld-net-side canvas {
-    max-width: 100%; max-height: calc(100dvh - 150px); height: auto !important;
-    border-radius: 10px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+    max-width: 100%; max-height: calc(100dvh - 120px); height: auto !important;
+    border-radius: 0; box-shadow: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .14));
   }
   body.tm-drawer-bld.tm-drawer-open .tm-bld-net-side canvas {
-    max-height: calc(58dvh - 150px);
+    max-height: calc(54dvh - 90px);
   }
-  /* 标题胶囊放到画布上方（DOM 里 cap 在 canvas 之后，用 order 提前） */
-  body.tm-drawer-open .tm-bld__net-cap {
+  /* 标题 + 展开图/3D 切换放到画布上方（DOM 里在 canvas 之前，order 再保险一次） */
+  body.tm-drawer-open .tm-net-head {
     order: -1;
     font-size: 12px; letter-spacing: 1px; color: var(--fg-2);
     padding: 3px 12px; border: 1px solid var(--line-2); border-radius: 999px;

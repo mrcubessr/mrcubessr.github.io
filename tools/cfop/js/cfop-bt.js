@@ -133,8 +133,9 @@
   }
 
   function connect() {
-    hint("正在搜索智能魔方…");
+    hint("正在搜索智能魔方（GAN / 魔域 / 奇艺）…");
     window.BTCube.connectCube({
+      onProgress: function (msg) { if (!conn) hint(msg); },
       onMove: function (ev) {
         if (!hasBt()) return;
         var mv = ev && (ev.move || (ev.face ? ev.face + (ev.direction === -1 ? "'" : "") : ""));

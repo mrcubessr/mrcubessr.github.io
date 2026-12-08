@@ -369,9 +369,11 @@
     const edgeorder = String(opts.edgeOrder || "").toUpperCase();
     edgeCh = ` ${edgebuffer}${nearedge(edgebuffer)}`;
     for (let i = 0; i <= edgeorder.length - 1; i++) edgeCh = edgeCh + edgeorder[i] + nearedge(edgeorder[i]);
+    /* 每个棱位取「高色位」那一张贴纸：不是高级色字母 ⇒ 该棱翻色。
+       与 bld-scramble-core.js 的 SPOON.readMoves().edge.flipPairs 同口径。 */
     let out = "";
-    for (let i = 3; i <= 24; i = i + 2) {
-      if (track1(edgeCh[i]) === edgeCh[i + 1]) out = `${out + edgeCh[i + 1] + edgeCh[i]} `;
+    for (let i = 1; i <= 23; i = i + 2) {
+      if (!ADV_EDGE.has(track1(edgeCh[i]))) out = `${out + edgeCh[i] + edgeCh[i + 1]} `;
     }
     out = out.slice(0, out.length - 1);
     return out;
@@ -449,10 +451,12 @@
     for (let i = 0; i <= cornerorder.length - 1; i++) {
       cornerCh = cornerCh + cornerorder[i] + nearcorner(cornerorder[i]) + nearcorner(nearcorner(cornerorder[i]));
     }
+    /* 同棱翻色口径：高级色位上不是高级色贴纸 ⇒ 角扭色。
+       朝向字母取实际落在高色位上的那一张，与 SPOON 的角 flipPairs 一致。 */
     let out = "";
-    for (let i = 4; i <= 24; i = i + 3) {
-      if (track2(cornerCh[i]) === cornerCh[i + 1]) out = `${out + cornerCh[i + 2] + cornerCh[i]} `;
-      if (track2(cornerCh[i]) === cornerCh[i + 2]) out = `${out + cornerCh[i + 1] + cornerCh[i]} `;
+    for (let i = 1; i <= 22; i = i + 3) {
+      const t = track2(cornerCh[i]);
+      if (!ADV_CORNER.has(t)) out = `${out + cornerCh[i] + (t === cornerCh[i + 2] ? cornerCh[i + 2] : cornerCh[i + 1])} `;
     }
     out = out.slice(0, out.length - 1);
     return out;
@@ -498,6 +502,13 @@
     }
     return moveList.join(" ");
   }
+
+  /* 高级色贴纸集合（组首字母 = U/D 面贴纸），与 bld-scramble-core.js 的
+     ADV_EDGE / ADV_CORNER 同源。翻色判定的唯一正确口径是「高级色位上是否
+     放着高级色贴纸」——旧实现只认「块留在原位且原地翻转」，翻色块一旦
+     换到别的位置就漏检，导致定向出题明明产出了翻色、卷面翻色行却是空的。 */
+  const ADV_EDGE = new Set(['G', 'A', 'C', 'E', 'O', 'K', 'Q', 'S', 'Y', 'I', 'W', 'M']);
+  const ADV_CORNER = new Set(['J', 'G', 'A', 'D', 'X', 'W', 'R', 'O']);
 
   /* ---------- 默认参数（与 bldtrainer 原默认值一致） ---------- */
   const DEFAULTS = {

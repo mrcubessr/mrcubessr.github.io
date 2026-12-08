@@ -70,8 +70,9 @@
   /* ---------- 智能魔方当计时器 ---------- */
   function connectCube() {
     if (!window.__tm) { hint("计时器尚未就绪，请刷新页面"); return; }
-    hint("正在搜索智能魔方…");
+    hint("正在搜索智能魔方（GAN / 魔域 / 奇艺）…");
     window.BTCube.connectCube({
+      onProgress: function (msg) { if (mode !== "cube") hint(msg); },
       onFacelets: function (f) {
         lastFacelets = f || "";
         var solved = window.BTCube.isSolved(lastFacelets);

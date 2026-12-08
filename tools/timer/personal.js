@@ -33,7 +33,8 @@
     danger: '',        /* 观察超时 / DNF */
     timeWeight: 800,   /* 计时数字字重 */
     timeTrack: 2,      /* 字距 px */
-    timeFont: 'mono',  /* mono | sans */
+    timeFont: 'mono',  /* mono | sans | dseg7 | dseg14（本地 DSEG 数码管字体，v2.6.5） */
+    scrFont: 'mono',   /* 打乱公式字体：mono | sans | serif（v2.6.5） */
     uiScale: 1,        /* 界面文字缩放 0.85~1.4 */
     density: 'normal', /* compact | normal | loose */
     hideNet: false,    /* 隐藏打乱展开图 */
@@ -85,7 +86,8 @@
     });
     out.timeWeight = clamp(out.timeWeight, 100, 900, 800);
     out.timeTrack = clamp(out.timeTrack, -2, 12, 2);
-    out.timeFont = (out.timeFont === 'sans') ? 'sans' : 'mono';
+    out.timeFont = ({ mono: 1, sans: 1, dseg7: 1, dseg14: 1 }[out.timeFont]) ? out.timeFont : 'mono';
+    out.scrFont = ({ mono: 1, sans: 1, serif: 1 }[out.scrFont]) ? out.scrFont : 'mono';
     out.uiScale = clamp(out.uiScale, 0.85, 1.4, 1);
     out.density = ({ compact: 1, normal: 1, loose: 1 }[out.density]) ? out.density : 'normal';
     out.hideNet = !!out.hideNet;
@@ -114,7 +116,13 @@
     /* 字体 */
     r.style.setProperty('--tm-time-weight', String(Math.round(cfg.timeWeight)));
     r.style.setProperty('--tm-time-track', cfg.timeTrack + 'px');
-    r.style.setProperty('--tm-time-font', cfg.timeFont === 'sans' ? 'var(--font-sans)' : 'var(--font-mono)');
+    var TIME_FONTS = {
+      mono: 'var(--font-mono)', sans: 'var(--font-sans)',
+      dseg7: '"DSEG7 Classic", var(--font-mono)', dseg14: '"DSEG14 Classic", var(--font-mono)'
+    };
+    r.style.setProperty('--tm-time-font', TIME_FONTS[cfg.timeFont] || TIME_FONTS.mono);
+    var SCR_FONTS = { mono: 'var(--font-mono)', sans: 'var(--font-sans)', serif: 'Georgia, serif' };
+    r.style.setProperty('--tm-scramble-font', SCR_FONTS[cfg.scrFont] || SCR_FONTS.mono);
     r.style.setProperty('--tm-ui-scale', String(cfg.uiScale));
 
     /* 密度：主区间距 + 舞台最小高度（手机单屏下舞台由 flex 接管，仍受 min-height 影响） */
@@ -215,7 +223,11 @@
             { v: 0, t: '紧凑' }, { v: 2, t: '标准' }, { v: 5, t: '宽松' }
           ]) +
           segHTML('数字字体', 'timeFont', [
-            { v: 'mono', t: '等宽' }, { v: 'sans', t: '无衬线' }
+            { v: 'mono', t: '等宽' }, { v: 'sans', t: '无衬线' },
+            { v: 'dseg7', t: '数码管' }, { v: 'dseg14', t: 'LED 14段' }
+          ]) +
+          segHTML('打乱字体', 'scrFont', [
+            { v: 'mono', t: '等宽' }, { v: 'sans', t: '无衬线' }, { v: 'serif', t: '衬线' }
           ]) +
           '<div class="tm-p-row">' +
             '<label class="tm-p-row__k" for="tm-p-ui">界面文字</label>' +
@@ -463,7 +475,8 @@
     });
     out.timeWeight = clamp(out.timeWeight, 100, 900, 800);
     out.timeTrack = clamp(out.timeTrack, -2, 12, 2);
-    out.timeFont = (out.timeFont === 'sans') ? 'sans' : 'mono';
+    out.timeFont = ({ mono: 1, sans: 1, dseg7: 1, dseg14: 1 }[out.timeFont]) ? out.timeFont : 'mono';
+    out.scrFont = ({ mono: 1, sans: 1, serif: 1 }[out.scrFont]) ? out.scrFont : 'mono';
     out.uiScale = clamp(out.uiScale, 0.85, 1.4, 1);
     out.density = ({ compact: 1, normal: 1, loose: 1 }[out.density]) ? out.density : 'normal';
     out.hideNet = !!out.hideNet;
