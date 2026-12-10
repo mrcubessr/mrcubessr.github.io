@@ -68,6 +68,26 @@
     var rect = canvas.parentElement.getBoundingClientRect();
     var availW = Math.max(Math.floor(rect.width) - 2, 60);
     var availH = Math.max(Math.floor(rect.height) - 2, 60);
+    /* 父容器在 flex 布局下会被内容撑开（实测三盲抽屉 900px 高的容器里，
+       3D 图按全高算出来是 678px，占满视口 75%，把读码块挤没了）。
+       样式表已经按「上展开图 + 下读码块」分栏给了 max-height，但 CSS 解析值在
+       读码块显隐切换前后不一致（100dvh-120px 与 54dvh-90px 两条规则此消彼长），
+       直接读 max-height 不可靠。这里改用「视口高度 − 容器上方偏移 − 兄弟节点占用」
+       推算真实可用高度，并且只认像素/视口单位，百分比（max-width:100% 在 canvas
+       尚无尺寸时解析为 0）一律跳过，避免把图压到最小值（实测曾误压到 86px）。 */
+    try {
+      var cs = getComputedStyle(canvas);
+      var mh = parseFloat(cs.maxHeight), mw = parseFloat(cs.maxWidth);
+      var mhPct = /%$/.test(cs.maxHeight || ''), mwPct = /%$/.test(cs.maxWidth || '');
+      if (isFinite(mh) && mh > 0 && !mhPct) availH = Math.max(Math.min(availH, Math.floor(mh) - 2), 60);
+      if (isFinite(mw) && mw > 0 && !mwPct) availW = Math.max(Math.min(availW, Math.floor(mw) - 2), 60);
+      /* 视口兜底：容器被撑到超过视口时，画布不应跟着超出视口 */
+      if (typeof window !== 'undefined' && window.innerHeight) {
+        var top = canvas.parentElement.getBoundingClientRect().top;
+        var byViewport = Math.floor(window.innerHeight - Math.max(0, top) - 24);
+        if (byViewport > 60) availH = Math.min(availH, byViewport);
+      }
+    } catch (e) { /* 读不到样式就用容器尺寸，行为同改动前 */ }
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
     var pad = 8;
     var baseS = Math.max(4, Math.min((availW - pad * 2) / (2 * CUBE_HALF_W),

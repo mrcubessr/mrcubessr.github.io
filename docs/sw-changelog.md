@@ -4,6 +4,12 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v62（2026-12-10）
+- v2.6.7：三盲翻色口径修复（`/tools/timer/timer.js`、`/tools/timer/timer.css`、`/tools/timer/index.html`
+  加「翻色口径」下拉、`scrCfgOf()` 透传 `eFlipMode/cFlipMode`）；外观同步注册
+  （`/assets/js/sync-boot.js` 加 `sync-engine.js?v=2.6.7`）。
+- 递增原因：`timer.js` / `timer.css` / `sync-boot.js` 均属 APP_SHELL 预缓存资源，不递增会让老用户一直拿到旧脚本/旧界面。
+
 ## v61（2026-12-08）
 - v2.6.6 计时数据补推修复：`/assets/js/sync-engine.js` 新增启动 / 登录 / 周期补推；
   `/assets/js/sync-boot.js` 给该文件加 `?v=2.6.6`。

@@ -148,6 +148,9 @@
   function defaultScr() {
     return {
       mode: "normal", preset: "parity-flip", presets: [],
+      /* v2.6.7：翻色数量判定口径，默认「卷面块数」= 设几就卷面翻几块（对齐三盲助手/题纸），
+         'merge' = 彳亍传统「并入编码、按低色字母数」。棱角统一一个口径。 */
+      flipMode: "separate",
       custom: { eLen: "", eFlip: "", cLen: "", cFlip: "", ePar: false, cPar: false }
     };
   }
@@ -157,6 +160,8 @@
     if (!s || typeof s !== "object") return d;
     if (SCR_MODES.indexOf(s.mode) >= 0) d.mode = s.mode;
     if (typeof s.preset === "string" && presetById(s.preset)) d.preset = s.preset;
+    /* v2.6.7：旧存档无 flipMode → 迁移为 separate（卷面块数口径）。非法值同样回落。 */
+    if (s.flipMode === "merge" || s.flipMode === "separate") d.flipMode = s.flipMode;
     if (Array.isArray(s.presets)) {
       d.presets = s.presets.filter(function (p) {
         return p && typeof p.id === "string" && typeof p.name === "string" && p.cfg && typeof p.cfg === "object";
@@ -391,6 +396,15 @@
       eSkipCycleNum: b.edgeSkip ? 1 : 0,
       cSkipCycleNum: b.cornerSkip ? 1 : 0
     };
+    /* v2.6.7：翻色数量判定口径。默认 separate = 按卷面实际翻色块数出题
+       （对齐三盲助手与自家题纸：棱≤11/角≤7、不含缓冲、含缓冲的三轮换也算）；
+       merge = 彳亍传统「并入编码、按低色字母数」。棱角统一一个口径。 */
+    var flipMode = scr.flipMode === "merge" ? "merge" : "separate";
+    function withFlipMode(cfg) {
+      cfg.eFlipMode = flipMode;
+      cfg.cFlipMode = flipMode;
+      return cfg;
+    }
     function withCommon(cfg) {
       for (var k in common) if (Object.prototype.hasOwnProperty.call(common, k)) cfg[k] = common[k];
       return cfg;
@@ -405,6 +419,7 @@
       if (c.cFlip) cfg.cFlip = c.cFlip;
       if (c.ePar) cfg.eParity = "odd";
       if (c.cPar) cfg.cParity = "odd";
+      withFlipMode(cfg);
       cfg.type = "custom";
       return withCommon(cfg);
     }
@@ -413,6 +428,7 @@
       if (!p) return null;
       var cfg = {};
       for (var k in p.cfg) if (Object.prototype.hasOwnProperty.call(p.cfg, k)) cfg[k] = p.cfg[k];
+      withFlipMode(cfg);
       cfg.type = p.id;
       return withCommon(cfg);
     }
@@ -751,6 +767,15 @@
      用 body 类而不是 CSS :has()，老内核也能兼容。 */
   function syncDrawerBldClass() {
     document.body.classList.toggle("tm-drawer-bld", !!(els.bld && !els.bld.hidden));
+    /* v2.6.7：读码块显隐会改变「上展开图 / 下读码块」的分栏高度（见 timer.css 的
+       tm-drawer-bld 规则），而 3D 图的画布尺寸是 drawScramble3D 按容器可用高度
+       一次算好写进内联 style 的 —— 只切 class 不重绘，3D 图仍按切换前的整列高度
+       留着（实测 678px，占视口 75%），读码块一出现就把上方布局顶变形。
+       这里在 class 切换后强制重算一次；2D 展开图由 CSS 的 height:auto 跟随，无需处理。 */
+    if (opt.netMode === "3d" && els.bldNet3d && !els.bldNet3d.hidden) {
+      var alg = (opt.event === "bld" && curBld) ? curBld.orientedScramble : curScramble;
+      if (alg) { try { els.bldNet3d._sig3d = null; } catch (e) {} render3DNet(alg); }
+    }
   }
   function applyBldReveal() {
     if (opt.event !== "bld" || !els.bld) { if (els.bld) els.bld.hidden = true; return; }
@@ -1019,6 +1044,9 @@
       /* v2.3.1：预设下拉不再常驻——点「预设」才就地展开，选完自动收起 */
       els.scrtypePreset.hidden = !(scr.mode === "preset" && (scrPanelOpen || scrCfgInSettings));
       els.scrtypePreset.value = scr.preset;
+    }
+    if (els.scrFlipMode) {
+      els.scrFlipMode.value = scr.flipMode === "merge" ? "merge" : "separate";
     }
     if (els.scrtypeCfg) {
       /* v2.3.1：组合配置同样按「展开态」控制，而不是 mode === custom；
@@ -4016,6 +4044,7 @@
       scrELen: $("tm-scr-elen"), scrEFlip: $("tm-scr-eflip"),
       scrCLen: $("tm-scr-clen"), scrCFlip: $("tm-scr-cflip"),
       scrEPar: $("tm-scr-epar"), scrCPar: $("tm-scr-cpar"),
+      scrFlipMode: $("tm-scr-flipmode"),
       scrApply: $("tm-scr-apply"), scrCfgHint: $("tm-scr-cfg-hint"),
       scrCfgClose: $("tm-scr-cfg-close"),
       /* v2.6.5 自定义预设 */
@@ -4685,6 +4714,17 @@
       opt.bld.scr.preset = this.value;
       scrPanelOpen = false;      /* 选完即收起，回到练习界面 */
       saveOpt();
+      syncScrtypeUI();
+      scrTypeReapply();
+      this.blur();
+    });
+    /* v2.6.7：翻色口径切换后立即保存并按新口径重出一题（仅 idle，不打断跑表）。
+       separate=卷面翻色块数、merge=彳亍并入编码；切换对组合与预设都生效。 */
+    if (els.scrFlipMode) els.scrFlipMode.addEventListener("change", function () {
+      if (!opt.bld) return;
+      opt.bld.scr.flipMode = this.value === "merge" ? "merge" : "separate";
+      saveOpt();
+      scrPanelOpen = false;
       syncScrtypeUI();
       scrTypeReapply();
       this.blur();

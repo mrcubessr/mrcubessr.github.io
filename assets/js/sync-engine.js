@@ -159,28 +159,44 @@
       }
       var remoteTs = r.data._ts || 0;
       var localTs = localStamp(p.id);   // 本机数据的真实版本（含未同步的本地改动）
-      if (!force && remoteTs <= localTs) {
-        /* alwaysMerge（课堂多端投屏）：远端时间戳不新，也可能带着别处刚加的课中计数，
-           照样做增量合并——合并是幂等的「只增」操作，不会丢本机数据 */
-        if (p.alwaysMerge) return applyRemote(p, r.data.data, { mode: 'merge', remoteTs: remoteTs });
-        setStat(p.id, { state: 'idle', lastTs: getTs(p.id) });
-        setResult(p.id, 'uptodate', '本机已是最新');
-        return { id: p.id, kind: 'uptodate', detail: '本机已是最新' };
-      }
-      // 铁律：云端是空数据而本机有数据 → 绝不应用，不用空数据抹掉本机
-      if (!force && snapEmpty(p, r.data.data)) {
-        return Promise.resolve(p.getSnapshot()).then(function (snap) {
+      /* v2.6.7：时间戳不能单独决定「谁是新版」。新电脑首次登录时，本机一个成绩
+         都没有，但页面初始化写过一次 opt（timer_options_v1），watcher 会把
+         sync_mod 打成「刚刚」—— 于是 localStamp 远大于云端旧数据的 _ts，
+         原实现据此判定「本机已是最新」直接返回，云端数据永远拉不下来
+         （实测复现：登录后成绩 0 条、引擎返回 uptodate/emptykept）。
+         本机为空而云端有数据时没有任何数据可丢，必须以云端为准。 */
+      return Promise.resolve(p.getSnapshot()).then(function (localSnap) {
+        var localEmpty = snapEmpty(p, localSnap);
+        var remoteIsEmpty = snapEmpty(p, r.data.data);
+        if (!force && localEmpty && !remoteIsEmpty) {
+          return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs })
+            .then(function (v) {
+              /* 把本机残留的 mod 戳压回云端水位，避免下次 pull 又被判「本机更新」 */
+              setMod(p.id, remoteTs);
+              return v;
+            });
+        }
+        if (!force && remoteTs <= localTs) {
+          /* alwaysMerge（课堂多端投屏）：远端时间戳不新，也可能带着别处刚加的课中计数，
+             照样做增量合并——合并是幂等的「只增」操作，不会丢本机数据 */
+          if (p.alwaysMerge) return applyRemote(p, r.data.data, { mode: 'merge', remoteTs: remoteTs });
+          setStat(p.id, { state: 'idle', lastTs: getTs(p.id) });
+          setResult(p.id, 'uptodate', '本机已是最新');
+          return { id: p.id, kind: 'uptodate', detail: '本机已是最新' };
+        }
+        // 铁律：云端是空数据而本机有数据 → 绝不应用，不用空数据抹掉本机
+        if (!force && remoteIsEmpty) {
           setStat(p.id, { state: 'idle', lastTs: getTs(p.id), error: '' });
-          if (!snapEmpty(p, snap)) {
+          if (!localEmpty) {
             setResult(p.id, 'emptykept', '云端为空，已保留本机数据');
             return { id: p.id, kind: 'emptykept', detail: '云端为空，已保留本机数据' };
           }
           setTs(p.id, remoteTs);
           setResult(p.id, 'uptodate', '本机与云端均为空');
           return { id: p.id, kind: 'uptodate', detail: '本机与云端均为空' };
-        });
-      }
-      return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs });
+        }
+        return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs });
+      });
     }).catch(function (e) {
       setStat(p.id, { state: 'error', error: e && e.message || String(e) });
       setResult(p.id, 'error', e && e.message || String(e));
@@ -219,11 +235,19 @@
           setResult(p.id, 'emptykept', '云端为空，已保留本机数据');
           return { id: p.id, kind: 'emptykept', detail: '云端为空，已保留本机数据' };
         }
-        // 铁律：本机是空数据而云端有数据 → 绝不上传，时间戳再新也不许空覆盖
+        /* 铁律：本机是空数据而云端有数据 → 绝不上传（时间戳再新也不许空覆盖）。
+           v2.6.7 修正：新电脑首次登录时，本机必然是空的（连 sync_mod 都是页面
+           初始化写 opt 时刚打的戳，比云端旧数据还"新"），原实现走到这里直接
+           emptykept 返回 → 云端数据永远拉不下来（实测复现：登录后仍 0 条成绩）。
+           正确做法是「先下载云端」，本机空没有任何数据可丢，不存在覆盖风险。 */
         if (!force && snapEmpty(p, snap) && !remoteEmpty(p, r)) {
-          setStat(p.id, { state: 'idle', lastTs: getTs(p.id), error: '' });
-          setResult(p.id, 'emptykept', '本机为空，已保留云端数据');
-          return { id: p.id, kind: 'emptykept', detail: '本机为空，已保留云端数据' };
+          return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs })
+            .then(function (v) {
+              /* 下载后把本机残留的 mod 戳对齐到云端，否则下一次 pull 仍会因
+                 mod > 远端 _ts 判定「本机更新」而跳过，形成永久卡死 */
+              setMod(p.id, Math.min(getMod(p.id), remoteTs) || remoteTs);
+              return v;
+            });
         }
         // 两边都空：无需上传，避免空文件反复互刷
         if (!force && snapEmpty(p, snap)) {

@@ -78,11 +78,19 @@
       </div>
       <div class="tm-scrtype-cfg" id="tm-scrtype-cfg" hidden>
         <span class="tm-label">棱</span>
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-elen" placeholder="长度 8-12" autocomplete="off" spellcheck="false">
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-eflip" placeholder="翻色 0-1" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-elen" placeholder="长度 0-20" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-eflip" placeholder="翻色 0-16" autocomplete="off" spellcheck="false">
         <span class="tm-label">角</span>
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-clen" placeholder="长度 6-9" autocomplete="off" spellcheck="false">
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-cflip" placeholder="翻色 0-2" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-clen" placeholder="长度 0-16" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-cflip" placeholder="翻色 0-14" autocomplete="off" spellcheck="false">
+        <!-- v2.6.7：翻色口径。默认「卷面块数」= 设几就卷面翻几块（对齐三盲助手/自家题纸）；
+             「并入编码」= 彳亍传统，翻色数按编码里的低色字母数判定（卷面块数可能翻倍）。 -->
+        <label class="tm-check tm-scrtype-cfg__flipmode" title="翻色数量的判定口径：卷面块数=设几翻几块（推荐，对齐三盲助手）；并入编码=彳亍传统口径">翻色口径
+          <select class="select tm-scrtype-cfg__select" id="tm-scr-flipmode" aria-label="翻色数量判定口径">
+            <option value="separate">卷面块数</option>
+            <option value="merge">并入编码</option>
+          </select>
+        </label>
         <div class="tm-scrtype-cfg__actions">
           <label class="tm-check"><input type="checkbox" id="tm-scr-epar"><span>棱奇偶</span></label>
           <label class="tm-check"><input type="checkbox" id="tm-scr-cpar"><span>角奇偶</span></label>
@@ -540,12 +548,9 @@
       <button class="btn btn--sm btn--ghost" id="tm-settings-close" type="button">关闭</button>
     </div>
     <div class="tm-modal__body">
-      <h3 class="tm-h3">主题</h3>
-      <div class="seg" id="tm-settings-theme" role="group" aria-label="主题">
-        <button type="button" class="seg__btn" data-theme-pref="light">浅色</button>
-        <button type="button" class="seg__btn" data-theme-pref="dark">深色</button>
-        <button type="button" class="seg__btn" data-theme-pref="auto">跟随系统</button>
-      </div>
+      <!-- v2.6.7：原先这里还有一套「主题」分段，与导航的 ⚙ 站点设置（主题/配色/玻璃外观）
+           是同一功能的两套控件 —— 用户反馈「设置出现好几种」。主题/配色/玻璃外观
+           一律收拢到全站统一的站点设置，这里只留计时器自己的参数。 -->
       <h3 class="tm-h3">项目</h3>
       <div class="seg" id="tm-settings-events" role="group" aria-label="选择项目"></div>
       <div id="tm-settings-inspect-wrap">
