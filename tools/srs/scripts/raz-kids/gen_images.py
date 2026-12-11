@@ -4,7 +4,7 @@
 【做什么】
   读 image-manifest.json（build_raz_kids.py 产物）→ 逐词取 prompts_src.py 里的提示词
   → 提交到本机 ComfyUI（http://127.0.0.1:8188）→ 生成 1024x1024
-  → 缩放到 600x600 → 存为 JPG 到 tools/srs/data/img-kids/<slug>.jpg
+  → 缩放到 600x600 → 存为 WebP 到 tools/srs/data/img-kids/<slug>.webp
 
 【工作流参数】沿用本机已验证的 Qwen-Image 2.1 文生图配置
   UNET  qwen_image_2.1_int8_convrot.safetensors
@@ -47,6 +47,7 @@ COMFY_LAUNCHER = os.path.join(COMFY_DIR, 'start_comfyui_bg.bat')
 OUT_SIZE = 600            # 最终尺寸
 GEN_SIZE = 1024           # 生成尺寸（原生分辨率，缩放后更干净）
 JPEG_QUALITY = 88
+WEBP_QUALITY = 72       # 与 compress_images.py 的 img-kids 规则保持一致
 MIN_BYTES = 5 * 1024
 
 NEGATIVE = (
@@ -180,13 +181,17 @@ def generate(prompt, seed, prefix, timeout_s=600):
 
 
 def save_600(png_bytes, target):
-    """PNG → 600x600 JPG"""
+    """PNG → 600x600 WebP（2026-12-11 起；此前为 JPG q88）"""
     im = Image.open(io.BytesIO(png_bytes)).convert('RGB')
     if im.size != (OUT_SIZE, OUT_SIZE):
         im = im.resize((OUT_SIZE, OUT_SIZE), Image.LANCZOS)
     os.makedirs(os.path.dirname(target), exist_ok=True)
     tmp = target + '.tmp'
-    im.save(tmp, 'JPEG', quality=JPEG_QUALITY, optimize=True, progressive=True)
+    # 扩展名以清单为准：.webp 走 WebP，其余仍按 JPG 存，避免扩展名与内容不符
+    if target.lower().endswith('.webp'):
+        im.save(tmp, 'WEBP', quality=WEBP_QUALITY, method=6)
+    else:
+        im.save(tmp, 'JPEG', quality=JPEG_QUALITY, optimize=True, progressive=True)
     os.replace(tmp, target)
     return os.path.getsize(target)
 

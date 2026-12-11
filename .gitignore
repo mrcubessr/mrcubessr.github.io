@@ -38,3 +38,7 @@ tools/srs/scripts/raz-kids/_old_v2/
 
 # RAZ 配图 farm 候选（本地核对用）
 tools/srs/scripts/raz-kids/_test/farm/
+
+# 压缩前的原图备份（JPG/PNG，可由 git 历史恢复，仅本地留档）
+tools/srs/scripts/raz-kids/_orig_img-kids/
+tools/srs/scripts/raz-kids/_orig_assoc-img/

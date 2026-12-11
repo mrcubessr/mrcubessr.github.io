@@ -131,9 +131,10 @@ for g in GROUPS:
         seen_global.setdefault(en, gid)
 
         # 配图：全部由本项目新生成（600x600 实景照片），不再复用 RAZ 原书截图。
-        # 文件名规则：<slug>.jpg；同形异义词用 SLUG_BY_GROUP 单独指定。
+        # 文件名规则：<slug>.webp；同形异义词用 SLUG_BY_GROUP 单独指定。
+        # 2026-12-11 起统一压成 WebP（q72，约原 JPG 的 39%），见 compress_images.py。
         slug = SLUG_BY_GROUP.get((gid, en)) or slugify(en)
-        img = '%s/%s.jpg' % (NEW_IMG_DIR, slug)
+        img = '%s/%s.webp' % (NEW_IMG_DIR, slug)
         need_gen = True
 
         if not emoji:

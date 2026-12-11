@@ -5,7 +5,7 @@
   "en": "chicken",
   "zh": "鸡",
   "emoji": "🐔",
-  "file": "data/img-kids/chicken.jpg"
+  "file": "data/img-kids/chicken.webp"
  },
  {
   "group": "animals-farm",
@@ -13,7 +13,7 @@
   "en": "cow",
   "zh": "奶牛",
   "emoji": "🐮",
-  "file": "data/img-kids/cow.jpg"
+  "file": "data/img-kids/cow.webp"
  },
  {
   "group": "animals-farm",
@@ -21,7 +21,7 @@
   "en": "duck",
   "zh": "鸭子",
   "emoji": "🦆",
-  "file": "data/img-kids/duck.jpg"
+  "file": "data/img-kids/duck.webp"
  },
  {
   "group": "animals-farm",
@@ -29,7 +29,7 @@
   "en": "goat",
   "zh": "山羊",
   "emoji": "🐐",
-  "file": "data/img-kids/goat.jpg"
+  "file": "data/img-kids/goat.webp"
  },
  {
   "group": "animals-farm",
@@ -37,7 +37,7 @@
   "en": "pig",
   "zh": "猪",
   "emoji": "🐷",
-  "file": "data/img-kids/pig.jpg"
+  "file": "data/img-kids/pig.webp"
  },
  {
   "group": "animals-farm",
@@ -45,7 +45,7 @@
   "en": "sheep",
   "zh": "绵羊",
   "emoji": "🐑",
-  "file": "data/img-kids/sheep.jpg"
+  "file": "data/img-kids/sheep.webp"
  },
  {
   "group": "animals-farm",
@@ -53,7 +53,7 @@
   "en": "horse",
   "zh": "马",
   "emoji": "🐴",
-  "file": "data/img-kids/horse.jpg"
+  "file": "data/img-kids/horse.webp"
  },
  {
   "group": "animals-farm",
@@ -61,7 +61,7 @@
   "en": "mouse",
   "zh": "老鼠",
   "emoji": "🐭",
-  "file": "data/img-kids/mouse.jpg"
+  "file": "data/img-kids/mouse.webp"
  },
  {
   "group": "animals-farm",
@@ -69,7 +69,7 @@
   "en": "farm",
   "zh": "农场",
   "emoji": "🏡",
-  "file": "data/img-kids/farm.jpg"
+  "file": "data/img-kids/farm.webp"
  },
  {
   "group": "animals-farm",
@@ -77,7 +77,7 @@
   "en": "animals",
   "zh": "动物",
   "emoji": "🐾",
-  "file": "data/img-kids/animals.jpg"
+  "file": "data/img-kids/animals.webp"
  },
  {
   "group": "animals-pet",
@@ -85,7 +85,7 @@
   "en": "dog",
   "zh": "狗",
   "emoji": "🐶",
-  "file": "data/img-kids/dog.jpg"
+  "file": "data/img-kids/dog.webp"
  },
  {
   "group": "animals-pet",
@@ -93,7 +93,7 @@
   "en": "cat",
   "zh": "猫",
   "emoji": "🐱",
-  "file": "data/img-kids/cat.jpg"
+  "file": "data/img-kids/cat.webp"
  },
  {
   "group": "animals-pet",
@@ -101,7 +101,7 @@
   "en": "bird",
   "zh": "鸟",
   "emoji": "🐦",
-  "file": "data/img-kids/bird.jpg"
+  "file": "data/img-kids/bird.webp"
  },
  {
   "group": "animals-pet",
@@ -109,7 +109,7 @@
   "en": "bunny",
   "zh": "兔子",
   "emoji": "🐰",
-  "file": "data/img-kids/bunny.jpg"
+  "file": "data/img-kids/bunny.webp"
  },
  {
   "group": "animals-pet",
@@ -117,7 +117,7 @@
   "en": "goldfish",
   "zh": "金鱼",
   "emoji": "🐠",
-  "file": "data/img-kids/goldfish.jpg"
+  "file": "data/img-kids/goldfish.webp"
  },
  {
   "group": "animals-pet",
@@ -125,7 +125,7 @@
   "en": "hamster",
   "zh": "仓鼠",
   "emoji": "🐹",
-  "file": "data/img-kids/hamster.jpg"
+  "file": "data/img-kids/hamster.webp"
  },
  {
   "group": "animals-pet",
@@ -133,7 +133,7 @@
   "en": "turtle",
   "zh": "乌龟",
   "emoji": "🐢",
-  "file": "data/img-kids/turtle.jpg"
+  "file": "data/img-kids/turtle.webp"
  },
  {
   "group": "animals-pet",
@@ -141,7 +141,7 @@
   "en": "pet",
   "zh": "宠物",
   "emoji": "🐾",
-  "file": "data/img-kids/pet.jpg"
+  "file": "data/img-kids/pet.webp"
  },
  {
   "group": "animals-pet",
@@ -149,7 +149,7 @@
   "en": "puppy",
   "zh": "小狗",
   "emoji": "🐶",
-  "file": "data/img-kids/puppy.jpg"
+  "file": "data/img-kids/puppy.webp"
  },
  {
   "group": "animals-pet",
@@ -157,7 +157,7 @@
   "en": "kitten",
   "zh": "小猫",
   "emoji": "🐱",
-  "file": "data/img-kids/kitten.jpg"
+  "file": "data/img-kids/kitten.webp"
  },
  {
   "group": "animals-wild",
@@ -165,7 +165,7 @@
   "en": "elephant",
   "zh": "大象",
   "emoji": "🐘",
-  "file": "data/img-kids/elephant.jpg"
+  "file": "data/img-kids/elephant.webp"
  },
  {
   "group": "animals-wild",
@@ -173,7 +173,7 @@
   "en": "giraffe",
   "zh": "长颈鹿",
   "emoji": "🦒",
-  "file": "data/img-kids/giraffe.jpg"
+  "file": "data/img-kids/giraffe.webp"
  },
  {
   "group": "animals-wild",
@@ -181,7 +181,7 @@
   "en": "zebra",
   "zh": "斑马",
   "emoji": "🦓",
-  "file": "data/img-kids/zebra.jpg"
+  "file": "data/img-kids/zebra.webp"
  },
  {
   "group": "animals-wild",
@@ -189,7 +189,7 @@
   "en": "lion",
   "zh": "狮子",
   "emoji": "🦁",
-  "file": "data/img-kids/lion.jpg"
+  "file": "data/img-kids/lion.webp"
  },
  {
   "group": "animals-wild",
@@ -197,7 +197,7 @@
   "en": "tiger",
   "zh": "老虎",
   "emoji": "🐯",
-  "file": "data/img-kids/tiger.jpg"
+  "file": "data/img-kids/tiger.webp"
  },
  {
   "group": "animals-wild",
@@ -205,7 +205,7 @@
   "en": "bear",
   "zh": "熊",
   "emoji": "🐻",
-  "file": "data/img-kids/bear.jpg"
+  "file": "data/img-kids/bear.webp"
  },
  {
   "group": "animals-wild",
@@ -213,7 +213,7 @@
   "en": "monkey",
   "zh": "猴子",
   "emoji": "🐒",
-  "file": "data/img-kids/monkey.jpg"
+  "file": "data/img-kids/monkey.webp"
  },
  {
   "group": "animals-wild",
@@ -221,7 +221,7 @@
   "en": "panda",
   "zh": "熊猫",
   "emoji": "🐼",
-  "file": "data/img-kids/panda.jpg"
+  "file": "data/img-kids/panda.webp"
  },
  {
   "group": "animals-wild",
@@ -229,7 +229,7 @@
   "en": "camel",
   "zh": "骆驼",
   "emoji": "🐪",
-  "file": "data/img-kids/camel.jpg"
+  "file": "data/img-kids/camel.webp"
  },
  {
   "group": "animals-wild",
@@ -237,7 +237,7 @@
   "en": "deer",
   "zh": "鹿",
   "emoji": "🦌",
-  "file": "data/img-kids/deer.jpg"
+  "file": "data/img-kids/deer.webp"
  },
  {
   "group": "animals-wild",
@@ -245,7 +245,7 @@
   "en": "fox",
   "zh": "狐狸",
   "emoji": "🦊",
-  "file": "data/img-kids/fox.jpg"
+  "file": "data/img-kids/fox.webp"
  },
  {
   "group": "animals-wild",
@@ -253,7 +253,7 @@
   "en": "dinosaur",
   "zh": "恐龙",
   "emoji": "🦖",
-  "file": "data/img-kids/dinosaur.jpg"
+  "file": "data/img-kids/dinosaur.webp"
  },
  {
   "group": "animals-wild",
@@ -261,7 +261,7 @@
   "en": "crocodile",
   "zh": "鳄鱼",
   "emoji": "🐊",
-  "file": "data/img-kids/crocodile.jpg"
+  "file": "data/img-kids/crocodile.webp"
  },
  {
   "group": "animals-wild",
@@ -269,7 +269,7 @@
   "en": "snake",
   "zh": "蛇",
   "emoji": "🐍",
-  "file": "data/img-kids/snake.jpg"
+  "file": "data/img-kids/snake.webp"
  },
  {
   "group": "animals-water",
@@ -277,7 +277,7 @@
   "en": "fish",
   "zh": "鱼",
   "emoji": "🐟",
-  "file": "data/img-kids/fish.jpg"
+  "file": "data/img-kids/fish.webp"
  },
  {
   "group": "animals-water",
@@ -285,7 +285,7 @@
   "en": "whale",
   "zh": "鲸鱼",
   "emoji": "🐳",
-  "file": "data/img-kids/whale.jpg"
+  "file": "data/img-kids/whale.webp"
  },
  {
   "group": "animals-water",
@@ -293,7 +293,7 @@
   "en": "dolphin",
   "zh": "海豚",
   "emoji": "🐬",
-  "file": "data/img-kids/dolphin.jpg"
+  "file": "data/img-kids/dolphin.webp"
  },
  {
   "group": "animals-water",
@@ -301,7 +301,7 @@
   "en": "octopus",
   "zh": "章鱼",
   "emoji": "🐙",
-  "file": "data/img-kids/octopus.jpg"
+  "file": "data/img-kids/octopus.webp"
  },
  {
   "group": "animals-water",
@@ -309,7 +309,7 @@
   "en": "crab",
   "zh": "螃蟹",
   "emoji": "🦀",
-  "file": "data/img-kids/crab.jpg"
+  "file": "data/img-kids/crab.webp"
  },
  {
   "group": "animals-water",
@@ -317,7 +317,7 @@
   "en": "starfish",
   "zh": "海星",
   "emoji": "⭐",
-  "file": "data/img-kids/starfish.jpg"
+  "file": "data/img-kids/starfish.webp"
  },
  {
   "group": "animals-water",
@@ -325,7 +325,7 @@
   "en": "frog",
   "zh": "青蛙",
   "emoji": "🐸",
-  "file": "data/img-kids/frog.jpg"
+  "file": "data/img-kids/frog.webp"
  },
  {
   "group": "animals-water",
@@ -333,7 +333,7 @@
   "en": "pond",
   "zh": "池塘",
   "emoji": "🏞️",
-  "file": "data/img-kids/pond.jpg"
+  "file": "data/img-kids/pond.webp"
  },
  {
   "group": "animals-water",
@@ -341,7 +341,7 @@
   "en": "snail",
   "zh": "蜗牛",
   "emoji": "🐌",
-  "file": "data/img-kids/snail.jpg"
+  "file": "data/img-kids/snail.webp"
  },
  {
   "group": "animals-water",
@@ -349,7 +349,7 @@
   "en": "shark",
   "zh": "鲨鱼",
   "emoji": "🦈",
-  "file": "data/img-kids/shark.jpg"
+  "file": "data/img-kids/shark.webp"
  },
  {
   "group": "animals-bug",
@@ -357,7 +357,7 @@
   "en": "butterfly",
   "zh": "蝴蝶",
   "emoji": "🦋",
-  "file": "data/img-kids/butterfly.jpg"
+  "file": "data/img-kids/butterfly.webp"
  },
  {
   "group": "animals-bug",
@@ -365,7 +365,7 @@
   "en": "bee",
   "zh": "蜜蜂",
   "emoji": "🐝",
-  "file": "data/img-kids/bee.jpg"
+  "file": "data/img-kids/bee.webp"
  },
  {
   "group": "animals-bug",
@@ -373,7 +373,7 @@
   "en": "beetle",
   "zh": "甲虫",
   "emoji": "🪲",
-  "file": "data/img-kids/beetle.jpg"
+  "file": "data/img-kids/beetle.webp"
  },
  {
   "group": "animals-bug",
@@ -381,7 +381,7 @@
   "en": "bug",
   "zh": "小虫",
   "emoji": "🐛",
-  "file": "data/img-kids/bug.jpg"
+  "file": "data/img-kids/bug.webp"
  },
  {
   "group": "animals-bug",
@@ -389,7 +389,7 @@
   "en": "ant",
   "zh": "蚂蚁",
   "emoji": "🐜",
-  "file": "data/img-kids/ant.jpg"
+  "file": "data/img-kids/ant.webp"
  },
  {
   "group": "animals-bug",
@@ -397,7 +397,7 @@
   "en": "ladybug",
   "zh": "瓢虫",
   "emoji": "🐞",
-  "file": "data/img-kids/ladybug.jpg"
+  "file": "data/img-kids/ladybug.webp"
  },
  {
   "group": "animals-bug",
@@ -405,7 +405,7 @@
   "en": "spider",
   "zh": "蜘蛛",
   "emoji": "🕷️",
-  "file": "data/img-kids/spider.jpg"
+  "file": "data/img-kids/spider.webp"
  },
  {
   "group": "animals-bug",
@@ -413,7 +413,7 @@
   "en": "worm",
   "zh": "蚯蚓",
   "emoji": "🪱",
-  "file": "data/img-kids/worm.jpg"
+  "file": "data/img-kids/worm.webp"
  },
  {
   "group": "animals-bug",
@@ -421,7 +421,7 @@
   "en": "wing",
   "zh": "翅膀",
   "emoji": "🕊️",
-  "file": "data/img-kids/wing.jpg"
+  "file": "data/img-kids/wing.webp"
  },
  {
   "group": "animals-bug",
@@ -429,7 +429,7 @@
   "en": "tail",
   "zh": "尾巴",
   "emoji": "🐾",
-  "file": "data/img-kids/tail.jpg"
+  "file": "data/img-kids/tail.webp"
  },
  {
   "group": "animals-bug",
@@ -437,7 +437,7 @@
   "en": "beak",
   "zh": "喙",
   "emoji": "🐧",
-  "file": "data/img-kids/beak.jpg"
+  "file": "data/img-kids/beak.webp"
  },
  {
   "group": "animals-bug",
@@ -445,7 +445,7 @@
   "en": "feather",
   "zh": "羽毛",
   "emoji": "🪶",
-  "file": "data/img-kids/feather.jpg"
+  "file": "data/img-kids/feather.webp"
  },
  {
   "group": "colors",
@@ -453,7 +453,7 @@
   "en": "red",
   "zh": "红色",
   "emoji": "🔴",
-  "file": "data/img-kids/red.jpg"
+  "file": "data/img-kids/red.webp"
  },
  {
   "group": "colors",
@@ -461,7 +461,7 @@
   "en": "blue",
   "zh": "蓝色",
   "emoji": "🔵",
-  "file": "data/img-kids/blue.jpg"
+  "file": "data/img-kids/blue.webp"
  },
  {
   "group": "colors",
@@ -469,7 +469,7 @@
   "en": "green",
   "zh": "绿色",
   "emoji": "🟢",
-  "file": "data/img-kids/green.jpg"
+  "file": "data/img-kids/green.webp"
  },
  {
   "group": "colors",
@@ -477,7 +477,7 @@
   "en": "yellow",
   "zh": "黄色",
   "emoji": "🟡",
-  "file": "data/img-kids/yellow.jpg"
+  "file": "data/img-kids/yellow.webp"
  },
  {
   "group": "colors",
@@ -485,7 +485,7 @@
   "en": "orange",
   "zh": "橙色",
   "emoji": "🟠",
-  "file": "data/img-kids/orange-color.jpg"
+  "file": "data/img-kids/orange-color.webp"
  },
  {
   "group": "colors",
@@ -493,7 +493,7 @@
   "en": "pink",
   "zh": "粉色",
   "emoji": "🩷",
-  "file": "data/img-kids/pink.jpg"
+  "file": "data/img-kids/pink.webp"
  },
  {
   "group": "colors",
@@ -501,7 +501,7 @@
   "en": "purple",
   "zh": "紫色",
   "emoji": "🟣",
-  "file": "data/img-kids/purple.jpg"
+  "file": "data/img-kids/purple.webp"
  },
  {
   "group": "colors",
@@ -509,7 +509,7 @@
   "en": "brown",
   "zh": "棕色",
   "emoji": "🟤",
-  "file": "data/img-kids/brown.jpg"
+  "file": "data/img-kids/brown.webp"
  },
  {
   "group": "colors",
@@ -517,7 +517,7 @@
   "en": "black",
   "zh": "黑色",
   "emoji": "⚫",
-  "file": "data/img-kids/black.jpg"
+  "file": "data/img-kids/black.webp"
  },
  {
   "group": "colors",
@@ -525,7 +525,7 @@
   "en": "white",
   "zh": "白色",
   "emoji": "⚪",
-  "file": "data/img-kids/white.jpg"
+  "file": "data/img-kids/white.webp"
  },
  {
   "group": "colors",
@@ -533,7 +533,7 @@
   "en": "colorful",
   "zh": "多彩的",
   "emoji": "🌈",
-  "file": "data/img-kids/colorful.jpg"
+  "file": "data/img-kids/colorful.webp"
  },
  {
   "group": "numbers",
@@ -541,7 +541,7 @@
   "en": "one",
   "zh": "一",
   "emoji": "1️⃣",
-  "file": "data/img-kids/one.jpg"
+  "file": "data/img-kids/one.webp"
  },
  {
   "group": "numbers",
@@ -549,7 +549,7 @@
   "en": "two",
   "zh": "二",
   "emoji": "2️⃣",
-  "file": "data/img-kids/two.jpg"
+  "file": "data/img-kids/two.webp"
  },
  {
   "group": "numbers",
@@ -557,7 +557,7 @@
   "en": "three",
   "zh": "三",
   "emoji": "3️⃣",
-  "file": "data/img-kids/three.jpg"
+  "file": "data/img-kids/three.webp"
  },
  {
   "group": "numbers",
@@ -565,7 +565,7 @@
   "en": "four",
   "zh": "四",
   "emoji": "4️⃣",
-  "file": "data/img-kids/four.jpg"
+  "file": "data/img-kids/four.webp"
  },
  {
   "group": "numbers",
@@ -573,7 +573,7 @@
   "en": "five",
   "zh": "五",
   "emoji": "5️⃣",
-  "file": "data/img-kids/five.jpg"
+  "file": "data/img-kids/five.webp"
  },
  {
   "group": "numbers",
@@ -581,7 +581,7 @@
   "en": "six",
   "zh": "六",
   "emoji": "6️⃣",
-  "file": "data/img-kids/six.jpg"
+  "file": "data/img-kids/six.webp"
  },
  {
   "group": "numbers",
@@ -589,7 +589,7 @@
   "en": "seven",
   "zh": "七",
   "emoji": "7️⃣",
-  "file": "data/img-kids/seven.jpg"
+  "file": "data/img-kids/seven.webp"
  },
  {
   "group": "numbers",
@@ -597,7 +597,7 @@
   "en": "eight",
   "zh": "八",
   "emoji": "8️⃣",
-  "file": "data/img-kids/eight.jpg"
+  "file": "data/img-kids/eight.webp"
  },
  {
   "group": "numbers",
@@ -605,7 +605,7 @@
   "en": "nine",
   "zh": "九",
   "emoji": "9️⃣",
-  "file": "data/img-kids/nine.jpg"
+  "file": "data/img-kids/nine.webp"
  },
  {
   "group": "numbers",
@@ -613,7 +613,7 @@
   "en": "ten",
   "zh": "十",
   "emoji": "🔟",
-  "file": "data/img-kids/ten.jpg"
+  "file": "data/img-kids/ten.webp"
  },
  {
   "group": "numbers",
@@ -621,7 +621,7 @@
   "en": "number",
   "zh": "数字",
   "emoji": "🔢",
-  "file": "data/img-kids/number.jpg"
+  "file": "data/img-kids/number.webp"
  },
  {
   "group": "shapes",
@@ -629,7 +629,7 @@
   "en": "circle",
   "zh": "圆",
   "emoji": "⭕",
-  "file": "data/img-kids/circle.jpg"
+  "file": "data/img-kids/circle.webp"
  },
  {
   "group": "shapes",
@@ -637,7 +637,7 @@
   "en": "square",
   "zh": "正方形",
   "emoji": "🟦",
-  "file": "data/img-kids/square.jpg"
+  "file": "data/img-kids/square.webp"
  },
  {
   "group": "shapes",
@@ -645,7 +645,7 @@
   "en": "triangle",
   "zh": "三角形",
   "emoji": "🔺",
-  "file": "data/img-kids/triangle.jpg"
+  "file": "data/img-kids/triangle.webp"
  },
  {
   "group": "shapes",
@@ -653,7 +653,7 @@
   "en": "heart",
   "zh": "心形",
   "emoji": "❤️",
-  "file": "data/img-kids/heart.jpg"
+  "file": "data/img-kids/heart.webp"
  },
  {
   "group": "shapes",
@@ -661,7 +661,7 @@
   "en": "star",
   "zh": "星星",
   "emoji": "⭐",
-  "file": "data/img-kids/star.jpg"
+  "file": "data/img-kids/star.webp"
  },
  {
   "group": "shapes",
@@ -669,7 +669,7 @@
   "en": "rectangle",
   "zh": "长方形",
   "emoji": "🟧",
-  "file": "data/img-kids/rectangle.jpg"
+  "file": "data/img-kids/rectangle.webp"
  },
  {
   "group": "shapes",
@@ -677,7 +677,7 @@
   "en": "oval",
   "zh": "椭圆形",
   "emoji": "🥚",
-  "file": "data/img-kids/oval.jpg"
+  "file": "data/img-kids/oval.webp"
  },
  {
   "group": "shapes",
@@ -685,7 +685,7 @@
   "en": "diamond",
   "zh": "菱形",
   "emoji": "🔶",
-  "file": "data/img-kids/diamond.jpg"
+  "file": "data/img-kids/diamond.webp"
  },
  {
   "group": "shapes",
@@ -693,7 +693,7 @@
   "en": "line",
   "zh": "线",
   "emoji": "➖",
-  "file": "data/img-kids/line.jpg"
+  "file": "data/img-kids/line.webp"
  },
  {
   "group": "shapes",
@@ -701,7 +701,7 @@
   "en": "dot",
   "zh": "点",
   "emoji": "⚫",
-  "file": "data/img-kids/dot.jpg"
+  "file": "data/img-kids/dot.webp"
  },
  {
   "group": "body",
@@ -709,7 +709,7 @@
   "en": "eye",
   "zh": "眼睛",
   "emoji": "👁️",
-  "file": "data/img-kids/eye.jpg"
+  "file": "data/img-kids/eye.webp"
  },
  {
   "group": "body",
@@ -717,7 +717,7 @@
   "en": "ear",
   "zh": "耳朵",
   "emoji": "👂",
-  "file": "data/img-kids/ear.jpg"
+  "file": "data/img-kids/ear.webp"
  },
  {
   "group": "body",
@@ -725,7 +725,7 @@
   "en": "nose",
   "zh": "鼻子",
   "emoji": "👃",
-  "file": "data/img-kids/nose.jpg"
+  "file": "data/img-kids/nose.webp"
  },
  {
   "group": "body",
@@ -733,7 +733,7 @@
   "en": "mouth",
   "zh": "嘴",
   "emoji": "👄",
-  "file": "data/img-kids/mouth.jpg"
+  "file": "data/img-kids/mouth.webp"
  },
  {
   "group": "body",
@@ -741,7 +741,7 @@
   "en": "face",
   "zh": "脸",
   "emoji": "😐",
-  "file": "data/img-kids/face.jpg"
+  "file": "data/img-kids/face.webp"
  },
  {
   "group": "body",
@@ -749,7 +749,7 @@
   "en": "head",
   "zh": "头",
   "emoji": "🧑",
-  "file": "data/img-kids/head.jpg"
+  "file": "data/img-kids/head.webp"
  },
  {
   "group": "body",
@@ -757,7 +757,7 @@
   "en": "hair",
   "zh": "头发",
   "emoji": "💇",
-  "file": "data/img-kids/hair.jpg"
+  "file": "data/img-kids/hair.webp"
  },
  {
   "group": "body",
@@ -765,7 +765,7 @@
   "en": "hand",
   "zh": "手",
   "emoji": "✋",
-  "file": "data/img-kids/hand.jpg"
+  "file": "data/img-kids/hand.webp"
  },
  {
   "group": "body",
@@ -773,7 +773,7 @@
   "en": "arm",
   "zh": "手臂",
   "emoji": "💪",
-  "file": "data/img-kids/arm.jpg"
+  "file": "data/img-kids/arm.webp"
  },
  {
   "group": "body",
@@ -781,7 +781,7 @@
   "en": "leg",
   "zh": "腿",
   "emoji": "🦵",
-  "file": "data/img-kids/leg.jpg"
+  "file": "data/img-kids/leg.webp"
  },
  {
   "group": "body",
@@ -789,7 +789,7 @@
   "en": "foot",
   "zh": "脚",
   "emoji": "🦶",
-  "file": "data/img-kids/foot.jpg"
+  "file": "data/img-kids/foot.webp"
  },
  {
   "group": "body",
@@ -797,7 +797,7 @@
   "en": "body",
   "zh": "身体",
   "emoji": "🧍",
-  "file": "data/img-kids/body.jpg"
+  "file": "data/img-kids/body.webp"
  },
  {
   "group": "body",
@@ -805,7 +805,7 @@
   "en": "teeth",
   "zh": "牙齿",
   "emoji": "🦷",
-  "file": "data/img-kids/teeth.jpg"
+  "file": "data/img-kids/teeth.webp"
  },
  {
   "group": "family",
@@ -813,7 +813,7 @@
   "en": "mom",
   "zh": "妈妈",
   "emoji": "👩",
-  "file": "data/img-kids/mom.jpg"
+  "file": "data/img-kids/mom.webp"
  },
  {
   "group": "family",
@@ -821,7 +821,7 @@
   "en": "dad",
   "zh": "爸爸",
   "emoji": "👨",
-  "file": "data/img-kids/dad.jpg"
+  "file": "data/img-kids/dad.webp"
  },
  {
   "group": "family",
@@ -829,7 +829,7 @@
   "en": "baby",
   "zh": "宝宝",
   "emoji": "👶",
-  "file": "data/img-kids/baby.jpg"
+  "file": "data/img-kids/baby.webp"
  },
  {
   "group": "family",
@@ -837,7 +837,7 @@
   "en": "boy",
   "zh": "男孩",
   "emoji": "👦",
-  "file": "data/img-kids/boy.jpg"
+  "file": "data/img-kids/boy.webp"
  },
  {
   "group": "family",
@@ -845,7 +845,7 @@
   "en": "girl",
   "zh": "女孩",
   "emoji": "👧",
-  "file": "data/img-kids/girl.jpg"
+  "file": "data/img-kids/girl.webp"
  },
  {
   "group": "family",
@@ -853,7 +853,7 @@
   "en": "sister",
   "zh": "姐妹",
   "emoji": "👯",
-  "file": "data/img-kids/sister.jpg"
+  "file": "data/img-kids/sister.webp"
  },
  {
   "group": "family",
@@ -861,7 +861,7 @@
   "en": "brother",
   "zh": "兄弟",
   "emoji": "👦",
-  "file": "data/img-kids/brother.jpg"
+  "file": "data/img-kids/brother.webp"
  },
  {
   "group": "family",
@@ -869,7 +869,7 @@
   "en": "grandma",
   "zh": "奶奶",
   "emoji": "👵",
-  "file": "data/img-kids/grandma.jpg"
+  "file": "data/img-kids/grandma.webp"
  },
  {
   "group": "family",
@@ -877,7 +877,7 @@
   "en": "grandpa",
   "zh": "爷爷",
   "emoji": "👴",
-  "file": "data/img-kids/grandpa.jpg"
+  "file": "data/img-kids/grandpa.webp"
  },
  {
   "group": "family",
@@ -885,7 +885,7 @@
   "en": "family",
   "zh": "家庭",
   "emoji": "👪",
-  "file": "data/img-kids/family.jpg"
+  "file": "data/img-kids/family.webp"
  },
  {
   "group": "family",
@@ -893,7 +893,7 @@
   "en": "friend",
   "zh": "朋友",
   "emoji": "🤝",
-  "file": "data/img-kids/friend.jpg"
+  "file": "data/img-kids/friend.webp"
  },
  {
   "group": "family",
@@ -901,7 +901,7 @@
   "en": "people",
   "zh": "人们",
   "emoji": "👥",
-  "file": "data/img-kids/people.jpg"
+  "file": "data/img-kids/people.webp"
  },
  {
   "group": "jobs",
@@ -909,7 +909,7 @@
   "en": "doctor",
   "zh": "医生",
   "emoji": "👩‍⚕️",
-  "file": "data/img-kids/doctor.jpg"
+  "file": "data/img-kids/doctor.webp"
  },
  {
   "group": "jobs",
@@ -917,7 +917,7 @@
   "en": "nurse",
   "zh": "护士",
   "emoji": "🧑‍⚕️",
-  "file": "data/img-kids/nurse.jpg"
+  "file": "data/img-kids/nurse.webp"
  },
  {
   "group": "jobs",
@@ -925,7 +925,7 @@
   "en": "firefighter",
   "zh": "消防员",
   "emoji": "🚒",
-  "file": "data/img-kids/firefighter.jpg"
+  "file": "data/img-kids/firefighter.webp"
  },
  {
   "group": "jobs",
@@ -933,7 +933,7 @@
   "en": "police",
   "zh": "警察",
   "emoji": "👮",
-  "file": "data/img-kids/police.jpg"
+  "file": "data/img-kids/police.webp"
  },
  {
   "group": "jobs",
@@ -941,7 +941,7 @@
   "en": "farmer",
   "zh": "农民",
   "emoji": "👩‍🌾",
-  "file": "data/img-kids/farmer.jpg"
+  "file": "data/img-kids/farmer.webp"
  },
  {
   "group": "jobs",
@@ -949,7 +949,7 @@
   "en": "mail carrier",
   "zh": "邮递员",
   "emoji": "📮",
-  "file": "data/img-kids/mail-carrier.jpg"
+  "file": "data/img-kids/mail-carrier.webp"
  },
  {
   "group": "jobs",
@@ -957,7 +957,7 @@
   "en": "student",
   "zh": "学生",
   "emoji": "🧑‍🎓",
-  "file": "data/img-kids/student.jpg"
+  "file": "data/img-kids/student.webp"
  },
  {
   "group": "jobs",
@@ -965,7 +965,7 @@
   "en": "teacher",
   "zh": "老师",
   "emoji": "👩‍🏫",
-  "file": "data/img-kids/teacher.jpg"
+  "file": "data/img-kids/teacher.webp"
  },
  {
   "group": "jobs",
@@ -973,7 +973,7 @@
   "en": "driver",
   "zh": "司机",
   "emoji": "🚗",
-  "file": "data/img-kids/driver.jpg"
+  "file": "data/img-kids/driver.webp"
  },
  {
   "group": "jobs",
@@ -981,7 +981,7 @@
   "en": "cook",
   "zh": "厨师",
   "emoji": "🧑‍🍳",
-  "file": "data/img-kids/cook.jpg"
+  "file": "data/img-kids/cook.webp"
  },
  {
   "group": "food-fruit",
@@ -989,7 +989,7 @@
   "en": "apple",
   "zh": "苹果",
   "emoji": "🍎",
-  "file": "data/img-kids/apple.jpg"
+  "file": "data/img-kids/apple.webp"
  },
  {
   "group": "food-fruit",
@@ -997,7 +997,7 @@
   "en": "banana",
   "zh": "香蕉",
   "emoji": "🍌",
-  "file": "data/img-kids/banana.jpg"
+  "file": "data/img-kids/banana.webp"
  },
  {
   "group": "food-fruit",
@@ -1005,7 +1005,7 @@
   "en": "orange",
   "zh": "橙子",
   "emoji": "🍊",
-  "file": "data/img-kids/orange.jpg"
+  "file": "data/img-kids/orange.webp"
  },
  {
   "group": "food-fruit",
@@ -1013,7 +1013,7 @@
   "en": "pear",
   "zh": "梨",
   "emoji": "🍐",
-  "file": "data/img-kids/pear.jpg"
+  "file": "data/img-kids/pear.webp"
  },
  {
   "group": "food-fruit",
@@ -1021,7 +1021,7 @@
   "en": "grapes",
   "zh": "葡萄",
   "emoji": "🍇",
-  "file": "data/img-kids/grapes.jpg"
+  "file": "data/img-kids/grapes.webp"
  },
  {
   "group": "food-fruit",
@@ -1029,7 +1029,7 @@
   "en": "strawberry",
   "zh": "草莓",
   "emoji": "🍓",
-  "file": "data/img-kids/strawberry.jpg"
+  "file": "data/img-kids/strawberry.webp"
  },
  {
   "group": "food-fruit",
@@ -1037,7 +1037,7 @@
   "en": "watermelon",
   "zh": "西瓜",
   "emoji": "🍉",
-  "file": "data/img-kids/watermelon.jpg"
+  "file": "data/img-kids/watermelon.webp"
  },
  {
   "group": "food-fruit",
@@ -1045,7 +1045,7 @@
   "en": "lemon",
   "zh": "柠檬",
   "emoji": "🍋",
-  "file": "data/img-kids/lemon.jpg"
+  "file": "data/img-kids/lemon.webp"
  },
  {
   "group": "food-fruit",
@@ -1053,7 +1053,7 @@
   "en": "blueberries",
   "zh": "蓝莓",
   "emoji": "🫐",
-  "file": "data/img-kids/blueberries.jpg"
+  "file": "data/img-kids/blueberries.webp"
  },
  {
   "group": "food-fruit",
@@ -1061,7 +1061,7 @@
   "en": "melon",
   "zh": "甜瓜",
   "emoji": "🍈",
-  "file": "data/img-kids/melon.jpg"
+  "file": "data/img-kids/melon.webp"
  },
  {
   "group": "food-fruit",
@@ -1069,7 +1069,7 @@
   "en": "fruit",
   "zh": "水果",
   "emoji": "🍓",
-  "file": "data/img-kids/fruit.jpg"
+  "file": "data/img-kids/fruit.webp"
  },
  {
   "group": "food-veg",
@@ -1077,7 +1077,7 @@
   "en": "vegetable",
   "zh": "蔬菜",
   "emoji": "🥦",
-  "file": "data/img-kids/vegetable.jpg"
+  "file": "data/img-kids/vegetable.webp"
  },
  {
   "group": "food-veg",
@@ -1085,7 +1085,7 @@
   "en": "carrots",
   "zh": "胡萝卜",
   "emoji": "🥕",
-  "file": "data/img-kids/carrots.jpg"
+  "file": "data/img-kids/carrots.webp"
  },
  {
   "group": "food-veg",
@@ -1093,7 +1093,7 @@
   "en": "corn",
   "zh": "玉米",
   "emoji": "🌽",
-  "file": "data/img-kids/corn.jpg"
+  "file": "data/img-kids/corn.webp"
  },
  {
   "group": "food-veg",
@@ -1101,7 +1101,7 @@
   "en": "pea",
   "zh": "豌豆",
   "emoji": "🫛",
-  "file": "data/img-kids/pea.jpg"
+  "file": "data/img-kids/pea.webp"
  },
  {
   "group": "food-veg",
@@ -1109,7 +1109,7 @@
   "en": "bean",
   "zh": "豆子",
   "emoji": "🫘",
-  "file": "data/img-kids/bean.jpg"
+  "file": "data/img-kids/bean.webp"
  },
  {
   "group": "food-veg",
@@ -1117,7 +1117,7 @@
   "en": "potato",
   "zh": "土豆",
   "emoji": "🥔",
-  "file": "data/img-kids/potato.jpg"
+  "file": "data/img-kids/potato.webp"
  },
  {
   "group": "food-veg",
@@ -1125,7 +1125,7 @@
   "en": "tomato",
   "zh": "西红柿",
   "emoji": "🍅",
-  "file": "data/img-kids/tomato.jpg"
+  "file": "data/img-kids/tomato.webp"
  },
  {
   "group": "food-veg",
@@ -1133,7 +1133,7 @@
   "en": "onion",
   "zh": "洋葱",
   "emoji": "🧅",
-  "file": "data/img-kids/onion.jpg"
+  "file": "data/img-kids/onion.webp"
  },
  {
   "group": "food-veg",
@@ -1141,7 +1141,7 @@
   "en": "pumpkin",
   "zh": "南瓜",
   "emoji": "🎃",
-  "file": "data/img-kids/pumpkin.jpg"
+  "file": "data/img-kids/pumpkin.webp"
  },
  {
   "group": "food-veg",
@@ -1149,7 +1149,7 @@
   "en": "broccoli",
   "zh": "西兰花",
   "emoji": "🥦",
-  "file": "data/img-kids/broccoli.jpg"
+  "file": "data/img-kids/broccoli.webp"
  },
  {
   "group": "food-daily",
@@ -1157,7 +1157,7 @@
   "en": "bread",
   "zh": "面包",
   "emoji": "🍞",
-  "file": "data/img-kids/bread.jpg"
+  "file": "data/img-kids/bread.webp"
  },
  {
   "group": "food-daily",
@@ -1165,7 +1165,7 @@
   "en": "egg",
   "zh": "蛋",
   "emoji": "🥚",
-  "file": "data/img-kids/egg.jpg"
+  "file": "data/img-kids/egg.webp"
  },
  {
   "group": "food-daily",
@@ -1173,7 +1173,7 @@
   "en": "milk",
   "zh": "牛奶",
   "emoji": "🥛",
-  "file": "data/img-kids/milk.jpg"
+  "file": "data/img-kids/milk.webp"
  },
  {
   "group": "food-daily",
@@ -1181,7 +1181,7 @@
   "en": "water",
   "zh": "水",
   "emoji": "💧",
-  "file": "data/img-kids/water.jpg"
+  "file": "data/img-kids/water.webp"
  },
  {
   "group": "food-daily",
@@ -1189,7 +1189,7 @@
   "en": "rice",
   "zh": "米饭",
   "emoji": "🍚",
-  "file": "data/img-kids/rice.jpg"
+  "file": "data/img-kids/rice.webp"
  },
  {
   "group": "food-daily",
@@ -1197,7 +1197,7 @@
   "en": "noodles",
   "zh": "面条",
   "emoji": "🍜",
-  "file": "data/img-kids/noodles.jpg"
+  "file": "data/img-kids/noodles.webp"
  },
  {
   "group": "food-daily",
@@ -1205,7 +1205,7 @@
   "en": "soup",
   "zh": "汤",
   "emoji": "🍲",
-  "file": "data/img-kids/soup.jpg"
+  "file": "data/img-kids/soup.webp"
  },
  {
   "group": "food-daily",
@@ -1213,7 +1213,7 @@
   "en": "juice",
   "zh": "果汁",
   "emoji": "🧃",
-  "file": "data/img-kids/juice.jpg"
+  "file": "data/img-kids/juice.webp"
  },
  {
   "group": "food-daily",
@@ -1221,7 +1221,7 @@
   "en": "meat",
   "zh": "肉",
   "emoji": "🍖",
-  "file": "data/img-kids/meat.jpg"
+  "file": "data/img-kids/meat.webp"
  },
  {
   "group": "food-daily",
@@ -1229,7 +1229,7 @@
   "en": "cereal",
   "zh": "麦片",
   "emoji": "🥣",
-  "file": "data/img-kids/cereal.jpg"
+  "file": "data/img-kids/cereal.webp"
  },
  {
   "group": "food-daily",
@@ -1237,7 +1237,7 @@
   "en": "pizza",
   "zh": "披萨",
   "emoji": "🍕",
-  "file": "data/img-kids/pizza.jpg"
+  "file": "data/img-kids/pizza.webp"
  },
  {
   "group": "food-daily",
@@ -1245,7 +1245,7 @@
   "en": "food",
   "zh": "食物",
   "emoji": "🍽️",
-  "file": "data/img-kids/food.jpg"
+  "file": "data/img-kids/food.webp"
  },
  {
   "group": "food-daily",
@@ -1253,7 +1253,7 @@
   "en": "lunch",
   "zh": "午饭",
   "emoji": "🍱",
-  "file": "data/img-kids/lunch.jpg"
+  "file": "data/img-kids/lunch.webp"
  },
  {
   "group": "food-sweet",
@@ -1261,7 +1261,7 @@
   "en": "cookie",
   "zh": "饼干",
   "emoji": "🍪",
-  "file": "data/img-kids/cookie.jpg"
+  "file": "data/img-kids/cookie.webp"
  },
  {
   "group": "food-sweet",
@@ -1269,7 +1269,7 @@
   "en": "cake",
   "zh": "蛋糕",
   "emoji": "🍰",
-  "file": "data/img-kids/cake.jpg"
+  "file": "data/img-kids/cake.webp"
  },
  {
   "group": "food-sweet",
@@ -1277,7 +1277,7 @@
   "en": "cupcake",
   "zh": "纸杯蛋糕",
   "emoji": "🧁",
-  "file": "data/img-kids/cupcake.jpg"
+  "file": "data/img-kids/cupcake.webp"
  },
  {
   "group": "food-sweet",
@@ -1285,7 +1285,7 @@
   "en": "candy",
   "zh": "糖果",
   "emoji": "🍬",
-  "file": "data/img-kids/candy.jpg"
+  "file": "data/img-kids/candy.webp"
  },
  {
   "group": "food-sweet",
@@ -1293,7 +1293,7 @@
   "en": "pie",
   "zh": "派",
   "emoji": "🥧",
-  "file": "data/img-kids/pie.jpg"
+  "file": "data/img-kids/pie.webp"
  },
  {
   "group": "food-sweet",
@@ -1301,7 +1301,7 @@
   "en": "brownie",
   "zh": "布朗尼",
   "emoji": "🍫",
-  "file": "data/img-kids/brownie.jpg"
+  "file": "data/img-kids/brownie.webp"
  },
  {
   "group": "food-sweet",
@@ -1309,7 +1309,7 @@
   "en": "ice cream",
   "zh": "冰淇淋",
   "emoji": "🍦",
-  "file": "data/img-kids/ice-cream.jpg"
+  "file": "data/img-kids/ice-cream.webp"
  },
  {
   "group": "food-sweet",
@@ -1317,7 +1317,7 @@
   "en": "chocolate",
   "zh": "巧克力",
   "emoji": "🍫",
-  "file": "data/img-kids/chocolate.jpg"
+  "file": "data/img-kids/chocolate.webp"
  },
  {
   "group": "food-sweet",
@@ -1325,7 +1325,7 @@
   "en": "snack",
   "zh": "零食",
   "emoji": "🍿",
-  "file": "data/img-kids/snack.jpg"
+  "file": "data/img-kids/snack.webp"
  },
  {
   "group": "food-sweet",
@@ -1333,7 +1333,7 @@
   "en": "cream",
   "zh": "奶油",
   "emoji": "🍦",
-  "file": "data/img-kids/cream.jpg"
+  "file": "data/img-kids/cream.webp"
  },
  {
   "group": "clothes",
@@ -1341,7 +1341,7 @@
   "en": "hat",
   "zh": "帽子",
   "emoji": "🎩",
-  "file": "data/img-kids/hat.jpg"
+  "file": "data/img-kids/hat.webp"
  },
  {
   "group": "clothes",
@@ -1349,7 +1349,7 @@
   "en": "cap",
   "zh": "帽子",
   "emoji": "🧢",
-  "file": "data/img-kids/cap.jpg"
+  "file": "data/img-kids/cap.webp"
  },
  {
   "group": "clothes",
@@ -1357,7 +1357,7 @@
   "en": "shirt",
   "zh": "衬衫",
   "emoji": "👕",
-  "file": "data/img-kids/shirt.jpg"
+  "file": "data/img-kids/shirt.webp"
  },
  {
   "group": "clothes",
@@ -1365,7 +1365,7 @@
   "en": "T-shirt",
   "zh": "T恤",
   "emoji": "👕",
-  "file": "data/img-kids/t-shirt.jpg"
+  "file": "data/img-kids/t-shirt.webp"
  },
  {
   "group": "clothes",
@@ -1373,7 +1373,7 @@
   "en": "dress",
   "zh": "连衣裙",
   "emoji": "👗",
-  "file": "data/img-kids/dress.jpg"
+  "file": "data/img-kids/dress.webp"
  },
  {
   "group": "clothes",
@@ -1381,7 +1381,7 @@
   "en": "coat",
   "zh": "外套",
   "emoji": "🧥",
-  "file": "data/img-kids/coat.jpg"
+  "file": "data/img-kids/coat.webp"
  },
  {
   "group": "clothes",
@@ -1389,7 +1389,7 @@
   "en": "jacket",
   "zh": "夹克",
   "emoji": "🧥",
-  "file": "data/img-kids/jacket.jpg"
+  "file": "data/img-kids/jacket.webp"
  },
  {
   "group": "clothes",
@@ -1397,7 +1397,7 @@
   "en": "sweater",
   "zh": "毛衣",
   "emoji": "🧥",
-  "file": "data/img-kids/sweater.jpg"
+  "file": "data/img-kids/sweater.webp"
  },
  {
   "group": "clothes",
@@ -1405,7 +1405,7 @@
   "en": "pants",
   "zh": "裤子",
   "emoji": "👖",
-  "file": "data/img-kids/pants.jpg"
+  "file": "data/img-kids/pants.webp"
  },
  {
   "group": "clothes",
@@ -1413,7 +1413,7 @@
   "en": "jeans",
   "zh": "牛仔裤",
   "emoji": "👖",
-  "file": "data/img-kids/jeans.jpg"
+  "file": "data/img-kids/jeans.webp"
  },
  {
   "group": "clothes",
@@ -1421,7 +1421,7 @@
   "en": "socks",
   "zh": "袜子",
   "emoji": "🧦",
-  "file": "data/img-kids/socks.jpg"
+  "file": "data/img-kids/socks.webp"
  },
  {
   "group": "clothes",
@@ -1429,7 +1429,7 @@
   "en": "shoes",
   "zh": "鞋",
   "emoji": "👟",
-  "file": "data/img-kids/shoes.jpg"
+  "file": "data/img-kids/shoes.webp"
  },
  {
   "group": "clothes",
@@ -1437,7 +1437,7 @@
   "en": "boots",
   "zh": "靴子",
   "emoji": "🥾",
-  "file": "data/img-kids/boots.jpg"
+  "file": "data/img-kids/boots.webp"
  },
  {
   "group": "clothes",
@@ -1445,7 +1445,7 @@
   "en": "scarf",
   "zh": "围巾",
   "emoji": "🧣",
-  "file": "data/img-kids/scarf.jpg"
+  "file": "data/img-kids/scarf.webp"
  },
  {
   "group": "clothes",
@@ -1453,7 +1453,7 @@
   "en": "clothes",
   "zh": "衣服",
   "emoji": "👚",
-  "file": "data/img-kids/clothes.jpg"
+  "file": "data/img-kids/clothes.webp"
  },
  {
   "group": "clothes-acc",
@@ -1461,7 +1461,7 @@
   "en": "belt",
   "zh": "腰带",
   "emoji": "🪢",
-  "file": "data/img-kids/belt.jpg"
+  "file": "data/img-kids/belt.webp"
  },
  {
   "group": "clothes-acc",
@@ -1469,7 +1469,7 @@
   "en": "sunglasses",
   "zh": "太阳镜",
   "emoji": "🕶️",
-  "file": "data/img-kids/sunglasses.jpg"
+  "file": "data/img-kids/sunglasses.webp"
  },
  {
   "group": "clothes-acc",
@@ -1477,7 +1477,7 @@
   "en": "helmet",
   "zh": "头盔",
   "emoji": "⛑️",
-  "file": "data/img-kids/helmet.jpg"
+  "file": "data/img-kids/helmet.webp"
  },
  {
   "group": "clothes-acc",
@@ -1485,7 +1485,7 @@
   "en": "swimsuit",
   "zh": "泳衣",
   "emoji": "🩱",
-  "file": "data/img-kids/swimsuit.jpg"
+  "file": "data/img-kids/swimsuit.webp"
  },
  {
   "group": "clothes-acc",
@@ -1493,7 +1493,7 @@
   "en": "skates",
   "zh": "溜冰鞋",
   "emoji": "⛸️",
-  "file": "data/img-kids/skates.jpg"
+  "file": "data/img-kids/skates.webp"
  },
  {
   "group": "clothes-acc",
@@ -1501,7 +1501,7 @@
   "en": "mitten",
   "zh": "连指手套",
   "emoji": "🧤",
-  "file": "data/img-kids/mitten.jpg"
+  "file": "data/img-kids/mitten.webp"
  },
  {
   "group": "clothes-acc",
@@ -1509,7 +1509,7 @@
   "en": "gloves",
   "zh": "手套",
   "emoji": "🧤",
-  "file": "data/img-kids/gloves.jpg"
+  "file": "data/img-kids/gloves.webp"
  },
  {
   "group": "clothes-acc",
@@ -1517,7 +1517,7 @@
   "en": "bow",
   "zh": "蝴蝶结",
   "emoji": "🎀",
-  "file": "data/img-kids/bow.jpg"
+  "file": "data/img-kids/bow.webp"
  },
  {
   "group": "clothes-acc",
@@ -1525,7 +1525,7 @@
   "en": "cape",
   "zh": "斗篷",
   "emoji": "🦸",
-  "file": "data/img-kids/cape.jpg"
+  "file": "data/img-kids/cape.webp"
  },
  {
   "group": "clothes-acc",
@@ -1533,7 +1533,7 @@
   "en": "mask",
   "zh": "面具",
   "emoji": "🎭",
-  "file": "data/img-kids/mask.jpg"
+  "file": "data/img-kids/mask.webp"
  },
  {
   "group": "toys",
@@ -1541,7 +1541,7 @@
   "en": "toy",
   "zh": "玩具",
   "emoji": "🧸",
-  "file": "data/img-kids/toy.jpg"
+  "file": "data/img-kids/toy.webp"
  },
  {
   "group": "toys",
@@ -1549,7 +1549,7 @@
   "en": "ball",
   "zh": "球",
   "emoji": "🏀",
-  "file": "data/img-kids/ball.jpg"
+  "file": "data/img-kids/ball.webp"
  },
  {
   "group": "toys",
@@ -1557,7 +1557,7 @@
   "en": "blocks",
   "zh": "积木",
   "emoji": "🧱",
-  "file": "data/img-kids/blocks.jpg"
+  "file": "data/img-kids/blocks.webp"
  },
  {
   "group": "toys",
@@ -1565,7 +1565,7 @@
   "en": "doll",
   "zh": "娃娃",
   "emoji": "🪆",
-  "file": "data/img-kids/doll.jpg"
+  "file": "data/img-kids/doll.webp"
  },
  {
   "group": "toys",
@@ -1573,7 +1573,7 @@
   "en": "kite",
   "zh": "风筝",
   "emoji": "🪁",
-  "file": "data/img-kids/kite.jpg"
+  "file": "data/img-kids/kite.webp"
  },
  {
   "group": "toys",
@@ -1581,7 +1581,7 @@
   "en": "robot",
   "zh": "机器人",
   "emoji": "🤖",
-  "file": "data/img-kids/robot.jpg"
+  "file": "data/img-kids/robot.webp"
  },
  {
   "group": "toys",
@@ -1589,7 +1589,7 @@
   "en": "drum",
   "zh": "鼓",
   "emoji": "🥁",
-  "file": "data/img-kids/drum.jpg"
+  "file": "data/img-kids/drum.webp"
  },
  {
   "group": "toys",
@@ -1597,7 +1597,7 @@
   "en": "swing",
   "zh": "秋千",
   "emoji": "🎠",
-  "file": "data/img-kids/swing.jpg"
+  "file": "data/img-kids/swing.webp"
  },
  {
   "group": "toys",
@@ -1605,7 +1605,7 @@
   "en": "slide",
   "zh": "滑梯",
   "emoji": "🛝",
-  "file": "data/img-kids/slide.jpg"
+  "file": "data/img-kids/slide.webp"
  },
  {
   "group": "toys",
@@ -1613,7 +1613,7 @@
   "en": "puzzle",
   "zh": "拼图",
   "emoji": "🧩",
-  "file": "data/img-kids/puzzle.jpg"
+  "file": "data/img-kids/puzzle.webp"
  },
  {
   "group": "toys",
@@ -1621,7 +1621,7 @@
   "en": "game",
   "zh": "游戏",
   "emoji": "🎲",
-  "file": "data/img-kids/game.jpg"
+  "file": "data/img-kids/game.webp"
  },
  {
   "group": "toys",
@@ -1629,7 +1629,7 @@
   "en": "teddy bear",
   "zh": "泰迪熊",
   "emoji": "🧸",
-  "file": "data/img-kids/teddy-bear.jpg"
+  "file": "data/img-kids/teddy-bear.webp"
  },
  {
   "group": "toys",
@@ -1637,7 +1637,7 @@
   "en": "paint",
   "zh": "颜料",
   "emoji": "🎨",
-  "file": "data/img-kids/paint.jpg"
+  "file": "data/img-kids/paint.webp"
  },
  {
   "group": "sports",
@@ -1645,7 +1645,7 @@
   "en": "baseball",
   "zh": "棒球",
   "emoji": "⚾",
-  "file": "data/img-kids/baseball.jpg"
+  "file": "data/img-kids/baseball.webp"
  },
  {
   "group": "sports",
@@ -1653,7 +1653,7 @@
   "en": "basketball",
   "zh": "篮球",
   "emoji": "🏀",
-  "file": "data/img-kids/basketball.jpg"
+  "file": "data/img-kids/basketball.webp"
  },
  {
   "group": "sports",
@@ -1661,7 +1661,7 @@
   "en": "football",
   "zh": "橄榄球",
   "emoji": "🏈",
-  "file": "data/img-kids/football.jpg"
+  "file": "data/img-kids/football.webp"
  },
  {
   "group": "sports",
@@ -1669,7 +1669,7 @@
   "en": "soccer",
   "zh": "足球",
   "emoji": "⚽",
-  "file": "data/img-kids/soccer.jpg"
+  "file": "data/img-kids/soccer.webp"
  },
  {
   "group": "sports",
@@ -1677,7 +1677,7 @@
   "en": "tennis",
   "zh": "网球",
   "emoji": "🎾",
-  "file": "data/img-kids/tennis.jpg"
+  "file": "data/img-kids/tennis.webp"
  },
  {
   "group": "sports",
@@ -1685,7 +1685,7 @@
   "en": "golf",
   "zh": "高尔夫",
   "emoji": "⛳",
-  "file": "data/img-kids/golf.jpg"
+  "file": "data/img-kids/golf.webp"
  },
  {
   "group": "sports",
@@ -1693,7 +1693,7 @@
   "en": "volleyball",
   "zh": "排球",
   "emoji": "🏐",
-  "file": "data/img-kids/volleyball.jpg"
+  "file": "data/img-kids/volleyball.webp"
  },
  {
   "group": "sports",
@@ -1701,7 +1701,7 @@
   "en": "bat",
   "zh": "球棒",
   "emoji": "🏏",
-  "file": "data/img-kids/bat.jpg"
+  "file": "data/img-kids/bat.webp"
  },
  {
   "group": "sports",
@@ -1709,7 +1709,7 @@
   "en": "team",
   "zh": "队",
   "emoji": "🤝",
-  "file": "data/img-kids/team.jpg"
+  "file": "data/img-kids/team.webp"
  },
  {
   "group": "sports",
@@ -1717,7 +1717,7 @@
   "en": "skateboard",
   "zh": "滑板",
   "emoji": "🛹",
-  "file": "data/img-kids/skateboard.jpg"
+  "file": "data/img-kids/skateboard.webp"
  },
  {
   "group": "vehicles",
@@ -1725,7 +1725,7 @@
   "en": "car",
   "zh": "汽车",
   "emoji": "🚗",
-  "file": "data/img-kids/car.jpg"
+  "file": "data/img-kids/car.webp"
  },
  {
   "group": "vehicles",
@@ -1733,7 +1733,7 @@
   "en": "bus",
   "zh": "公交车",
   "emoji": "🚌",
-  "file": "data/img-kids/bus.jpg"
+  "file": "data/img-kids/bus.webp"
  },
  {
   "group": "vehicles",
@@ -1741,7 +1741,7 @@
   "en": "truck",
   "zh": "卡车",
   "emoji": "🚚",
-  "file": "data/img-kids/truck.jpg"
+  "file": "data/img-kids/truck.webp"
  },
  {
   "group": "vehicles",
@@ -1749,7 +1749,7 @@
   "en": "train",
   "zh": "火车",
   "emoji": "🚂",
-  "file": "data/img-kids/train.jpg"
+  "file": "data/img-kids/train.webp"
  },
  {
   "group": "vehicles",
@@ -1757,7 +1757,7 @@
   "en": "plane",
   "zh": "飞机",
   "emoji": "✈️",
-  "file": "data/img-kids/plane.jpg"
+  "file": "data/img-kids/plane.webp"
  },
  {
   "group": "vehicles",
@@ -1765,7 +1765,7 @@
   "en": "boat",
   "zh": "船",
   "emoji": "🚤",
-  "file": "data/img-kids/boat.jpg"
+  "file": "data/img-kids/boat.webp"
  },
  {
   "group": "vehicles",
@@ -1773,7 +1773,7 @@
   "en": "bike",
   "zh": "自行车",
   "emoji": "🚲",
-  "file": "data/img-kids/bike.jpg"
+  "file": "data/img-kids/bike.webp"
  },
  {
   "group": "vehicles",
@@ -1781,7 +1781,7 @@
   "en": "taxi",
   "zh": "出租车",
   "emoji": "🚕",
-  "file": "data/img-kids/taxi.jpg"
+  "file": "data/img-kids/taxi.webp"
  },
  {
   "group": "vehicles",
@@ -1789,7 +1789,7 @@
   "en": "wagon",
   "zh": "马车",
   "emoji": "🚜",
-  "file": "data/img-kids/wagon.jpg"
+  "file": "data/img-kids/wagon.webp"
  },
  {
   "group": "vehicles",
@@ -1797,7 +1797,7 @@
   "en": "ship",
   "zh": "轮船",
   "emoji": "🚢",
-  "file": "data/img-kids/ship.jpg"
+  "file": "data/img-kids/ship.webp"
  },
  {
   "group": "vehicles",
@@ -1805,7 +1805,7 @@
   "en": "helicopter",
   "zh": "直升机",
   "emoji": "🚁",
-  "file": "data/img-kids/helicopter.jpg"
+  "file": "data/img-kids/helicopter.webp"
  },
  {
   "group": "home",
@@ -1813,7 +1813,7 @@
   "en": "house",
   "zh": "房子",
   "emoji": "🏠",
-  "file": "data/img-kids/house.jpg"
+  "file": "data/img-kids/house.webp"
  },
  {
   "group": "home",
@@ -1821,7 +1821,7 @@
   "en": "door",
   "zh": "门",
   "emoji": "🚪",
-  "file": "data/img-kids/door.jpg"
+  "file": "data/img-kids/door.webp"
  },
  {
   "group": "home",
@@ -1829,7 +1829,7 @@
   "en": "window",
   "zh": "窗户",
   "emoji": "🪟",
-  "file": "data/img-kids/window.jpg"
+  "file": "data/img-kids/window.webp"
  },
  {
   "group": "home",
@@ -1837,7 +1837,7 @@
   "en": "room",
   "zh": "房间",
   "emoji": "🛋️",
-  "file": "data/img-kids/room.jpg"
+  "file": "data/img-kids/room.webp"
  },
  {
   "group": "home",
@@ -1845,7 +1845,7 @@
   "en": "bed",
   "zh": "床",
   "emoji": "🛏️",
-  "file": "data/img-kids/bed.jpg"
+  "file": "data/img-kids/bed.webp"
  },
  {
   "group": "home",
@@ -1853,7 +1853,7 @@
   "en": "table",
   "zh": "桌子",
   "emoji": "🍽️",
-  "file": "data/img-kids/table.jpg"
+  "file": "data/img-kids/table.webp"
  },
  {
   "group": "home",
@@ -1861,7 +1861,7 @@
   "en": "chair",
   "zh": "椅子",
   "emoji": "🪑",
-  "file": "data/img-kids/chair.jpg"
+  "file": "data/img-kids/chair.webp"
  },
  {
   "group": "home",
@@ -1869,7 +1869,7 @@
   "en": "desk",
   "zh": "书桌",
   "emoji": "🗄️",
-  "file": "data/img-kids/desk.jpg"
+  "file": "data/img-kids/desk.webp"
  },
  {
   "group": "home",
@@ -1877,7 +1877,7 @@
   "en": "sofa",
   "zh": "沙发",
   "emoji": "🛋️",
-  "file": "data/img-kids/sofa.jpg"
+  "file": "data/img-kids/sofa.webp"
  },
  {
   "group": "home",
@@ -1885,7 +1885,7 @@
   "en": "lamp",
   "zh": "台灯",
   "emoji": "💡",
-  "file": "data/img-kids/lamp.jpg"
+  "file": "data/img-kids/lamp.webp"
  },
  {
   "group": "home",
@@ -1893,7 +1893,7 @@
   "en": "pillow",
   "zh": "枕头",
   "emoji": "🛌",
-  "file": "data/img-kids/pillow.jpg"
+  "file": "data/img-kids/pillow.webp"
  },
  {
   "group": "home",
@@ -1901,7 +1901,7 @@
   "en": "blanket",
   "zh": "毯子",
   "emoji": "🛏️",
-  "file": "data/img-kids/blanket.jpg"
+  "file": "data/img-kids/blanket.webp"
  },
  {
   "group": "home",
@@ -1909,7 +1909,7 @@
   "en": "rug",
   "zh": "地毯",
   "emoji": "🧶",
-  "file": "data/img-kids/rug.jpg"
+  "file": "data/img-kids/rug.webp"
  },
  {
   "group": "home",
@@ -1917,7 +1917,7 @@
   "en": "wall",
   "zh": "墙",
   "emoji": "🧱",
-  "file": "data/img-kids/wall.jpg"
+  "file": "data/img-kids/wall.webp"
  },
  {
   "group": "home",
@@ -1925,7 +1925,7 @@
   "en": "bathtub",
   "zh": "浴缸",
   "emoji": "🛁",
-  "file": "data/img-kids/bathtub.jpg"
+  "file": "data/img-kids/bathtub.webp"
  },
  {
   "group": "kitchen",
@@ -1933,7 +1933,7 @@
   "en": "cup",
   "zh": "杯子",
   "emoji": "🥤",
-  "file": "data/img-kids/cup.jpg"
+  "file": "data/img-kids/cup.webp"
  },
  {
   "group": "kitchen",
@@ -1941,7 +1941,7 @@
   "en": "bowl",
   "zh": "碗",
   "emoji": "🥣",
-  "file": "data/img-kids/bowl.jpg"
+  "file": "data/img-kids/bowl.webp"
  },
  {
   "group": "kitchen",
@@ -1949,7 +1949,7 @@
   "en": "plate",
   "zh": "盘子",
   "emoji": "🍽️",
-  "file": "data/img-kids/plate.jpg"
+  "file": "data/img-kids/plate.webp"
  },
  {
   "group": "kitchen",
@@ -1957,7 +1957,7 @@
   "en": "spoon",
   "zh": "勺子",
   "emoji": "🥄",
-  "file": "data/img-kids/spoon.jpg"
+  "file": "data/img-kids/spoon.webp"
  },
  {
   "group": "kitchen",
@@ -1965,7 +1965,7 @@
   "en": "fork",
   "zh": "叉子",
   "emoji": "🍴",
-  "file": "data/img-kids/fork.jpg"
+  "file": "data/img-kids/fork.webp"
  },
  {
   "group": "kitchen",
@@ -1973,7 +1973,7 @@
   "en": "napkin",
   "zh": "餐巾",
   "emoji": "🧻",
-  "file": "data/img-kids/napkin.jpg"
+  "file": "data/img-kids/napkin.webp"
  },
  {
   "group": "kitchen",
@@ -1981,7 +1981,7 @@
   "en": "bottle",
   "zh": "瓶子",
   "emoji": "🧴",
-  "file": "data/img-kids/bottle.jpg"
+  "file": "data/img-kids/bottle.webp"
  },
  {
   "group": "kitchen",
@@ -1989,7 +1989,7 @@
   "en": "pot",
   "zh": "锅",
   "emoji": "🍲",
-  "file": "data/img-kids/pot.jpg"
+  "file": "data/img-kids/pot.webp"
  },
  {
   "group": "kitchen",
@@ -1997,7 +1997,7 @@
   "en": "box",
   "zh": "盒子",
   "emoji": "📦",
-  "file": "data/img-kids/box.jpg"
+  "file": "data/img-kids/box.webp"
  },
  {
   "group": "kitchen",
@@ -2005,7 +2005,7 @@
   "en": "bag",
   "zh": "包",
   "emoji": "🎒",
-  "file": "data/img-kids/bag.jpg"
+  "file": "data/img-kids/bag.webp"
  },
  {
   "group": "kitchen",
@@ -2013,7 +2013,7 @@
   "en": "fridge",
   "zh": "冰箱",
   "emoji": "🗄️",
-  "file": "data/img-kids/fridge.jpg"
+  "file": "data/img-kids/fridge.webp"
  },
  {
   "group": "school",
@@ -2021,7 +2021,7 @@
   "en": "book",
   "zh": "书",
   "emoji": "📖",
-  "file": "data/img-kids/book.jpg"
+  "file": "data/img-kids/book.webp"
  },
  {
   "group": "school",
@@ -2029,7 +2029,7 @@
   "en": "pencil",
   "zh": "铅笔",
   "emoji": "✏️",
-  "file": "data/img-kids/pencil.jpg"
+  "file": "data/img-kids/pencil.webp"
  },
  {
   "group": "school",
@@ -2037,7 +2037,7 @@
   "en": "paper",
   "zh": "纸",
   "emoji": "📄",
-  "file": "data/img-kids/paper.jpg"
+  "file": "data/img-kids/paper.webp"
  },
  {
   "group": "school",
@@ -2045,7 +2045,7 @@
   "en": "eraser",
   "zh": "橡皮",
   "emoji": "🧽",
-  "file": "data/img-kids/eraser.jpg"
+  "file": "data/img-kids/eraser.webp"
  },
  {
   "group": "school",
@@ -2053,7 +2053,7 @@
   "en": "crayon",
   "zh": "蜡笔",
   "emoji": "🖍️",
-  "file": "data/img-kids/crayon.jpg"
+  "file": "data/img-kids/crayon.webp"
  },
  {
   "group": "school",
@@ -2061,7 +2061,7 @@
   "en": "backpack",
   "zh": "双肩包",
   "emoji": "🎒",
-  "file": "data/img-kids/backpack.jpg"
+  "file": "data/img-kids/backpack.webp"
  },
  {
   "group": "school",
@@ -2069,7 +2069,7 @@
   "en": "ruler",
   "zh": "尺子",
   "emoji": "📏",
-  "file": "data/img-kids/ruler.jpg"
+  "file": "data/img-kids/ruler.webp"
  },
  {
   "group": "school",
@@ -2077,7 +2077,7 @@
   "en": "scissors",
   "zh": "剪刀",
   "emoji": "✂️",
-  "file": "data/img-kids/scissors.jpg"
+  "file": "data/img-kids/scissors.webp"
  },
  {
   "group": "school",
@@ -2085,7 +2085,7 @@
   "en": "glue",
   "zh": "胶水",
   "emoji": "🧴",
-  "file": "data/img-kids/glue.jpg"
+  "file": "data/img-kids/glue.webp"
  },
  {
   "group": "school",
@@ -2093,7 +2093,7 @@
   "en": "letter",
   "zh": "字母",
   "emoji": "🔡",
-  "file": "data/img-kids/letter.jpg"
+  "file": "data/img-kids/letter.webp"
  },
  {
   "group": "school",
@@ -2101,7 +2101,7 @@
   "en": "word",
   "zh": "单词",
   "emoji": "🔤",
-  "file": "data/img-kids/word.jpg"
+  "file": "data/img-kids/word.webp"
  },
  {
   "group": "school",
@@ -2109,7 +2109,7 @@
   "en": "page",
   "zh": "页",
   "emoji": "📄",
-  "file": "data/img-kids/page.jpg"
+  "file": "data/img-kids/page.webp"
  },
  {
   "group": "daily",
@@ -2117,7 +2117,7 @@
   "en": "key",
   "zh": "钥匙",
   "emoji": "🔑",
-  "file": "data/img-kids/key.jpg"
+  "file": "data/img-kids/key.webp"
  },
  {
   "group": "daily",
@@ -2125,7 +2125,7 @@
   "en": "clock",
   "zh": "钟",
   "emoji": "⏰",
-  "file": "data/img-kids/clock.jpg"
+  "file": "data/img-kids/clock.webp"
  },
  {
   "group": "daily",
@@ -2133,7 +2133,7 @@
   "en": "phone",
   "zh": "电话",
   "emoji": "📱",
-  "file": "data/img-kids/phone.jpg"
+  "file": "data/img-kids/phone.webp"
  },
  {
   "group": "daily",
@@ -2141,7 +2141,7 @@
   "en": "umbrella",
   "zh": "雨伞",
   "emoji": "☂️",
-  "file": "data/img-kids/umbrella.jpg"
+  "file": "data/img-kids/umbrella.webp"
  },
  {
   "group": "daily",
@@ -2149,7 +2149,7 @@
   "en": "map",
   "zh": "地图",
   "emoji": "🗺️",
-  "file": "data/img-kids/map.jpg"
+  "file": "data/img-kids/map.webp"
  },
  {
   "group": "daily",
@@ -2157,7 +2157,7 @@
   "en": "suitcase",
   "zh": "行李箱",
   "emoji": "🧳",
-  "file": "data/img-kids/suitcase.jpg"
+  "file": "data/img-kids/suitcase.webp"
  },
  {
   "group": "daily",
@@ -2165,7 +2165,7 @@
   "en": "TV",
   "zh": "电视",
   "emoji": "📺",
-  "file": "data/img-kids/tv.jpg"
+  "file": "data/img-kids/tv.webp"
  },
  {
   "group": "daily",
@@ -2173,7 +2173,7 @@
   "en": "mirror",
   "zh": "镜子",
   "emoji": "🪞",
-  "file": "data/img-kids/mirror.jpg"
+  "file": "data/img-kids/mirror.webp"
  },
  {
   "group": "daily",
@@ -2181,7 +2181,7 @@
   "en": "towel",
   "zh": "毛巾",
   "emoji": "🛁",
-  "file": "data/img-kids/towel.jpg"
+  "file": "data/img-kids/towel.webp"
  },
  {
   "group": "daily",
@@ -2189,7 +2189,7 @@
   "en": "soap",
   "zh": "肥皂",
   "emoji": "🧼",
-  "file": "data/img-kids/soap.jpg"
+  "file": "data/img-kids/soap.webp"
  },
  {
   "group": "daily",
@@ -2197,7 +2197,7 @@
   "en": "toothbrush",
   "zh": "牙刷",
   "emoji": "🪥",
-  "file": "data/img-kids/toothbrush.jpg"
+  "file": "data/img-kids/toothbrush.webp"
  },
  {
   "group": "daily",
@@ -2205,7 +2205,7 @@
   "en": "basket",
   "zh": "篮子",
   "emoji": "🧺",
-  "file": "data/img-kids/basket.jpg"
+  "file": "data/img-kids/basket.webp"
  },
  {
   "group": "tools",
@@ -2213,7 +2213,7 @@
   "en": "hammer",
   "zh": "锤子",
   "emoji": "🔨",
-  "file": "data/img-kids/hammer.jpg"
+  "file": "data/img-kids/hammer.webp"
  },
  {
   "group": "tools",
@@ -2221,7 +2221,7 @@
   "en": "drill",
   "zh": "电钻",
   "emoji": "🛠️",
-  "file": "data/img-kids/drill.jpg"
+  "file": "data/img-kids/drill.webp"
  },
  {
   "group": "tools",
@@ -2229,7 +2229,7 @@
   "en": "saw",
   "zh": "锯子",
   "emoji": "🪚",
-  "file": "data/img-kids/saw.jpg"
+  "file": "data/img-kids/saw.webp"
  },
  {
   "group": "tools",
@@ -2237,7 +2237,7 @@
   "en": "rake",
   "zh": "耙子",
   "emoji": "🍂",
-  "file": "data/img-kids/rake.jpg"
+  "file": "data/img-kids/rake.webp"
  },
  {
   "group": "tools",
@@ -2245,7 +2245,7 @@
   "en": "shovel",
   "zh": "铲子",
   "emoji": "🥄",
-  "file": "data/img-kids/shovel.jpg"
+  "file": "data/img-kids/shovel.webp"
  },
  {
   "group": "tools",
@@ -2253,7 +2253,7 @@
   "en": "hose",
   "zh": "软管",
   "emoji": "💦",
-  "file": "data/img-kids/hose.jpg"
+  "file": "data/img-kids/hose.webp"
  },
  {
   "group": "tools",
@@ -2261,7 +2261,7 @@
   "en": "bench",
   "zh": "长椅",
   "emoji": "🪑",
-  "file": "data/img-kids/bench.jpg"
+  "file": "data/img-kids/bench.webp"
  },
  {
   "group": "tools",
@@ -2269,7 +2269,7 @@
   "en": "fence",
   "zh": "栅栏",
   "emoji": "🚧",
-  "file": "data/img-kids/fence.jpg"
+  "file": "data/img-kids/fence.webp"
  },
  {
   "group": "tools",
@@ -2277,7 +2277,7 @@
   "en": "bucket",
   "zh": "桶",
   "emoji": "🪣",
-  "file": "data/img-kids/bucket.jpg"
+  "file": "data/img-kids/bucket.webp"
  },
  {
   "group": "tools",
@@ -2285,7 +2285,7 @@
   "en": "ladder",
   "zh": "梯子",
   "emoji": "🪜",
-  "file": "data/img-kids/ladder.jpg"
+  "file": "data/img-kids/ladder.webp"
  },
  {
   "group": "places",
@@ -2293,7 +2293,7 @@
   "en": "home",
   "zh": "家",
   "emoji": "🏠",
-  "file": "data/img-kids/home.jpg"
+  "file": "data/img-kids/home.webp"
  },
  {
   "group": "places",
@@ -2301,7 +2301,7 @@
   "en": "school",
   "zh": "学校",
   "emoji": "🏫",
-  "file": "data/img-kids/school.jpg"
+  "file": "data/img-kids/school.webp"
  },
  {
   "group": "places",
@@ -2309,7 +2309,7 @@
   "en": "classroom",
   "zh": "教室",
   "emoji": "🏫",
-  "file": "data/img-kids/classroom.jpg"
+  "file": "data/img-kids/classroom.webp"
  },
  {
   "group": "places",
@@ -2317,7 +2317,7 @@
   "en": "library",
   "zh": "图书馆",
   "emoji": "📚",
-  "file": "data/img-kids/library.jpg"
+  "file": "data/img-kids/library.webp"
  },
  {
   "group": "places",
@@ -2325,7 +2325,7 @@
   "en": "park",
   "zh": "公园",
   "emoji": "🏞️",
-  "file": "data/img-kids/park.jpg"
+  "file": "data/img-kids/park.webp"
  },
  {
   "group": "places",
@@ -2333,7 +2333,7 @@
   "en": "zoo",
   "zh": "动物园",
   "emoji": "🦁",
-  "file": "data/img-kids/zoo.jpg"
+  "file": "data/img-kids/zoo.webp"
  },
  {
   "group": "places",
@@ -2341,7 +2341,7 @@
   "en": "store",
   "zh": "商店",
   "emoji": "🏪",
-  "file": "data/img-kids/store.jpg"
+  "file": "data/img-kids/store.webp"
  },
  {
   "group": "places",
@@ -2349,7 +2349,7 @@
   "en": "beach",
   "zh": "海滩",
   "emoji": "🏖️",
-  "file": "data/img-kids/beach.jpg"
+  "file": "data/img-kids/beach.webp"
  },
  {
   "group": "places",
@@ -2357,7 +2357,7 @@
   "en": "city",
   "zh": "城市",
   "emoji": "🏙️",
-  "file": "data/img-kids/city.jpg"
+  "file": "data/img-kids/city.webp"
  },
  {
   "group": "places",
@@ -2365,7 +2365,7 @@
   "en": "garden",
   "zh": "花园",
   "emoji": "🌻",
-  "file": "data/img-kids/garden.jpg"
+  "file": "data/img-kids/garden.webp"
  },
  {
   "group": "places",
@@ -2373,7 +2373,7 @@
   "en": "backyard",
   "zh": "后院",
   "emoji": "🏡",
-  "file": "data/img-kids/backyard.jpg"
+  "file": "data/img-kids/backyard.webp"
  },
  {
   "group": "places",
@@ -2381,7 +2381,7 @@
   "en": "playground",
   "zh": "游乐场",
   "emoji": "🎡",
-  "file": "data/img-kids/playground.jpg"
+  "file": "data/img-kids/playground.webp"
  },
  {
   "group": "places",
@@ -2389,7 +2389,7 @@
   "en": "gym",
   "zh": "体育馆",
   "emoji": "🏋️",
-  "file": "data/img-kids/gym.jpg"
+  "file": "data/img-kids/gym.webp"
  },
  {
   "group": "places",
@@ -2397,7 +2397,7 @@
   "en": "bookstore",
   "zh": "书店",
   "emoji": "📚",
-  "file": "data/img-kids/bookstore.jpg"
+  "file": "data/img-kids/bookstore.webp"
  },
  {
   "group": "street",
@@ -2405,7 +2405,7 @@
   "en": "street",
   "zh": "街道",
   "emoji": "🛣️",
-  "file": "data/img-kids/street.jpg"
+  "file": "data/img-kids/street.webp"
  },
  {
   "group": "street",
@@ -2413,7 +2413,7 @@
   "en": "sidewalk",
   "zh": "人行道",
   "emoji": "🚶",
-  "file": "data/img-kids/sidewalk.jpg"
+  "file": "data/img-kids/sidewalk.webp"
  },
  {
   "group": "street",
@@ -2421,7 +2421,7 @@
   "en": "building",
   "zh": "建筑物",
   "emoji": "🏢",
-  "file": "data/img-kids/building.jpg"
+  "file": "data/img-kids/building.webp"
  },
  {
   "group": "street",
@@ -2429,7 +2429,7 @@
   "en": "step",
   "zh": "台阶",
   "emoji": "🪜",
-  "file": "data/img-kids/step.jpg"
+  "file": "data/img-kids/step.webp"
  },
  {
   "group": "street",
@@ -2437,7 +2437,7 @@
   "en": "gate",
   "zh": "大门",
   "emoji": "🚪",
-  "file": "data/img-kids/gate.jpg"
+  "file": "data/img-kids/gate.webp"
  },
  {
   "group": "street",
@@ -2445,7 +2445,7 @@
   "en": "mailbox",
   "zh": "邮箱",
   "emoji": "📮",
-  "file": "data/img-kids/mailbox.jpg"
+  "file": "data/img-kids/mailbox.webp"
  },
  {
   "group": "street",
@@ -2453,7 +2453,7 @@
   "en": "seat",
   "zh": "座位",
   "emoji": "💺",
-  "file": "data/img-kids/seat.jpg"
+  "file": "data/img-kids/seat.webp"
  },
  {
   "group": "street",
@@ -2461,7 +2461,7 @@
   "en": "road",
   "zh": "马路",
   "emoji": "🛣️",
-  "file": "data/img-kids/road.jpg"
+  "file": "data/img-kids/road.webp"
  },
  {
   "group": "street",
@@ -2469,7 +2469,7 @@
   "en": "bridge",
   "zh": "桥",
   "emoji": "🌉",
-  "file": "data/img-kids/bridge.jpg"
+  "file": "data/img-kids/bridge.webp"
  },
  {
   "group": "street",
@@ -2477,7 +2477,7 @@
   "en": "lunchroom",
   "zh": "食堂",
   "emoji": "🍽️",
-  "file": "data/img-kids/lunchroom.jpg"
+  "file": "data/img-kids/lunchroom.webp"
  },
  {
   "group": "sky",
@@ -2485,7 +2485,7 @@
   "en": "sun",
   "zh": "太阳",
   "emoji": "☀️",
-  "file": "data/img-kids/sun.jpg"
+  "file": "data/img-kids/sun.webp"
  },
  {
   "group": "sky",
@@ -2493,7 +2493,7 @@
   "en": "moon",
   "zh": "月亮",
   "emoji": "🌙",
-  "file": "data/img-kids/moon.jpg"
+  "file": "data/img-kids/moon.webp"
  },
  {
   "group": "sky",
@@ -2501,7 +2501,7 @@
   "en": "sky",
   "zh": "天空",
   "emoji": "🌤️",
-  "file": "data/img-kids/sky.jpg"
+  "file": "data/img-kids/sky.webp"
  },
  {
   "group": "sky",
@@ -2509,7 +2509,7 @@
   "en": "cloud",
   "zh": "云",
   "emoji": "☁️",
-  "file": "data/img-kids/cloud.jpg"
+  "file": "data/img-kids/cloud.webp"
  },
  {
   "group": "sky",
@@ -2517,7 +2517,7 @@
   "en": "rain",
   "zh": "雨",
   "emoji": "🌧️",
-  "file": "data/img-kids/rain.jpg"
+  "file": "data/img-kids/rain.webp"
  },
  {
   "group": "sky",
@@ -2525,7 +2525,7 @@
   "en": "snow",
   "zh": "雪",
   "emoji": "❄️",
-  "file": "data/img-kids/snow.jpg"
+  "file": "data/img-kids/snow.webp"
  },
  {
   "group": "sky",
@@ -2533,7 +2533,7 @@
   "en": "wind",
   "zh": "风",
   "emoji": "🌬️",
-  "file": "data/img-kids/wind.jpg"
+  "file": "data/img-kids/wind.webp"
  },
  {
   "group": "sky",
@@ -2541,7 +2541,7 @@
   "en": "storm",
   "zh": "暴风雨",
   "emoji": "⛈️",
-  "file": "data/img-kids/storm.jpg"
+  "file": "data/img-kids/storm.webp"
  },
  {
   "group": "sky",
@@ -2549,7 +2549,7 @@
   "en": "rainbow",
   "zh": "彩虹",
   "emoji": "🌈",
-  "file": "data/img-kids/rainbow.jpg"
+  "file": "data/img-kids/rainbow.webp"
  },
  {
   "group": "sky",
@@ -2557,7 +2557,7 @@
   "en": "weather",
   "zh": "天气",
   "emoji": "🌦️",
-  "file": "data/img-kids/weather.jpg"
+  "file": "data/img-kids/weather.webp"
  },
  {
   "group": "sky",
@@ -2565,7 +2565,7 @@
   "en": "sunshine",
   "zh": "阳光",
   "emoji": "☀️",
-  "file": "data/img-kids/sunshine.jpg"
+  "file": "data/img-kids/sunshine.webp"
  },
  {
   "group": "season",
@@ -2573,7 +2573,7 @@
   "en": "spring",
   "zh": "春天",
   "emoji": "🌸",
-  "file": "data/img-kids/spring.jpg"
+  "file": "data/img-kids/spring.webp"
  },
  {
   "group": "season",
@@ -2581,7 +2581,7 @@
   "en": "summer",
   "zh": "夏天",
   "emoji": "🌞",
-  "file": "data/img-kids/summer.jpg"
+  "file": "data/img-kids/summer.webp"
  },
  {
   "group": "season",
@@ -2589,7 +2589,7 @@
   "en": "fall",
   "zh": "秋天",
   "emoji": "🍂",
-  "file": "data/img-kids/fall.jpg"
+  "file": "data/img-kids/fall.webp"
  },
  {
   "group": "season",
@@ -2597,7 +2597,7 @@
   "en": "winter",
   "zh": "冬天",
   "emoji": "⛄",
-  "file": "data/img-kids/winter.jpg"
+  "file": "data/img-kids/winter.webp"
  },
  {
   "group": "season",
@@ -2605,7 +2605,7 @@
   "en": "tree",
   "zh": "树",
   "emoji": "🌳",
-  "file": "data/img-kids/tree.jpg"
+  "file": "data/img-kids/tree.webp"
  },
  {
   "group": "season",
@@ -2613,7 +2613,7 @@
   "en": "flower",
   "zh": "花",
   "emoji": "🌸",
-  "file": "data/img-kids/flower.jpg"
+  "file": "data/img-kids/flower.webp"
  },
  {
   "group": "season",
@@ -2621,7 +2621,7 @@
   "en": "grass",
   "zh": "草",
   "emoji": "🌿",
-  "file": "data/img-kids/grass.jpg"
+  "file": "data/img-kids/grass.webp"
  },
  {
   "group": "season",
@@ -2629,7 +2629,7 @@
   "en": "leaf",
   "zh": "叶子",
   "emoji": "🍃",
-  "file": "data/img-kids/leaf.jpg"
+  "file": "data/img-kids/leaf.webp"
  },
  {
   "group": "season",
@@ -2637,7 +2637,7 @@
   "en": "seed",
   "zh": "种子",
   "emoji": "🌰",
-  "file": "data/img-kids/seed.jpg"
+  "file": "data/img-kids/seed.webp"
  },
  {
   "group": "season",
@@ -2645,7 +2645,7 @@
   "en": "plant",
   "zh": "植物",
   "emoji": "🌱",
-  "file": "data/img-kids/plant.jpg"
+  "file": "data/img-kids/plant.webp"
  },
  {
   "group": "season",
@@ -2653,7 +2653,7 @@
   "en": "acorn",
   "zh": "橡果",
   "emoji": "🌰",
-  "file": "data/img-kids/acorn.jpg"
+  "file": "data/img-kids/acorn.webp"
  },
  {
   "group": "season",
@@ -2661,7 +2661,7 @@
   "en": "snowman",
   "zh": "雪人",
   "emoji": "⛄",
-  "file": "data/img-kids/snowman.jpg"
+  "file": "data/img-kids/snowman.webp"
  },
  {
   "group": "season",
@@ -2669,7 +2669,7 @@
   "en": "sled",
   "zh": "雪橇",
   "emoji": "🛷",
-  "file": "data/img-kids/sled.jpg"
+  "file": "data/img-kids/sled.webp"
  },
  {
   "group": "earth",
@@ -2677,7 +2677,7 @@
   "en": "rock",
   "zh": "石头",
   "emoji": "🪨",
-  "file": "data/img-kids/rock.jpg"
+  "file": "data/img-kids/rock.webp"
  },
  {
   "group": "earth",
@@ -2685,7 +2685,7 @@
   "en": "mountain",
   "zh": "山",
   "emoji": "⛰️",
-  "file": "data/img-kids/mountain.jpg"
+  "file": "data/img-kids/mountain.webp"
  },
  {
   "group": "earth",
@@ -2693,7 +2693,7 @@
   "en": "sand",
   "zh": "沙子",
   "emoji": "🏖️",
-  "file": "data/img-kids/sand.jpg"
+  "file": "data/img-kids/sand.webp"
  },
  {
   "group": "earth",
@@ -2701,7 +2701,7 @@
   "en": "dirt",
   "zh": "泥土",
   "emoji": "🟤",
-  "file": "data/img-kids/dirt.jpg"
+  "file": "data/img-kids/dirt.webp"
  },
  {
   "group": "earth",
@@ -2709,7 +2709,7 @@
   "en": "mud",
   "zh": "泥",
   "emoji": "🟤",
-  "file": "data/img-kids/mud.jpg"
+  "file": "data/img-kids/mud.webp"
  },
  {
   "group": "earth",
@@ -2717,7 +2717,7 @@
   "en": "hole",
   "zh": "洞",
   "emoji": "🕳️",
-  "file": "data/img-kids/hole.jpg"
+  "file": "data/img-kids/hole.webp"
  },
  {
   "group": "earth",
@@ -2725,7 +2725,7 @@
   "en": "log",
   "zh": "木头",
   "emoji": "🪵",
-  "file": "data/img-kids/log.jpg"
+  "file": "data/img-kids/log.webp"
  },
  {
   "group": "earth",
@@ -2733,7 +2733,7 @@
   "en": "fire",
   "zh": "火",
   "emoji": "🔥",
-  "file": "data/img-kids/fire.jpg"
+  "file": "data/img-kids/fire.webp"
  },
  {
   "group": "earth",
@@ -2741,7 +2741,7 @@
   "en": "ice",
   "zh": "冰",
   "emoji": "🧊",
-  "file": "data/img-kids/ice.jpg"
+  "file": "data/img-kids/ice.webp"
  },
  {
   "group": "earth",
@@ -2749,7 +2749,7 @@
   "en": "hill",
   "zh": "小山",
   "emoji": "🏞️",
-  "file": "data/img-kids/hill.jpg"
+  "file": "data/img-kids/hill.webp"
  },
  {
   "group": "ocean",
@@ -2757,7 +2757,7 @@
   "en": "ocean",
   "zh": "海洋",
   "emoji": "🌊",
-  "file": "data/img-kids/ocean.jpg"
+  "file": "data/img-kids/ocean.webp"
  },
  {
   "group": "ocean",
@@ -2765,7 +2765,7 @@
   "en": "wave",
   "zh": "波浪",
   "emoji": "🌊",
-  "file": "data/img-kids/wave.jpg"
+  "file": "data/img-kids/wave.webp"
  },
  {
   "group": "ocean",
@@ -2773,7 +2773,7 @@
   "en": "lake",
   "zh": "湖",
   "emoji": "🏞️",
-  "file": "data/img-kids/lake.jpg"
+  "file": "data/img-kids/lake.webp"
  },
  {
   "group": "ocean",
@@ -2781,7 +2781,7 @@
   "en": "river",
   "zh": "河",
   "emoji": "🌊",
-  "file": "data/img-kids/river.jpg"
+  "file": "data/img-kids/river.webp"
  },
  {
   "group": "ocean",
@@ -2789,7 +2789,7 @@
   "en": "coast",
   "zh": "海岸",
   "emoji": "🏖️",
-  "file": "data/img-kids/coast.jpg"
+  "file": "data/img-kids/coast.webp"
  },
  {
   "group": "ocean",
@@ -2797,7 +2797,7 @@
   "en": "cliff",
   "zh": "悬崖",
   "emoji": "⛰️",
-  "file": "data/img-kids/cliff.jpg"
+  "file": "data/img-kids/cliff.webp"
  },
  {
   "group": "ocean",
@@ -2805,7 +2805,7 @@
   "en": "seaweed",
   "zh": "海藻",
   "emoji": "🌿",
-  "file": "data/img-kids/seaweed.jpg"
+  "file": "data/img-kids/seaweed.webp"
  },
  {
   "group": "ocean",
@@ -2813,7 +2813,7 @@
   "en": "coral",
   "zh": "珊瑚",
   "emoji": "🪸",
-  "file": "data/img-kids/coral.jpg"
+  "file": "data/img-kids/coral.webp"
  },
  {
   "group": "ocean",
@@ -2821,7 +2821,7 @@
   "en": "dock",
   "zh": "码头",
   "emoji": "⚓",
-  "file": "data/img-kids/dock.jpg"
+  "file": "data/img-kids/dock.webp"
  },
  {
   "group": "ocean",
@@ -2829,7 +2829,7 @@
   "en": "lighthouse",
   "zh": "灯塔",
   "emoji": "🗼",
-  "file": "data/img-kids/lighthouse.jpg"
+  "file": "data/img-kids/lighthouse.webp"
  },
  {
   "group": "actions-body",
@@ -2837,7 +2837,7 @@
   "en": "go",
   "zh": "去",
   "emoji": "➡️",
-  "file": "data/img-kids/go.jpg"
+  "file": "data/img-kids/go.webp"
  },
  {
   "group": "actions-body",
@@ -2845,7 +2845,7 @@
   "en": "come",
   "zh": "来",
   "emoji": "⬅️",
-  "file": "data/img-kids/come.jpg"
+  "file": "data/img-kids/come.webp"
  },
  {
   "group": "actions-body",
@@ -2853,7 +2853,7 @@
   "en": "walk",
   "zh": "走",
   "emoji": "🚶",
-  "file": "data/img-kids/walk.jpg"
+  "file": "data/img-kids/walk.webp"
  },
  {
   "group": "actions-body",
@@ -2861,7 +2861,7 @@
   "en": "run",
   "zh": "跑",
   "emoji": "🏃",
-  "file": "data/img-kids/run.jpg"
+  "file": "data/img-kids/run.webp"
  },
  {
   "group": "actions-body",
@@ -2869,7 +2869,7 @@
   "en": "jump",
   "zh": "跳",
   "emoji": "🤾",
-  "file": "data/img-kids/jump.jpg"
+  "file": "data/img-kids/jump.webp"
  },
  {
   "group": "actions-body",
@@ -2877,7 +2877,7 @@
   "en": "sit",
   "zh": "坐",
   "emoji": "🧘",
-  "file": "data/img-kids/sit.jpg"
+  "file": "data/img-kids/sit.webp"
  },
  {
   "group": "actions-body",
@@ -2885,7 +2885,7 @@
   "en": "stand",
   "zh": "站",
   "emoji": "🧍",
-  "file": "data/img-kids/stand.jpg"
+  "file": "data/img-kids/stand.webp"
  },
  {
   "group": "actions-body",
@@ -2893,7 +2893,7 @@
   "en": "sleep",
   "zh": "睡觉",
   "emoji": "😴",
-  "file": "data/img-kids/sleep.jpg"
+  "file": "data/img-kids/sleep.webp"
  },
  {
   "group": "actions-body",
@@ -2901,7 +2901,7 @@
   "en": "eat",
   "zh": "吃",
   "emoji": "🍴",
-  "file": "data/img-kids/eat.jpg"
+  "file": "data/img-kids/eat.webp"
  },
  {
   "group": "actions-body",
@@ -2909,7 +2909,7 @@
   "en": "drink",
   "zh": "喝",
   "emoji": "🥤",
-  "file": "data/img-kids/drink.jpg"
+  "file": "data/img-kids/drink.webp"
  },
  {
   "group": "actions-body",
@@ -2917,7 +2917,7 @@
   "en": "swim",
   "zh": "游泳",
   "emoji": "🏊",
-  "file": "data/img-kids/swim.jpg"
+  "file": "data/img-kids/swim.webp"
  },
  {
   "group": "actions-body",
@@ -2925,7 +2925,7 @@
   "en": "fly",
   "zh": "飞",
   "emoji": "🕊️",
-  "file": "data/img-kids/fly.jpg"
+  "file": "data/img-kids/fly.webp"
  },
  {
   "group": "actions-body",
@@ -2933,7 +2933,7 @@
   "en": "play",
   "zh": "玩",
   "emoji": "🎮",
-  "file": "data/img-kids/play.jpg"
+  "file": "data/img-kids/play.webp"
  },
  {
   "group": "actions-daily",
@@ -2941,7 +2941,7 @@
   "en": "look",
   "zh": "看",
   "emoji": "🔍",
-  "file": "data/img-kids/look.jpg"
+  "file": "data/img-kids/look.webp"
  },
  {
   "group": "actions-daily",
@@ -2949,7 +2949,7 @@
   "en": "see",
   "zh": "看见",
   "emoji": "👀",
-  "file": "data/img-kids/see.jpg"
+  "file": "data/img-kids/see.webp"
  },
  {
   "group": "actions-daily",
@@ -2957,7 +2957,7 @@
   "en": "read",
   "zh": "读",
   "emoji": "📖",
-  "file": "data/img-kids/read.jpg"
+  "file": "data/img-kids/read.webp"
  },
  {
   "group": "actions-daily",
@@ -2965,7 +2965,7 @@
   "en": "sing",
   "zh": "唱",
   "emoji": "🎤",
-  "file": "data/img-kids/sing.jpg"
+  "file": "data/img-kids/sing.webp"
  },
  {
   "group": "actions-daily",
@@ -2973,7 +2973,7 @@
   "en": "draw",
   "zh": "画",
   "emoji": "🎨",
-  "file": "data/img-kids/draw.jpg"
+  "file": "data/img-kids/draw.webp"
  },
  {
   "group": "actions-daily",
@@ -2981,7 +2981,7 @@
   "en": "write",
   "zh": "写",
   "emoji": "✍️",
-  "file": "data/img-kids/write.jpg"
+  "file": "data/img-kids/write.webp"
  },
  {
   "group": "actions-daily",
@@ -2989,7 +2989,7 @@
   "en": "open",
   "zh": "打开",
   "emoji": "🔓",
-  "file": "data/img-kids/open.jpg"
+  "file": "data/img-kids/open.webp"
  },
  {
   "group": "actions-daily",
@@ -2997,7 +2997,7 @@
   "en": "close",
   "zh": "关闭",
   "emoji": "🔒",
-  "file": "data/img-kids/close.jpg"
+  "file": "data/img-kids/close.webp"
  },
  {
   "group": "actions-daily",
@@ -3005,7 +3005,7 @@
   "en": "make",
   "zh": "做",
   "emoji": "🛠️",
-  "file": "data/img-kids/make.jpg"
+  "file": "data/img-kids/make.webp"
  },
  {
   "group": "actions-daily",
@@ -3013,7 +3013,7 @@
   "en": "find",
   "zh": "找",
   "emoji": "🔍",
-  "file": "data/img-kids/find.jpg"
+  "file": "data/img-kids/find.webp"
  },
  {
   "group": "actions-daily",
@@ -3021,7 +3021,7 @@
   "en": "help",
   "zh": "帮助",
   "emoji": "🤝",
-  "file": "data/img-kids/help.jpg"
+  "file": "data/img-kids/help.webp"
  },
  {
   "group": "actions-daily",
@@ -3029,7 +3029,7 @@
   "en": "ride",
   "zh": "骑",
   "emoji": "🚴",
-  "file": "data/img-kids/ride.jpg"
+  "file": "data/img-kids/ride.webp"
  },
  {
   "group": "actions-daily",
@@ -3037,7 +3037,7 @@
   "en": "wash",
   "zh": "洗",
   "emoji": "🚿",
-  "file": "data/img-kids/wash.jpg"
+  "file": "data/img-kids/wash.webp"
  },
  {
   "group": "actions-feel",
@@ -3045,7 +3045,7 @@
   "en": "hug",
   "zh": "拥抱",
   "emoji": "🤗",
-  "file": "data/img-kids/hug.jpg"
+  "file": "data/img-kids/hug.webp"
  },
  {
   "group": "actions-feel",
@@ -3053,7 +3053,7 @@
   "en": "kiss",
   "zh": "亲吻",
   "emoji": "😘",
-  "file": "data/img-kids/kiss.jpg"
+  "file": "data/img-kids/kiss.webp"
  },
  {
   "group": "actions-feel",
@@ -3061,7 +3061,7 @@
   "en": "smile",
   "zh": "微笑",
   "emoji": "😊",
-  "file": "data/img-kids/smile.jpg"
+  "file": "data/img-kids/smile.webp"
  },
  {
   "group": "actions-feel",
@@ -3069,7 +3069,7 @@
   "en": "laugh",
   "zh": "笑",
   "emoji": "😄",
-  "file": "data/img-kids/laugh.jpg"
+  "file": "data/img-kids/laugh.webp"
  },
  {
   "group": "actions-feel",
@@ -3077,7 +3077,7 @@
   "en": "cry",
   "zh": "哭",
   "emoji": "😢",
-  "file": "data/img-kids/cry.jpg"
+  "file": "data/img-kids/cry.webp"
  },
  {
   "group": "actions-feel",
@@ -3085,7 +3085,7 @@
   "en": "love",
   "zh": "爱",
   "emoji": "❤️",
-  "file": "data/img-kids/love.jpg"
+  "file": "data/img-kids/love.webp"
  },
  {
   "group": "actions-feel",
@@ -3093,7 +3093,7 @@
   "en": "pat",
   "zh": "轻拍",
   "emoji": "👋",
-  "file": "data/img-kids/pat.jpg"
+  "file": "data/img-kids/pat.webp"
  },
  {
   "group": "actions-feel",
@@ -3101,7 +3101,7 @@
   "en": "wink",
   "zh": "眨眼",
   "emoji": "😉",
-  "file": "data/img-kids/wink.jpg"
+  "file": "data/img-kids/wink.webp"
  },
  {
   "group": "actions-feel",
@@ -3109,7 +3109,7 @@
   "en": "clap",
   "zh": "拍手",
   "emoji": "👏",
-  "file": "data/img-kids/clap.jpg"
+  "file": "data/img-kids/clap.webp"
  },
  {
   "group": "actions-feel",
@@ -3117,7 +3117,7 @@
   "en": "fun",
   "zh": "有趣",
   "emoji": "🎉",
-  "file": "data/img-kids/fun.jpg"
+  "file": "data/img-kids/fun.webp"
  },
  {
   "group": "adj-size",
@@ -3125,7 +3125,7 @@
   "en": "big",
   "zh": "大的",
   "emoji": "🐘",
-  "file": "data/img-kids/big.jpg"
+  "file": "data/img-kids/big.webp"
  },
  {
   "group": "adj-size",
@@ -3133,7 +3133,7 @@
   "en": "small",
   "zh": "小的",
   "emoji": "🐭",
-  "file": "data/img-kids/small.jpg"
+  "file": "data/img-kids/small.webp"
  },
  {
   "group": "adj-size",
@@ -3141,7 +3141,7 @@
   "en": "little",
   "zh": "小的",
   "emoji": "🐭",
-  "file": "data/img-kids/little.jpg"
+  "file": "data/img-kids/little.webp"
  },
  {
   "group": "adj-size",
@@ -3149,7 +3149,7 @@
   "en": "long",
   "zh": "长的",
   "emoji": "📏",
-  "file": "data/img-kids/long.jpg"
+  "file": "data/img-kids/long.webp"
  },
  {
   "group": "adj-size",
@@ -3157,7 +3157,7 @@
   "en": "short",
   "zh": "短的/矮的",
   "emoji": "✂️",
-  "file": "data/img-kids/short.jpg"
+  "file": "data/img-kids/short.webp"
  },
  {
   "group": "adj-size",
@@ -3165,7 +3165,7 @@
   "en": "tall",
   "zh": "高的",
   "emoji": "🗼",
-  "file": "data/img-kids/tall.jpg"
+  "file": "data/img-kids/tall.webp"
  },
  {
   "group": "adj-size",
@@ -3173,7 +3173,7 @@
   "en": "round",
   "zh": "圆的",
   "emoji": "⭕",
-  "file": "data/img-kids/round.jpg"
+  "file": "data/img-kids/round.webp"
  },
  {
   "group": "adj-size",
@@ -3181,7 +3181,7 @@
   "en": "thin",
   "zh": "瘦的",
   "emoji": "🪶",
-  "file": "data/img-kids/thin.jpg"
+  "file": "data/img-kids/thin.webp"
  },
  {
   "group": "adj-size",
@@ -3189,7 +3189,7 @@
   "en": "wide",
   "zh": "宽的",
   "emoji": "↔️",
-  "file": "data/img-kids/wide.jpg"
+  "file": "data/img-kids/wide.webp"
  },
  {
   "group": "adj-size",
@@ -3197,7 +3197,7 @@
   "en": "heavy",
   "zh": "重的",
   "emoji": "🏋️",
-  "file": "data/img-kids/heavy.jpg"
+  "file": "data/img-kids/heavy.webp"
  },
  {
   "group": "adj-size",
@@ -3205,7 +3205,7 @@
   "en": "light",
   "zh": "轻的",
   "emoji": "🪶",
-  "file": "data/img-kids/light.jpg"
+  "file": "data/img-kids/light.webp"
  },
  {
   "group": "adj-size",
@@ -3213,7 +3213,7 @@
   "en": "many",
   "zh": "许多",
   "emoji": "🔢",
-  "file": "data/img-kids/many.jpg"
+  "file": "data/img-kids/many.webp"
  },
  {
   "group": "adj-size",
@@ -3221,7 +3221,7 @@
   "en": "curly",
   "zh": "卷曲的",
   "emoji": "🌀",
-  "file": "data/img-kids/curly.jpg"
+  "file": "data/img-kids/curly.webp"
  },
  {
   "group": "adj-feel",
@@ -3229,7 +3229,7 @@
   "en": "happy",
   "zh": "快乐的",
   "emoji": "😊",
-  "file": "data/img-kids/happy.jpg"
+  "file": "data/img-kids/happy.webp"
  },
  {
   "group": "adj-feel",
@@ -3237,7 +3237,7 @@
   "en": "sad",
   "zh": "伤心的",
   "emoji": "😞",
-  "file": "data/img-kids/sad.jpg"
+  "file": "data/img-kids/sad.webp"
  },
  {
   "group": "adj-feel",
@@ -3245,7 +3245,7 @@
   "en": "angry",
   "zh": "生气的",
   "emoji": "😠",
-  "file": "data/img-kids/angry.jpg"
+  "file": "data/img-kids/angry.webp"
  },
  {
   "group": "adj-feel",
@@ -3253,7 +3253,7 @@
   "en": "sleepy",
   "zh": "困的",
   "emoji": "😪",
-  "file": "data/img-kids/sleepy.jpg"
+  "file": "data/img-kids/sleepy.webp"
  },
  {
   "group": "adj-feel",
@@ -3261,7 +3261,7 @@
   "en": "surprised",
   "zh": "惊讶的",
   "emoji": "😲",
-  "file": "data/img-kids/surprised.jpg"
+  "file": "data/img-kids/surprised.webp"
  },
  {
   "group": "adj-feel",
@@ -3269,7 +3269,7 @@
   "en": "silly",
   "zh": "傻傻的",
   "emoji": "🤪",
-  "file": "data/img-kids/silly.jpg"
+  "file": "data/img-kids/silly.webp"
  },
  {
   "group": "adj-feel",
@@ -3277,7 +3277,7 @@
   "en": "hot",
   "zh": "热的",
   "emoji": "🔥",
-  "file": "data/img-kids/hot.jpg"
+  "file": "data/img-kids/hot.webp"
  },
  {
   "group": "adj-feel",
@@ -3285,7 +3285,7 @@
   "en": "cold",
   "zh": "冷的",
   "emoji": "🧊",
-  "file": "data/img-kids/cold.jpg"
+  "file": "data/img-kids/cold.webp"
  },
  {
   "group": "adj-feel",
@@ -3293,7 +3293,7 @@
   "en": "warm",
   "zh": "温暖的",
   "emoji": "🌡️",
-  "file": "data/img-kids/warm.jpg"
+  "file": "data/img-kids/warm.webp"
  },
  {
   "group": "adj-feel",
@@ -3301,7 +3301,7 @@
   "en": "cool",
   "zh": "凉爽的",
   "emoji": "🍃",
-  "file": "data/img-kids/cool.jpg"
+  "file": "data/img-kids/cool.webp"
  },
  {
   "group": "adj-feel",
@@ -3309,7 +3309,7 @@
   "en": "clean",
   "zh": "干净的",
   "emoji": "✨",
-  "file": "data/img-kids/clean.jpg"
+  "file": "data/img-kids/clean.webp"
  },
  {
   "group": "adj-feel",
@@ -3317,7 +3317,7 @@
   "en": "dirty",
   "zh": "脏的",
   "emoji": "🪣",
-  "file": "data/img-kids/dirty.jpg"
+  "file": "data/img-kids/dirty.webp"
  },
  {
   "group": "adj-feel",
@@ -3325,7 +3325,7 @@
   "en": "fast",
   "zh": "快的",
   "emoji": "💨",
-  "file": "data/img-kids/fast.jpg"
+  "file": "data/img-kids/fast.webp"
  },
  {
   "group": "adj-feel",
@@ -3333,7 +3333,7 @@
   "en": "slow",
   "zh": "慢的",
   "emoji": "🐌",
-  "file": "data/img-kids/slow.jpg"
+  "file": "data/img-kids/slow.webp"
  },
  {
   "group": "adj-state",
@@ -3341,7 +3341,7 @@
   "en": "new",
   "zh": "新的",
   "emoji": "🆕",
-  "file": "data/img-kids/new.jpg"
+  "file": "data/img-kids/new.webp"
  },
  {
   "group": "adj-state",
@@ -3349,7 +3349,7 @@
   "en": "old",
   "zh": "旧的",
   "emoji": "⏳",
-  "file": "data/img-kids/old.jpg"
+  "file": "data/img-kids/old.webp"
  },
  {
   "group": "adj-state",
@@ -3357,7 +3357,7 @@
   "en": "good",
   "zh": "好的",
   "emoji": "👍",
-  "file": "data/img-kids/good.jpg"
+  "file": "data/img-kids/good.webp"
  },
  {
   "group": "adj-state",
@@ -3365,7 +3365,7 @@
   "en": "bad",
   "zh": "坏的",
   "emoji": "👎",
-  "file": "data/img-kids/bad.jpg"
+  "file": "data/img-kids/bad.webp"
  },
  {
   "group": "adj-state",
@@ -3373,7 +3373,7 @@
   "en": "nice",
   "zh": "好的",
   "emoji": "👌",
-  "file": "data/img-kids/nice.jpg"
+  "file": "data/img-kids/nice.webp"
  },
  {
   "group": "adj-state",
@@ -3381,7 +3381,7 @@
   "en": "quiet",
   "zh": "安静的",
   "emoji": "🤫",
-  "file": "data/img-kids/quiet.jpg"
+  "file": "data/img-kids/quiet.webp"
  },
  {
   "group": "adj-state",
@@ -3389,7 +3389,7 @@
   "en": "loud",
   "zh": "大声的",
   "emoji": "📢",
-  "file": "data/img-kids/loud.jpg"
+  "file": "data/img-kids/loud.webp"
  },
  {
   "group": "adj-state",
@@ -3397,7 +3397,7 @@
   "en": "soft",
   "zh": "软的",
   "emoji": "🧸",
-  "file": "data/img-kids/soft.jpg"
+  "file": "data/img-kids/soft.webp"
  },
  {
   "group": "adj-state",
@@ -3405,7 +3405,7 @@
   "en": "hard",
   "zh": "硬的",
   "emoji": "🧱",
-  "file": "data/img-kids/hard.jpg"
+  "file": "data/img-kids/hard.webp"
  },
  {
   "group": "adj-state",
@@ -3413,7 +3413,7 @@
   "en": "wet",
   "zh": "湿的",
   "emoji": "💧",
-  "file": "data/img-kids/wet.jpg"
+  "file": "data/img-kids/wet.webp"
  },
  {
   "group": "position-time",
@@ -3421,7 +3421,7 @@
   "en": "on",
   "zh": "在…上",
   "emoji": "☝️",
-  "file": "data/img-kids/on.jpg"
+  "file": "data/img-kids/on.webp"
  },
  {
   "group": "position-time",
@@ -3429,7 +3429,7 @@
   "en": "in",
   "zh": "在…里",
   "emoji": "📥",
-  "file": "data/img-kids/in.jpg"
+  "file": "data/img-kids/in.webp"
  },
  {
   "group": "position-time",
@@ -3437,7 +3437,7 @@
   "en": "under",
   "zh": "在…下",
   "emoji": "⬇️",
-  "file": "data/img-kids/under.jpg"
+  "file": "data/img-kids/under.webp"
  },
  {
   "group": "position-time",
@@ -3445,7 +3445,7 @@
   "en": "over",
   "zh": "在…上方",
   "emoji": "🔼",
-  "file": "data/img-kids/over.jpg"
+  "file": "data/img-kids/over.webp"
  },
  {
   "group": "position-time",
@@ -3453,7 +3453,7 @@
   "en": "up",
   "zh": "向上",
   "emoji": "⬆️",
-  "file": "data/img-kids/up.jpg"
+  "file": "data/img-kids/up.webp"
  },
  {
   "group": "position-time",
@@ -3461,7 +3461,7 @@
   "en": "down",
   "zh": "向下",
   "emoji": "🔽",
-  "file": "data/img-kids/down.jpg"
+  "file": "data/img-kids/down.webp"
  },
  {
   "group": "position-time",
@@ -3469,7 +3469,7 @@
   "en": "behind",
   "zh": "在…后面",
   "emoji": "🔄",
-  "file": "data/img-kids/behind.jpg"
+  "file": "data/img-kids/behind.webp"
  },
  {
   "group": "position-time",
@@ -3477,7 +3477,7 @@
   "en": "next to",
   "zh": "在…旁边",
   "emoji": "↔️",
-  "file": "data/img-kids/next-to.jpg"
+  "file": "data/img-kids/next-to.webp"
  },
  {
   "group": "position-time",
@@ -3485,7 +3485,7 @@
   "en": "out",
   "zh": "出去",
   "emoji": "📤",
-  "file": "data/img-kids/out.jpg"
+  "file": "data/img-kids/out.webp"
  },
  {
   "group": "position-time",
@@ -3493,7 +3493,7 @@
   "en": "day",
   "zh": "白天",
   "emoji": "☀️",
-  "file": "data/img-kids/day.jpg"
+  "file": "data/img-kids/day.webp"
  },
  {
   "group": "position-time",
@@ -3501,7 +3501,7 @@
   "en": "night",
   "zh": "夜晚",
   "emoji": "🌃",
-  "file": "data/img-kids/night.jpg"
+  "file": "data/img-kids/night.webp"
  },
  {
   "group": "position-time",
@@ -3509,7 +3509,7 @@
   "en": "morning",
   "zh": "早上",
   "emoji": "🌅",
-  "file": "data/img-kids/morning.jpg"
+  "file": "data/img-kids/morning.webp"
  },
  {
   "group": "position-time",
@@ -3517,7 +3517,7 @@
   "en": "evening",
   "zh": "晚上",
   "emoji": "🌇",
-  "file": "data/img-kids/evening.jpg"
+  "file": "data/img-kids/evening.webp"
  },
  {
   "group": "sight",
@@ -3525,7 +3525,7 @@
   "en": "I",
   "zh": "我",
   "emoji": "🇮",
-  "file": "data/img-kids/i.jpg"
+  "file": "data/img-kids/i.webp"
  },
  {
   "group": "sight",
@@ -3533,7 +3533,7 @@
   "en": "me",
   "zh": "我",
   "emoji": "🔤",
-  "file": "data/img-kids/me.jpg"
+  "file": "data/img-kids/me.webp"
  },
  {
   "group": "sight",
@@ -3541,7 +3541,7 @@
   "en": "my",
   "zh": "我的",
   "emoji": "🔤",
-  "file": "data/img-kids/my.jpg"
+  "file": "data/img-kids/my.webp"
  },
  {
   "group": "sight",
@@ -3549,7 +3549,7 @@
   "en": "you",
   "zh": "你",
   "emoji": "🔤",
-  "file": "data/img-kids/you.jpg"
+  "file": "data/img-kids/you.webp"
  },
  {
   "group": "sight",
@@ -3557,7 +3557,7 @@
   "en": "we",
   "zh": "我们",
   "emoji": "🔤",
-  "file": "data/img-kids/we.jpg"
+  "file": "data/img-kids/we.webp"
  },
  {
   "group": "sight",
@@ -3565,7 +3565,7 @@
   "en": "it",
   "zh": "它",
   "emoji": "🔤",
-  "file": "data/img-kids/it.jpg"
+  "file": "data/img-kids/it.webp"
  },
  {
   "group": "sight",
@@ -3573,7 +3573,7 @@
   "en": "is",
   "zh": "是",
   "emoji": "🔤",
-  "file": "data/img-kids/is.jpg"
+  "file": "data/img-kids/is.webp"
  },
  {
   "group": "sight",
@@ -3581,7 +3581,7 @@
   "en": "can",
   "zh": "能",
   "emoji": "🔤",
-  "file": "data/img-kids/can.jpg"
+  "file": "data/img-kids/can.webp"
  },
  {
   "group": "sight",
@@ -3589,7 +3589,7 @@
   "en": "like",
   "zh": "喜欢",
   "emoji": "❤️",
-  "file": "data/img-kids/like.jpg"
+  "file": "data/img-kids/like.webp"
  },
  {
   "group": "sight",
@@ -3597,7 +3597,7 @@
   "en": "yes",
   "zh": "是",
   "emoji": "✅",
-  "file": "data/img-kids/yes.jpg"
+  "file": "data/img-kids/yes.webp"
  },
  {
   "group": "sight",
@@ -3605,7 +3605,7 @@
   "en": "no",
   "zh": "不",
   "emoji": "❌",
-  "file": "data/img-kids/no.jpg"
+  "file": "data/img-kids/no.webp"
  },
  {
   "group": "sight",
@@ -3613,7 +3613,7 @@
   "en": "not",
   "zh": "不",
   "emoji": "❌",
-  "file": "data/img-kids/not.jpg"
+  "file": "data/img-kids/not.webp"
  },
  {
   "group": "holiday",
@@ -3621,7 +3621,7 @@
   "en": "birthday",
   "zh": "生日",
   "emoji": "🎂",
-  "file": "data/img-kids/birthday.jpg"
+  "file": "data/img-kids/birthday.webp"
  },
  {
   "group": "holiday",
@@ -3629,7 +3629,7 @@
   "en": "party",
   "zh": "派对",
   "emoji": "🎉",
-  "file": "data/img-kids/party.jpg"
+  "file": "data/img-kids/party.webp"
  },
  {
   "group": "holiday",
@@ -3637,7 +3637,7 @@
   "en": "gift",
   "zh": "礼物",
   "emoji": "🎁",
-  "file": "data/img-kids/gift.jpg"
+  "file": "data/img-kids/gift.webp"
  },
  {
   "group": "holiday",
@@ -3645,7 +3645,7 @@
   "en": "card",
   "zh": "贺卡",
   "emoji": "💌",
-  "file": "data/img-kids/card.jpg"
+  "file": "data/img-kids/card.webp"
  },
  {
   "group": "holiday",
@@ -3653,7 +3653,7 @@
   "en": "candle",
   "zh": "蜡烛",
   "emoji": "🕯️",
-  "file": "data/img-kids/candle.jpg"
+  "file": "data/img-kids/candle.webp"
  },
  {
   "group": "holiday",
@@ -3661,7 +3661,7 @@
   "en": "Christmas",
   "zh": "圣诞节",
   "emoji": "🎄",
-  "file": "data/img-kids/christmas.jpg"
+  "file": "data/img-kids/christmas.webp"
  },
  {
   "group": "holiday",
@@ -3669,7 +3669,7 @@
   "en": "Santa",
   "zh": "圣诞老人",
   "emoji": "🎅",
-  "file": "data/img-kids/santa.jpg"
+  "file": "data/img-kids/santa.webp"
  },
  {
   "group": "holiday",
@@ -3677,7 +3677,7 @@
   "en": "lights",
   "zh": "灯",
   "emoji": "💡",
-  "file": "data/img-kids/lights.jpg"
+  "file": "data/img-kids/lights.webp"
  },
  {
   "group": "holiday",
@@ -3685,7 +3685,7 @@
   "en": "stocking",
   "zh": "长袜",
   "emoji": "🧦",
-  "file": "data/img-kids/stocking.jpg"
+  "file": "data/img-kids/stocking.webp"
  },
  {
   "group": "holiday",
@@ -3693,6 +3693,6 @@
   "en": "balloon",
   "zh": "气球",
   "emoji": "🎈",
-  "file": "data/img-kids/balloon.jpg"
+  "file": "data/img-kids/balloon.webp"
  }
 ]
