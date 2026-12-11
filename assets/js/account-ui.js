@@ -353,7 +353,8 @@
         '<input id="acAccount" type="email" autocomplete="username" placeholder="请输入邮箱"></label>' +
         '<label class="acct-f">密码' +
         '<input id="acPwd" type="password" autocomplete="current-password" placeholder="请输入密码"></label>' +
-        '<button class="acct-btn acct-pri" id="acLoginPwd">登录</button>'
+        '<button class="acct-btn acct-pri" id="acLoginPwd">登录</button>' +
+        '<div class="acct-links"><button class="acct-link" id="acResetPwd" type="button">忘记密码？发重置邮件</button></div>'
       : errBox;
 
     var bottomLinks = '<div class="acct-links">' +
@@ -371,9 +372,29 @@
       '<div class="acct-msg">仓库需先在 GitHub 建好，令牌权限选 Contents: Read and write。</div>' +
       '</div></details>';
 
-    m.innerHTML = head + netStrip + (loginMode === 'pwd' ? pwdBody : otpBody) + bottomLinks + ghFold +
-      '<div class="acct-msg" id="acMsg"></div>';
-    if (cbOk) { if (loginMode === 'pwd') wirePwd(m); else wireOtp(m); wireMode(m); runNetProbe(m); }
+    var troubleFold = cbOk
+      ? '<details class="acct-fold"><summary>换设备登录不上？点这里排障</summary>' +
+        '<div style="margin-top:10px">' +
+        '<div class="acct-tip">① 同一账号在任何设备都能登录；新设备没有旧设备的登录状态是正常的。<br>' +
+        '② 收不到验证码：先查垃圾箱；Supabase 免费邮件每小时限 2 封，等一会儿再发。<br>' +
+        '③ 若原来只用验证码、没设过密码：在原设备登录 → 账号面板 →「登录密码」里设置一次，之后新设备可直接用邮箱 + 密码。<br>' +
+        '④ 还不行就用下面的「通道」切换：直连不通走代理，代理不通走直连。</div>' +
+        '<div class="acct-row">' +
+        '<button class="acct-btn ghost" data-bm="auto" type="button">自动</button>' +
+        '<button class="acct-btn ghost" data-bm="direct" type="button">只走直连</button>' +
+        '<button class="acct-btn ghost" data-bm="proxy" type="button">只走代理</button>' +
+        '</div>' +
+        '<div class="acct-tip" id="acBaseInfo"></div>' +
+        '<div class="acct-row"><button class="acct-btn ghost" id="acDiag" type="button">复制诊断信息</button></div>' +
+        '</div></details>'
+      : '';
+
+    m.innerHTML = head + netStrip + (loginMode === 'pwd' ? pwdBody : otpBody) + bottomLinks +
+      troubleFold + ghFold + '<div class="acct-msg" id="acMsg"></div>';
+    if (cbOk) {
+      if (loginMode === 'pwd') wirePwd(m); else wireOtp(m);
+      wireMode(m); runNetProbe(m); wireTrouble(m);
+    }
     wireGithub(m);
   }
 
@@ -398,6 +419,52 @@
       if (ok) { box.hidden = true; return; }
       paint('检测到与登录服务的连接异常（网络不通，或该网络屏蔽了登录服务）。若登录失败，请先换网络再试。', '重新检测');
     });
+  }
+
+  /* 换设备登录排障：手动切通道 + 复制诊断信息（不含密钥） */
+  function wireTrouble(m) {
+    var C = CB();
+    var info = m.querySelector('#acBaseInfo');
+    function paintInfo() {
+      if (!info || !C || typeof C.diagnostics !== 'function') return;
+      var d = C.diagnostics();
+      var label = d.baseMode === 'auto' ? '自动（直连优先）' : (d.baseMode === 'direct' ? '只走直连' : '只走代理');
+      info.textContent = '当前通道：' + label + '；生效入口：' + d.activeBase +
+        '；SDK：' + d.sdk + '；网络：' + (d.online ? '在线' : '离线');
+    }
+    paintInfo();
+
+    Array.prototype.forEach.call(m.querySelectorAll('[data-bm]'), function (b) {
+      b.onclick = function () {
+        var mode = b.getAttribute('data-bm');
+        C.setBaseMode(mode);
+        paintInfo();
+        msg(m, '已切换通道，正在重新检测…');
+        runNetProbe(m);
+      };
+    });
+
+    var diag = m.querySelector('#acDiag');
+    if (diag) diag.onclick = function () {
+      var d = C.diagnostics ? C.diagnostics() : {};
+      var text = Object.keys(d).map(function (k) { return k + ' = ' + d[k]; }).join('\n');
+      function done(ok) { msg(m, ok ? '诊断信息已复制，可发给管理员排查' : '复制失败，请手动截图', ok ? 'ok' : 'err'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else done(fallbackCopy(text));
+    };
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
   }
 
   /* ---------------- 手机号 / 邮箱验证码登录 ---------------- */
@@ -506,6 +573,19 @@
       });
     };
     var acc = m.querySelector('#acAccount');
+    var reset = m.querySelector('#acResetPwd');
+    if (reset) reset.onclick = function () {
+      var email = (m.querySelector('#acAccount').value || '').trim();
+      if (!email) { msg(m, '请先填写邮箱，再点发重置邮件', 'err'); return; }
+      var b = this; b.disabled = true; msg(m, '正在发送重置邮件…');
+      C.resetPassword(email).then(function () {
+        b.disabled = false;
+        msg(m, '重置邮件已发送，请查收（含垃圾箱）。若一直收不到，请改用验证码登录。', 'ok');
+      }).catch(function (e) {
+        b.disabled = false;
+        msg(m, '发送失败：' + (e && e.message ? e.message : e), 'err');
+      });
+    };
     var pwd = m.querySelector('#acPwd');
     if (acc) acc.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); var l = m.querySelector('#acLoginPwd'); if (l) l.click(); }

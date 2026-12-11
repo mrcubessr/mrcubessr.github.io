@@ -37,7 +37,7 @@
     '/assets/js/cb-config.js',
     '/assets/js/cb-auth.js',
     '/assets/js/cb-store.js',
-    '/assets/js/sync-engine.js',
+    '/assets/js/sync-engine.js?v=2.6.7',
     '/assets/js/ls-provider.js',
     '/assets/js/account-ui.js'
   ];
@@ -88,6 +88,11 @@
     try { global.dispatchEvent(new CustomEvent('sync:ready')); } catch (e) {}
     var q = queue.slice(); queue = [];
     q.forEach(function (fn) { try { fn(err); } catch (e) { console.error(e); } });
+    /* v2.6.7：全站外观（主题/配色/玻璃外观）跟随账号同步。
+       放在这里而不是各页面内联注册 —— 全站 80 个页面只要引了 sync-boot 就自动获得，
+       不必逐页改。ls-provider.js 在 FILES 里先于 account-ui 加载，此处已可用。 */
+    try { if (global.LSProvider && global.LSProvider.registerAppearance) global.LSProvider.registerAppearance(); }
+    catch (e) { console.warn('[sync-boot] 外观同步注册失败', e); }
   }
 
   function start() {

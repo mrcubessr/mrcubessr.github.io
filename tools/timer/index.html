@@ -73,19 +73,24 @@
           <button type="button" class="seg__btn" data-st="custom">组合</button>
           <button type="button" class="seg__btn" data-st="preset">预设 ▾</button>
         </div>
-        <select class="select tm-scrtypes__preset" id="tm-scrtype-preset" hidden aria-label="选择预设">
-          <option value="parity-flip">奇偶带翻训练</option>
-          <option value="float-multi">浮动缓冲 · 多环训练</option>
-          <option value="corner-twist">角块翻色专项（≥3 角）</option>
-        </select>
+        <select class="select tm-scrtypes__preset" id="tm-scrtype-preset" hidden aria-label="选择预设"></select>
+        <button class="btn btn--sm btn--ghost tm-scrtypes__mgr" id="tm-preset-manage" type="button">管理预设</button>
       </div>
       <div class="tm-scrtype-cfg" id="tm-scrtype-cfg" hidden>
         <span class="tm-label">棱</span>
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-elen" placeholder="长度 8-12" autocomplete="off" spellcheck="false">
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-eflip" placeholder="翻色 0-1" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-elen" placeholder="长度 0-20" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-eflip" placeholder="翻色 0-16" autocomplete="off" spellcheck="false">
         <span class="tm-label">角</span>
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-clen" placeholder="长度 6-9" autocomplete="off" spellcheck="false">
-        <input class="input tm-scrtype-cfg__num" id="tm-scr-cflip" placeholder="翻色 0-2" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-clen" placeholder="长度 0-16" autocomplete="off" spellcheck="false">
+        <input class="input tm-scrtype-cfg__num" id="tm-scr-cflip" placeholder="翻色 0-14" autocomplete="off" spellcheck="false">
+        <!-- v2.6.7：翻色口径。默认「卷面块数」= 设几就卷面翻几块（对齐三盲助手/自家题纸）；
+             「并入编码」= 彳亍传统，翻色数按编码里的低色字母数判定（卷面块数可能翻倍）。 -->
+        <label class="tm-check tm-scrtype-cfg__flipmode" title="翻色数量的判定口径：卷面块数=设几翻几块（推荐，对齐三盲助手）；并入编码=彳亍传统口径">翻色口径
+          <select class="select tm-scrtype-cfg__select" id="tm-scr-flipmode" aria-label="翻色数量判定口径">
+            <option value="separate">卷面块数</option>
+            <option value="merge">并入编码</option>
+          </select>
+        </label>
         <div class="tm-scrtype-cfg__actions">
           <label class="tm-check"><input type="checkbox" id="tm-scr-epar"><span>棱奇偶</span></label>
           <label class="tm-check"><input type="checkbox" id="tm-scr-cpar"><span>角奇偶</span></label>
@@ -116,6 +121,7 @@
             <div class="tm-bld__head">
               <span class="tm-label">三盲解法</span>
               <span class="tm-bld__meta" id="tm-bld-meta"></span>
+              <button class="btn btn--sm btn--ghost tm-bld__reveal" id="tm-bld-peek" type="button">看答案</button>
               <button class="btn btn--sm btn--ghost tm-bld__copy" id="tm-bld-copy" type="button">复制解法</button>
             </div>
             <div class="tm-bld__diff" id="tm-bld-diff"></div>
@@ -126,8 +132,15 @@
              v2.0.26：所有项目（三阶 / 二阶 / 三盲）都显示展开图，不再只限三盲。
              三盲画的是「按坐标系预摆后的打乱」，速拧画当前打乱本身（二阶用 2 阶展开图）。 -->
         <div class="tm-bld-net-side" id="tm-bld-net-side">
+          <div class="tm-net-head" id="tm-net-head">
+            <span class="tm-bld__net-cap" id="tm-bld-net-cap">展开图</span>
+            <div class="seg tm-net-switch" id="tm-net-switch" role="group" aria-label="魔方图模式">
+              <button type="button" class="seg__btn is-active" data-net-mode="flat">展开图</button>
+              <button type="button" class="seg__btn" data-net-mode="3d">3D 图</button>
+            </div>
+          </div>
           <canvas id="tm-bld-net" aria-label="打乱展开图"></canvas>
-          <span class="tm-bld__net-cap" id="tm-bld-net-cap">展开图</span>
+          <canvas id="tm-bld-net3d" aria-label="打乱 3D 图" hidden></canvas>
         </div>
       </div>
 
@@ -535,12 +548,9 @@
       <button class="btn btn--sm btn--ghost" id="tm-settings-close" type="button">关闭</button>
     </div>
     <div class="tm-modal__body">
-      <h3 class="tm-h3">主题</h3>
-      <div class="seg" id="tm-settings-theme" role="group" aria-label="主题">
-        <button type="button" class="seg__btn" data-theme-pref="light">浅色</button>
-        <button type="button" class="seg__btn" data-theme-pref="dark">深色</button>
-        <button type="button" class="seg__btn" data-theme-pref="auto">跟随系统</button>
-      </div>
+      <!-- v2.6.7：原先这里还有一套「主题」分段，与导航的 ⚙ 站点设置（主题/配色/玻璃外观）
+           是同一功能的两套控件 —— 用户反馈「设置出现好几种」。主题/配色/玻璃外观
+           一律收拢到全站统一的站点设置，这里只留计时器自己的参数。 -->
       <h3 class="tm-h3">项目</h3>
       <div class="seg" id="tm-settings-events" role="group" aria-label="选择项目"></div>
       <div id="tm-settings-inspect-wrap">
@@ -624,8 +634,36 @@
         <button type="button" class="tm-menu__item" data-exp="json">JSON · 本站备份（全部项目）</button>
       </div>
       <span class="tm-bld-params__hint">支持 csTimer 导出的 TXT 与本站导出的 JSON；清空前会二次确认。</span>
-      <h3 class="tm-h3" id="tm-settings-bld-h" hidden>三盲参数</h3>
-      <div id="tm-settings-bld-host" hidden></div>
+      <!-- v2.6.5：原「三盲参数」升级为统一的「参数设置」。三盲题型条与组合参数
+           在打开设置时整体搬进这里（同一批 DOM、同一份 opt，不做双份控件同步），
+           关闭设置后自动搬回主界面，因此主界面题型条快捷入口仍然保留。 -->
+      <h3 class="tm-h3" id="tm-settings-param-h" hidden>参数设置</h3>
+      <div id="tm-settings-param-host" hidden>
+        <h4 class="tm-h4">三阶魔方盲拧 · 出题题型</h4>
+        <div id="tm-settings-scr-host"></div>
+        <h4 class="tm-h4">三阶魔方盲拧 · 读码参数</h4>
+        <div id="tm-settings-bld-host"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v2.6.5：自定义预设管理。可把当前组合参数存成命名预设，也能重命名 / 删除自建预设。 -->
+<div class="tm-modal" id="tm-preset-modal" hidden>
+  <div class="tm-modal__mask" data-close="1"></div>
+  <div class="tm-modal__panel tm-modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="tm-preset-title">
+    <div class="tm-modal__head">
+      <h2 id="tm-preset-title">预设管理 · 三盲出题</h2>
+      <button class="btn btn--sm btn--ghost" id="tm-preset-close" type="button">关闭</button>
+    </div>
+    <div class="tm-modal__body">
+      <span class="tm-bld-params__hint">内置三套不可删除；自建预设保存当前「组合」参数，随账号云同步。选中预设后按其中参数出打乱。</span>
+      <div class="tm-preset-list" id="tm-preset-list"></div>
+      <div class="tm-settings-row tm-preset-new">
+        <input class="input" id="tm-preset-name" placeholder="预设名称，如 五加三训练" maxlength="24" autocomplete="off">
+        <button class="btn btn--sm btn--primary" id="tm-preset-add" type="button">存为预设</button>
+      </div>
+      <span class="tm-bld-params__hint" id="tm-preset-tip"></span>
     </div>
   </div>
 </div>
@@ -684,6 +722,7 @@
 <script src="/assets/js/bld-engine.js"></script>
 <script src="/assets/js/bld-scramble-core.js"></script>
 <script src="/assets/js/cube-net.js"></script>
+<script src="/assets/js/cube-3d-2d.js"></script>
 <script src="/tools/timer/scramble.js"></script>
 <script src="/tools/timer/stats.js"></script>
 <script src="/tools/timer/bld-stats.js"></script>

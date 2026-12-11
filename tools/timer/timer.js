@@ -60,6 +60,9 @@
   /* 题型参数面板（组合 / 预设）是否就地展开：纯 UI 态，不写 localStorage。
      点「组合 / 预设」= 展开，应用出题或选完预设后自动收起 —— 主界面保持干净。 */
   var scrPanelOpen = false;
+  var scrCfgInSettings = false;       /* 题型条+参数面板当前是否寄放在设置弹窗的「参数设置」里 */
+  var answerPeek = false;             /* 「看答案」临时显隐，换题后自动复位，不写 opt */
+  var genIssue = "";                  /* 定向出题未命中/参数不合法的原因，回落到常规打乱时给用户可见提示 */
   var viewingScramble = "";           /* 回放中：该把成绩的打乱公式 */
   var liveScramble = "";              /* 当前（非回放）这一把的打乱，退出回放时还原用 */
   var inspectStart = 0, runStart = 0;
@@ -76,7 +79,7 @@
 
   /* personal（v2.0.60）：个性化设置（配色 / 字体 / 密度 / 动效），由 tools/timer/personal.js
      读写；整存整取，具体字段的解释与默认值都在 personal.js 里。 */
-  var opt = { event: "3x3", manual: false, inspect: 15, manualText: "", bld: null, bldCollapsed: true, scrambleScale: 1, timeScale: 1, personal: null, netZoom: 1, netSkin: "glass", scrColor: "" };
+  var opt = { event: "3x3", manual: false, inspect: 15, manualText: "", bld: null, bldCollapsed: true, scrambleScale: 1, timeScale: 1, personal: null, netZoom: 1, netSkin: "glass", netMode: "flat", scrColor: "" };
   /* 速拧的「观察」偏好：三盲会临时把 opt.inspect 压成 0，切回速拧时用它还原 */
   var speedInspect = 15;
 
@@ -121,9 +124,33 @@
     normal: "常规", edge: "棱块专项", corner: "角块专项", custom: "自定义组合",
     "parity-flip": "奇偶带翻", "float-multi": "浮动缓冲·多环", "corner-twist": "角块翻色专项"
   };
+  /* 内置预设不可删；自定义预设存在 opt.bld.scr.presets 里随 opt 一起云同步。 */
+  var BUILTIN_PRESETS = [
+    { id: "parity-flip", name: "奇偶带翻训练", cfg: { eParity: "odd", eFlip: "1-2" } },
+    { id: "float-multi", name: "浮动缓冲 · 多环训练", cfg: { eSmall: "1-2", eLen: "10-16" } },
+    { id: "corner-twist", name: "角块翻色专项（≥3 角）", cfg: { cFlip: "3-5" } }
+  ];
+  function findUserPreset(id) {
+    var ps = (opt && opt.bld && opt.bld.scr && opt.bld.scr.presets) || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i].id === id) return ps[i];
+    return null;
+  }
+  function presetById(id) {
+    for (var i = 0; i < BUILTIN_PRESETS.length; i++) if (BUILTIN_PRESETS[i].id === id) return BUILTIN_PRESETS[i];
+    return findUserPreset(id);
+  }
+  /* 成绩里存的是题型 id，自定义预设要显示成用户取的名字 */
+  function scrTypeLabel(type) {
+    if (SCRTYPE_LABELS[type]) return SCRTYPE_LABELS[type];
+    var p = findUserPreset(type);
+    return p ? p.name : "常规";
+  }
   function defaultScr() {
     return {
-      mode: "normal", preset: "parity-flip",
+      mode: "normal", preset: "parity-flip", presets: [],
+      /* v2.6.7：翻色数量判定口径，默认「卷面块数」= 设几就卷面翻几块（对齐三盲助手/题纸），
+         'merge' = 彳亍传统「并入编码、按低色字母数」。棱角统一一个口径。 */
+      flipMode: "separate",
       custom: { eLen: "", eFlip: "", cLen: "", cFlip: "", ePar: false, cPar: false }
     };
   }
@@ -132,7 +159,22 @@
     var d = defaultScr();
     if (!s || typeof s !== "object") return d;
     if (SCR_MODES.indexOf(s.mode) >= 0) d.mode = s.mode;
-    if (typeof s.preset === "string" && SCRTYPE_LABELS[s.preset] && s.preset.indexOf("-") > 0) d.preset = s.preset;
+    if (typeof s.preset === "string" && presetById(s.preset)) d.preset = s.preset;
+    /* v2.6.7：旧存档无 flipMode → 迁移为 separate（卷面块数口径）。非法值同样回落。 */
+    if (s.flipMode === "merge" || s.flipMode === "separate") d.flipMode = s.flipMode;
+    if (Array.isArray(s.presets)) {
+      d.presets = s.presets.filter(function (p) {
+        return p && typeof p.id === "string" && typeof p.name === "string" && p.cfg && typeof p.cfg === "object";
+      }).slice(0, 30).map(function (p) {
+        var cfg = {};
+        ["eLen", "eFlip", "eBig", "eSmall", "cLen", "cFlip", "cBig", "cSmall"].forEach(function (k) {
+          if (typeof p.cfg[k] === "string") cfg[k] = p.cfg[k].slice(0, 24);
+        });
+        if (p.cfg.eParity === "odd") cfg.eParity = "odd";
+        if (p.cfg.cParity === "odd") cfg.cParity = "odd";
+        return { id: p.id.slice(0, 40), name: p.name.slice(0, 24), cfg: cfg };
+      });
+    }
     if (s.custom && typeof s.custom === "object") {
       ["eLen", "eFlip", "cLen", "cFlip"].forEach(function (k) {
         if (typeof s.custom[k] === "string") d.custom[k] = s.custom[k].slice(0, 24);
@@ -320,6 +362,7 @@
       /* 展开图皮肤 / 大小 / 打乱颜色（v2.2.0-D） */
       if (typeof o.netZoom === "number" && isFinite(o.netZoom)) opt.netZoom = clamp(o.netZoom, 0.7, 2);
       if (["glass", "default", "rounded", "outline"].indexOf(o.netSkin) >= 0) opt.netSkin = o.netSkin;
+      if (o.netMode === "3d" || o.netMode === "flat") opt.netMode = o.netMode;
       if (typeof o.scrColor === "string") opt.scrColor = o.scrColor;
       /* 个性化：整存整取。**必须在这里回读** —— saveOpt() 是整对象覆盖，
          不回读的话定时器任意一次 saveOpt 都会把已存的个性化配置抹成 null。 */
@@ -341,8 +384,33 @@
      - 角块翻色专项：3-5 个角需要扭色（≥3 角才能组成一组扭色公式）。 */
   function scrCfgOf() {
     var scr = (opt.bld && opt.bld.scr) || defaultScr();
-    if (scr.mode === "edge") return { cLen: "0", type: "edge" };
-    if (scr.mode === "corner") return { eLen: "0", type: "corner" };
+    var b = opt.bld || {};
+    /* 出题与解法必须共用同一套缓冲 / 编码口径。此前生成器永远按 UF/UFR +
+       色相借位出题，而解法按用户自己的 edgeBuffer/cornerBuffer 读码，
+       两边对不上时翻色与借位都会错位。字母缓冲由 SPOON.normEdgeBuf 识别。 */
+    var common = {
+      edgeBuf: b.edgeBuffer || "A",
+      cornerBuf: b.cornerBuffer || "J",
+      eOrientFlag: b.edgeOrientFlag ? 1 : 0,
+      cOrientFlag: b.cornerOrientFlag ? 1 : 0,
+      eSkipCycleNum: b.edgeSkip ? 1 : 0,
+      cSkipCycleNum: b.cornerSkip ? 1 : 0
+    };
+    /* v2.6.7：翻色数量判定口径。默认 separate = 按卷面实际翻色块数出题
+       （对齐三盲助手与自家题纸：棱≤11/角≤7、不含缓冲、含缓冲的三轮换也算）；
+       merge = 彳亍传统「并入编码、按低色字母数」。棱角统一一个口径。 */
+    var flipMode = scr.flipMode === "merge" ? "merge" : "separate";
+    function withFlipMode(cfg) {
+      cfg.eFlipMode = flipMode;
+      cfg.cFlipMode = flipMode;
+      return cfg;
+    }
+    function withCommon(cfg) {
+      for (var k in common) if (Object.prototype.hasOwnProperty.call(common, k)) cfg[k] = common[k];
+      return cfg;
+    }
+    if (scr.mode === "edge") return withCommon({ cLen: "0", type: "edge" });
+    if (scr.mode === "corner") return withCommon({ eLen: "0", type: "corner" });
     if (scr.mode === "custom") {
       var c = scr.custom || {}, cfg = {};
       if (c.eLen) cfg.eLen = c.eLen;
@@ -351,18 +419,25 @@
       if (c.cFlip) cfg.cFlip = c.cFlip;
       if (c.ePar) cfg.eParity = "odd";
       if (c.cPar) cfg.cParity = "odd";
+      withFlipMode(cfg);
       cfg.type = "custom";
-      return cfg;
+      return withCommon(cfg);
     }
     if (scr.mode === "preset") {
-      if (scr.preset === "parity-flip") return { eParity: "odd", eFlip: "1-2", type: "parity-flip" };
-      if (scr.preset === "float-multi") return { eSmall: "1-2", eLen: "10-16", type: "float-multi" };
-      if (scr.preset === "corner-twist") return { cFlip: "3-5", type: "corner-twist" };
+      var p = presetById(scr.preset);
+      if (!p) return null;
+      var cfg = {};
+      for (var k in p.cfg) if (Object.prototype.hasOwnProperty.call(p.cfg, k)) cfg[k] = p.cfg[k];
+      withFlipMode(cfg);
+      cfg.type = p.id;
+      return withCommon(cfg);
     }
     return null;
   }
-  /* 定向生成一条；引擎缺失 / 参数不合法 / 试尽未命中都返回 null（调用方回落常规随机） */
+  /* 定向生成一条；引擎缺失 / 参数不合法 / 试尽未命中都返回 null（调用方回落常规随机）。
+     回落原因写进 genIssue，避免"设了翻色却没翻色"这种静默失败。 */
   function genTargetedScramble() {
+    genIssue = "";
     if (!window.BldCore || !window.BldCore.createTargeted) return null;
     var spec = scrCfgOf();
     if (!spec) return null;
@@ -370,13 +445,17 @@
     try {
       var it = window.BldCore.createTargeted(spec).next();
       if (it && it.text && !it.dup) return { text: it.text, type: type };
-    } catch (e) { /* validateBldCfg 报错：回落常规 */ }
+      genIssue = "这组参数在尝试次数内没有命中，已改用常规打乱";
+    } catch (e) {
+      genIssue = "参数写法不合法：" + (e && e.message ? e.message : "请检查区间与上限");
+    }
     return null;
   }
 
   /* ---------- 打乱 ---------- */
   function newScramble() {
     if (review) return;   /* 复盘模式：打乱已锁定（换打乱按钮 / N 键 / 题型切换都不换题） */
+    answerPeek = false;   /* 换题后收起临时答案，避免下一把直接被看到 */
     if (opt.manual && opt.event !== "bld") { liveScramble = curScramble; renderScramble(); return; }
     if (opt.event === "bld") {
       if (!opt.bld) opt.bld = defaultBld();
@@ -386,6 +465,15 @@
         curScramble = tgt.text;
         curScrType = tgt.type;
       } else {
+        /* 定向失败不能静默：把原因留在参数面板的提示行，并打控制台日志，
+           用户点「组合 / 预设」重新展开时就能看到为什么没按自己的参数出题。 */
+        if (genIssue) {
+          if (els.scrCfgHint) {
+            els.scrCfgHint.textContent = genIssue;
+            els.scrCfgHint.classList.add("is-warn");
+          }
+          try { console.warn("[3BLD] " + genIssue); } catch (e) {}
+        }
         var len = clamp(parseInt(opt.bld.len, 10) || 20, 12, 30);
         /* 三盲用三阶 WCA 风格打乱；解法按用户坐标系算出（不进 csTimer TXT 导出） */
         curScramble = window.TimerScramble
@@ -490,7 +578,8 @@
     }
     try {
       window.drawScrambleNet(curBld.orientedScramble, els.bldNet, "white-green", 3, netOpts());
-      if (cap) cap.textContent = curBld.orientationLabel + " 展开图";
+      if (cap) cap.textContent = curBld.orientationLabel + (opt.netMode === "3d" ? " 3D 图" : " 展开图");
+      render3DNet(curBld.orientedScramble);
     } catch (e) {
       if (cap) cap.textContent = "展开图渲染失败";
     }
@@ -519,12 +608,30 @@
     if (!curScramble) { if (cap) cap.textContent = "展开图"; return; }
     try {
       window.drawScrambleNet(curScramble, els.bldNet, "white-green", netSizeOf(opt.event), netOpts());
-      if (cap) cap.textContent = def.label + "打乱展开图";
+      if (cap) cap.textContent = def.label + (opt.netMode === "3d" ? "打乱 3D 图" : "打乱展开图");
+      render3DNet(curScramble);
     } catch (e) {
       if (cap) cap.textContent = "展开图渲染失败";
     }
   }
 
+  /* v2.6.5 静态 2D 伪 3D 图：与展开图并排同一位置，按模式二选一显示。
+     只在 3D 模式下绘制，避免每次换题都多算一遍投影。 */
+  function render3DNet(alg) {
+    if (opt.netMode !== "3d" || !els.bldNet3d || !alg) return;
+    if (typeof window.drawScramble3D !== "function") return;
+    try { window.drawScramble3D(alg, els.bldNet3d, netSizeOf(opt.event)); } catch (e) {}
+  }
+  function applyNetMode() {
+    var is3d = opt.netMode === "3d";
+    if (els.bldNet) els.bldNet.hidden = is3d;
+    if (els.bldNet3d) els.bldNet3d.hidden = !is3d;
+    if (els.netSwitch) {
+      els.netSwitch.querySelectorAll("[data-net-mode]").forEach(function (b) {
+        b.classList.toggle("is-active", b.dataset.netMode === opt.netMode);
+      });
+    }
+  }
   /* 统一入口：按当前项目把展开图画到同一块 canvas 上。
      所有项目（三阶 / 二阶 / 三盲）都要有展开图 —— 之前只有三盲有。 */
   function renderNet() {
@@ -614,8 +721,10 @@
                bldRow("棱翻色", codeHtml(b.flip, null));
     var right = bldRow("角读码", codeHtml(b.corner, b.cornerRoles)) +
                 bldRow("角翻色", codeHtml(b.twist, null));
+    /* v2.6.5：左右两列各自成卡并加小标题，避免「一整块里挤四行」的观感。 */
     var html = (left || right)
-      ? '<div class="tm-bld__side">' + left + '</div><div class="tm-bld__side">' + right + "</div>"
+      ? '<div class="tm-bld__side"><span class="tm-bld__side-title">棱块 · EDGE</span>' + left +
+        '</div><div class="tm-bld__side"><span class="tm-bld__side-title">角块 · CORNER</span>' + right + "</div>"
       : "";
     html += bldRow("奇偶", typeof _parityTxt === "string" ? S.escapeHtml(_parityTxt) : String(_parityTxt));
     els.bldRows.innerHTML = html;
@@ -640,7 +749,8 @@
     }
     try {
       window.drawScrambleNet(b.orientedScramble, els.bldNet, "white-green", 3, netOpts());
-      if (cap) cap.textContent = (b.orientationLabel || "") + " 展开图";
+      if (cap) cap.textContent = (b.orientationLabel || "") + (opt.netMode === "3d" ? " 3D 图" : " 展开图");
+      render3DNet(b.orientedScramble);
     } catch (e) {
       if (cap) cap.textContent = "展开图渲染失败";
     }
@@ -657,6 +767,15 @@
      用 body 类而不是 CSS :has()，老内核也能兼容。 */
   function syncDrawerBldClass() {
     document.body.classList.toggle("tm-drawer-bld", !!(els.bld && !els.bld.hidden));
+    /* v2.6.7：读码块显隐会改变「上展开图 / 下读码块」的分栏高度（见 timer.css 的
+       tm-drawer-bld 规则），而 3D 图的画布尺寸是 drawScramble3D 按容器可用高度
+       一次算好写进内联 style 的 —— 只切 class 不重绘，3D 图仍按切换前的整列高度
+       留着（实测 678px，占视口 75%），读码块一出现就把上方布局顶变形。
+       这里在 class 切换后强制重算一次；2D 展开图由 CSS 的 height:auto 跟随，无需处理。 */
+    if (opt.netMode === "3d" && els.bldNet3d && !els.bldNet3d.hidden) {
+      var alg = (opt.event === "bld" && curBld) ? curBld.orientedScramble : curScramble;
+      if (alg) { try { els.bldNet3d._sig3d = null; } catch (e) {} render3DNet(alg); }
+    }
   }
   function applyBldReveal() {
     if (opt.event !== "bld" || !els.bld) { if (els.bld) els.bld.hidden = true; return; }
@@ -667,8 +786,9 @@
        viewingSolve 残留为 true → 整个显隐赋值被跳过 → 复盘里依旧看不到整把解法（线上二次反馈）。
        这里把 review 提到守卫之前直接处理，任何残留状态都强制露出。 */
     if (review) { els.bld.hidden = false; return; }
-    var show = !showAfter || state === "confirm";
+    var show = !showAfter || state === "confirm" || answerPeek;
     if (!viewingSolve) els.bld.hidden = !show;   /* 查看历史时强制显示，不受显示时机限制 */
+    if (els.bldPeek) els.bldPeek.textContent = answerPeek ? "收起答案" : "看答案";
   }
 
   /* 点击历史成绩 → 整块打乱区（公式 + 展开图）切换为该把的打乱，解法面板同步显示那一把的解法。
@@ -818,8 +938,10 @@
     var mobile = window.matchMedia('(max-width: 600px)').matches;
     var isBld = opt.event === 'bld';
     var inHost = els.bldParams.parentElement === els.settingsBldHost;
-    /* 仅在「手机端 + 三盲」时把它放进设置；其余情况还原到主流程 */
-    if (els.settingsBldH) els.settingsBldH.hidden = !(mobile && isBld);
+    /* v2.6.5：「三盲参数」升级为「参数设置」，分区常驻，内容按项目填充；
+       目前只有三盲内容，其余项目陆续往里加。 */
+    if (els.settingsParamH) els.settingsParamH.hidden = false;
+    if (els.settingsParamHost) els.settingsParamHost.hidden = !isBld;
     if (els.settingsBldHost) els.settingsBldHost.hidden = !(mobile && isBld);
     if (mobile && isBld) {
       if (!inHost) {
@@ -841,6 +963,42 @@
     }
   }
 
+  /* v2.6.5：打开设置时把主界面的题型条 + 组合参数面板整体搬进「参数设置」，
+     关闭后原样搬回。复用同一批 DOM 和同一份 opt，避免出现两套控件需要同步。
+     主界面题型条在设置关闭后依旧保留，切换依然方便。 */
+  var scrCfgHome = null;
+  function relocateScrCfg(toSettings) {
+    if (!els.scrtypes || !els.scrtypeCfg || !els.settingsScrHost) return;
+    if (opt.event !== 'bld') toSettings = false;
+    if (toSettings === scrCfgInSettings) return;
+    if (toSettings) {
+      if (!scrCfgHome) {
+        scrCfgHome = {
+          parent: els.scrtypes.parentElement,
+          anchor: els.scrtypeCfg.nextElementSibling
+        };
+      }
+      els.settingsScrHost.appendChild(els.scrtypes);
+      els.settingsScrHost.appendChild(els.scrtypeCfg);
+      els.scrtypes.hidden = false;
+      scrCfgInSettings = true;
+      syncScrtypeUI();
+    } else {
+      if (scrCfgHome) {
+        var anchor = scrCfgHome.anchor;
+        if (anchor && anchor.parentElement === scrCfgHome.parent) {
+          scrCfgHome.parent.insertBefore(els.scrtypes, anchor);
+          scrCfgHome.parent.insertBefore(els.scrtypeCfg, anchor);
+        } else {
+          scrCfgHome.parent.appendChild(els.scrtypes);
+          scrCfgHome.parent.appendChild(els.scrtypeCfg);
+        }
+      }
+      scrCfgInSettings = false;
+      syncScrtypeUI();
+    }
+  }
+
   /* 三盲参数面板：收起后只留一行摘要，点标题展开 */
   function applyBldCollapse() {
     var collapsed = opt.bldCollapsed !== false;
@@ -851,7 +1009,7 @@
     /* 工具带按钮自报状态：折叠时提示可展开，展开时提示可收起 */
     if (els.bldOpen) {
       els.bldOpen.setAttribute("aria-expanded", String(!collapsed));
-      els.bldOpen.textContent = collapsed ? "盲参数 ▸" : "盲参数 ▾";
+      els.bldOpen.textContent = collapsed ? "参数设置 ▸" : "参数设置 ▾";
     }
     renderBldSummary();
   }
@@ -869,7 +1027,7 @@
     /* 定向题型生效时在摘要尾追加题型名，一眼看出这把是什么专项 */
     var scr = b.scr || {};
     var tail = (b.floatBuffer ? " · 浮动" : "") +
-      (scr.mode && scr.mode !== "normal" ? " · " + (SCRTYPE_LABELS[curScrType] || "常规") : "");
+      (scr.mode && scr.mode !== "normal" ? " · " + scrTypeLabel(curScrType) : "");
     els.bldSummary.textContent = orient + " · 棱 " + b.edgeBuffer + "/" + b.edgeOrder +
       " · 角 " + b.cornerBuffer + "/" + b.cornerOrder + tail;
   }
@@ -884,13 +1042,16 @@
     }
     if (els.scrtypePreset) {
       /* v2.3.1：预设下拉不再常驻——点「预设」才就地展开，选完自动收起 */
-      els.scrtypePreset.hidden = !(scr.mode === "preset" && scrPanelOpen);
+      els.scrtypePreset.hidden = !(scr.mode === "preset" && (scrPanelOpen || scrCfgInSettings));
       els.scrtypePreset.value = scr.preset;
+    }
+    if (els.scrFlipMode) {
+      els.scrFlipMode.value = scr.flipMode === "merge" ? "merge" : "separate";
     }
     if (els.scrtypeCfg) {
       /* v2.3.1：组合配置同样按「展开态」控制，而不是 mode === custom；
          否则应用出题后仍会一直挂在界面上挡住打乱与计时区 */
-      els.scrtypeCfg.hidden = !(scr.mode === "custom" && scrPanelOpen);
+      els.scrtypeCfg.hidden = !(scr.mode === "custom" && (scrPanelOpen || scrCfgInSettings));
       if (scr.mode === "custom") {
         var c = scr.custom;
         if (els.scrELen) els.scrELen.value = c.eLen;
@@ -902,6 +1063,61 @@
       }
     }
   }
+  /* v2.6.5：预设下拉与管理列表。内置三套 + 用户自建，自建项随 opt 云同步。 */
+  function escText(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function presetSummary(cfg) {
+    var parts = [];
+    [["eLen", "棱"], ["eFlip", "棱翻"], ["cLen", "角"], ["cFlip", "角翻"],
+     ["eSmall", "棱小环"], ["cSmall", "角小环"]].forEach(function (p) {
+      if (cfg[p[0]]) parts.push(p[1] + " " + cfg[p[0]]);
+    });
+    if (cfg.eParity) parts.push("棱奇偶");
+    if (cfg.cParity) parts.push("角奇偶");
+    return parts.join(" · ") || "不限";
+  }
+  function customToCfg() {
+    /* 直接读组合面板当前输入，用户不必先点「应用出题」也能把刚调好的参数存下来。 */
+    var cfg = {};
+    var val = function (el) { return el ? String(el.value || "").trim() : ""; };
+    var eLen = val(els.scrELen), eFlip = val(els.scrEFlip),
+        cLen = val(els.scrCLen), cFlip = val(els.scrCFlip);
+    if (eLen) cfg.eLen = eLen;
+    if (eFlip) cfg.eFlip = eFlip;
+    if (cLen) cfg.cLen = cLen;
+    if (cFlip) cfg.cFlip = cFlip;
+    if (els.scrEPar && els.scrEPar.checked) cfg.eParity = "odd";
+    if (els.scrCPar && els.scrCPar.checked) cfg.cParity = "odd";
+    return cfg;
+  }
+  function renderPresetUI() {
+    var scr = (opt.bld && opt.bld.scr) || defaultScr();
+    var all = BUILTIN_PRESETS.concat(scr.presets || []);
+    if (!presetById(scr.preset)) scr.preset = BUILTIN_PRESETS[0].id;
+    if (els.scrtypePreset) {
+      els.scrtypePreset.innerHTML = all.map(function (p) {
+        return '<option value="' + escText(p.id) + '">' + escText(p.name) + "</option>";
+      }).join("");
+      els.scrtypePreset.value = scr.preset;
+    }
+    if (els.presetList) {
+      els.presetList.innerHTML = all.map(function (p) {
+        var builtin = BUILTIN_PRESETS.some(function (b) { return b.id === p.id; });
+        return '<div class="tm-preset-item' + (scr.preset === p.id ? " is-active" : "") +
+          '" data-id="' + escText(p.id) + '">' +
+          '<span class="tm-preset-item__name">' + escText(p.name) + "</span>" +
+          '<span class="tm-preset-item__cfg">' + escText(presetSummary(p.cfg)) + "</span>" +
+          (builtin ? '<span class="tm-preset-item__badge">内置</span>' :
+            '<button type="button" class="btn btn--sm btn--ghost" data-act="rename">改名</button>' +
+            '<button type="button" class="btn btn--sm btn--ghost" data-act="del">删除</button>') +
+          "</div>";
+      }).join("");
+    }
+  }
+
   /* 题型变更后重出一把（仅 idle；跑表 / 确认中不打断计时流程） */
   function scrTypeReapply() {
     if (opt.event === "bld" && state === "idle" && !viewingSolve && !review) newScramble();
@@ -1188,7 +1404,7 @@
       edgeRoles: curBld.edgeRoles || null, cornerRoles: curBld.cornerRoles || null,
       parity: curBld.parity, complexity: curBld.complexity,
       difficulty: curBld.difficulty,
-      scrType: SCRTYPE_LABELS[curScrType] || "常规",
+      scrType: scrTypeLabel(curScrType),
       dnfReason: pendingPenalty === "DNF" ? pendingDnfReason || "other" : ""
     };
     if (window.BLDEngine && window.BLDEngine.bldMetrics && curBld.difficulty) {
@@ -2732,7 +2948,9 @@
      大小走 CSS 变量 --tm-net-zoom 缩放容器宽，canvas 自适应跟随（手机断点仍用固定宽不受影响）。 */
   var NET_SKINS = ["glass", "default", "rounded", "outline"];
   function netOpts() {
-    return { plate: opt.netSkin === "default" ? "solid" : "none", skin: opt.netSkin };
+    /* v2.6.5：所有皮肤一律不画实心底板 —— CSS 也已把 canvas 底改为透明。
+       只留贴纸 + 描边，展开图直接融进页面底色。 */
+    return { plate: "none", skin: opt.netSkin };
   }
   function applyNetStyle() {
     var r = document.documentElement;
@@ -2793,10 +3011,14 @@
     syncNetSettingsUI();
     /* 个性化面板：每次打开设置都把控件同步成当前配置（换设备同步下来后尤其重要） */
     if (window.TimerPersonal && window.TimerPersonal.sync) window.TimerPersonal.sync();
+    relocateScrCfg(true);
     els.settingsModal.hidden = false;
     if (els.settingsBtn) els.settingsBtn.blur();
   }
-  function closeSettings() { els.settingsModal.hidden = true; }
+  function closeSettings() {
+    relocateScrCfg(false);
+    els.settingsModal.hidden = true;
+  }
 
   /* 「观察」开关：15 秒 WCA 观察 ↔ 不用观察（空格直接起停）。
      三盲时由 applyEventUI 强制设为 0，silent=true 跳过持久化以免覆盖用户的速拧偏好。 */
@@ -3795,7 +4017,8 @@
       inspectSeg: $("tm-inspect-seg"), inspectLabel: $("tm-inspect-label"),
       settingsInspectWrap: $("tm-settings-inspect-wrap"),
       settingsManualWrap: $("tm-settings-manual-wrap"),
-      settingsBldHost: $("tm-settings-bld-host"), settingsBldH: $("tm-settings-bld-h"),
+      settingsBldHost: $("tm-settings-bld-host"), settingsParamH: $("tm-settings-param-h"),
+      settingsParamHost: $("tm-settings-param-host"), settingsScrHost: $("tm-settings-scr-host"),
       fontScramble: $("tm-font-scramble"), fontScrambleVal: $("tm-font-scramble-val"),
       fontTime: $("tm-font-time"), fontTimeVal: $("tm-font-time-val"),
       netZoom: $("tm-net-zoom"), netZoomVal: $("tm-net-zoom-val"),
@@ -3806,8 +4029,9 @@
       bldParamsToggle: $("tm-bld-collapse"), bldBody: $("tm-bld-body"), bldSummary: $("tm-bld-summary"),
       bldOpen: $("tm-bld-open"),
       bldNetSide: $("tm-bld-net-side"),
-      bldRows: $("tm-bld-rows"), bldCopy: $("tm-bld-copy"),
-      bldNet: $("tm-bld-net"), bldNetCap: $("tm-bld-net-cap"), bldDiff: $("tm-bld-diff"),
+      bldRows: $("tm-bld-rows"), bldCopy: $("tm-bld-copy"), bldPeek: $("tm-bld-peek"),
+      bldNet: $("tm-bld-net"), bldNet3d: $("tm-bld-net3d"), netSwitch: $("tm-net-switch"),
+      bldNetCap: $("tm-bld-net-cap"), bldDiff: $("tm-bld-diff"),
       orientSel: $("tm-bld-orient"), lenInput: $("tm-bld-len"),
       ebuf: $("tm-bld-ebuf"), eorder: $("tm-bld-eorder"),
       eorient: $("tm-bld-eorient"), eskip: $("tm-bld-eskip"),
@@ -3820,8 +4044,13 @@
       scrELen: $("tm-scr-elen"), scrEFlip: $("tm-scr-eflip"),
       scrCLen: $("tm-scr-clen"), scrCFlip: $("tm-scr-cflip"),
       scrEPar: $("tm-scr-epar"), scrCPar: $("tm-scr-cpar"),
+      scrFlipMode: $("tm-scr-flipmode"),
       scrApply: $("tm-scr-apply"), scrCfgHint: $("tm-scr-cfg-hint"),
       scrCfgClose: $("tm-scr-cfg-close"),
+      /* v2.6.5 自定义预设 */
+      presetManage: $("tm-preset-manage"), presetModal: $("tm-preset-modal"),
+      presetClose: $("tm-preset-close"), presetList: $("tm-preset-list"),
+      presetName: $("tm-preset-name"), presetAdd: $("tm-preset-add"), presetTip: $("tm-preset-tip"),
       bldReset: $("tm-bld-reset"), bldWarn: $("tm-bld-warn"),
       bldAnalysis: $("tm-bld-analysis"),
       /* 分段计时与步数配置 */
@@ -3853,7 +4082,7 @@
     };
     if (!els.stage) return;
 
-    loadData(); loadOpt(); applyFontScale(); applyNetStyle(); syncNetSettingsUI();
+    loadData(); loadOpt(); applyFontScale(); applyNetStyle(); applyNetMode(); syncNetSettingsUI();
     /* 字体/图标加载完再量一次左栏工具面板高度（首帧量到的是回退字体下的行高） */
     if (document.readyState === "complete") setTimeout(scheduleSideHeight, 60);
     else window.addEventListener("load", function () { setTimeout(scheduleSideHeight, 60); });
@@ -4134,6 +4363,18 @@
           renderNet();     /* canvas 宽在绘制时按容器实测，容器变宽后必须重画才真的变大 */
         });
       }
+      /* v2.6.5：展开图 / 3D 图切换 */
+      if (els.netSwitch) {
+        els.netSwitch.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-net-mode]");
+          if (!btn) return;
+          opt.netMode = btn.dataset.netMode === "3d" ? "3d" : "flat";
+          saveOpt();
+          applyNetMode();
+          renderNet();   /* 切到 3D 时才真正绘制，换模式后需要重画 */
+          btn.blur();
+        });
+      }
       if (els.netSkinSeg) {
         els.netSkinSeg.addEventListener("click", function (e) {
           var btn = e.target.closest("[data-skin]");
@@ -4404,6 +4645,12 @@
     });
     if (els.bldReset) els.bldReset.addEventListener("click", function () { resetBld(); els.bldReset.blur(); });
     if (els.bldCopy) els.bldCopy.addEventListener("click", function () { copyBld(); });
+    /* v2.6.5「看答案」：临时露出整把读码，不改动用户设定的显示时机；换题自动复位。 */
+    if (els.bldPeek) els.bldPeek.addEventListener("click", function () {
+      answerPeek = !answerPeek;
+      updateBldReveal();
+      this.blur();
+    });
     if (els.replayReturn) els.replayReturn.addEventListener("click", function () { exitSolveView(); renderList(); els.replayReturn.blur(); });
     /* 分段计时开关 + 步数估算配置 */
     [els.bldSplit, els.stepEdge, els.stepCorner, els.stepFlip, els.stepTwist, els.stepParity].forEach(function (el) {
@@ -4471,6 +4718,17 @@
       scrTypeReapply();
       this.blur();
     });
+    /* v2.6.7：翻色口径切换后立即保存并按新口径重出一题（仅 idle，不打断跑表）。
+       separate=卷面翻色块数、merge=彳亍并入编码；切换对组合与预设都生效。 */
+    if (els.scrFlipMode) els.scrFlipMode.addEventListener("change", function () {
+      if (!opt.bld) return;
+      opt.bld.scr.flipMode = this.value === "merge" ? "merge" : "separate";
+      saveOpt();
+      scrPanelOpen = false;
+      syncScrtypeUI();
+      scrTypeReapply();
+      this.blur();
+    });
     if (els.scrApply) els.scrApply.addEventListener("click", function () {
       if (!opt.bld) return;
       var c = opt.bld.scr.custom;
@@ -4506,6 +4764,101 @@
       syncScrtypeUI();
       this.blur();
     });
+
+    /* v2.6.5：自定义预设 —— 打开 / 关闭管理弹层 */
+    var presetEditingId = null;
+    function openPresetModal() {
+      presetEditingId = null;
+      if (els.presetName) els.presetName.value = "";
+      if (els.presetAdd) els.presetAdd.textContent = "存为预设";
+      if (els.presetTip) els.presetTip.textContent = "";
+      renderPresetUI();
+      if (els.presetModal) els.presetModal.hidden = false;
+    }
+    function closePresetModal() {
+      if (els.presetModal) els.presetModal.hidden = true;
+    }
+    if (els.presetManage) els.presetManage.addEventListener("click", function () {
+      openPresetModal(); this.blur();
+    });
+    if (els.presetClose) els.presetClose.addEventListener("click", closePresetModal);
+    if (els.presetModal) els.presetModal.addEventListener("click", function (e) {
+      if (e.target && e.target.dataset && e.target.dataset.close) closePresetModal();
+    });
+    if (els.presetAdd) els.presetAdd.addEventListener("click", function () {
+      if (!opt.bld) return;
+      var scr = opt.bld.scr;
+      var name = els.presetName ? els.presetName.value.trim().slice(0, 24) : "";
+      if (!name) {
+        if (els.presetTip) { els.presetTip.textContent = "请先给预设取个名字"; els.presetTip.classList.add("is-warn"); }
+        return;
+      }
+      if (presetEditingId) {
+        var editing = findUserPreset(presetEditingId);
+        if (editing) {
+          editing.name = name;
+          if (els.presetTip) els.presetTip.textContent = "已改名：" + name;
+        }
+        presetEditingId = null;
+        if (els.presetAdd) els.presetAdd.textContent = "存为预设";
+      } else {
+        var id = "u" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        if (!Array.isArray(scr.presets)) scr.presets = [];
+        if (scr.presets.length >= 30) {
+          if (els.presetTip) { els.presetTip.textContent = "预设最多 30 个，请先删除不用的"; els.presetTip.classList.add("is-warn"); }
+          return;
+        }
+        scr.presets.push({ id: id, name: name, cfg: customToCfg() });
+        scr.preset = id;
+        if (els.presetTip) { els.presetTip.classList.remove("is-warn"); els.presetTip.textContent = "已保存：" + name; }
+      }
+      if (els.presetName) els.presetName.value = "";
+      saveOpt();
+      renderPresetUI();
+      syncScrtypeUI();
+      if (els.presetList) els.presetList.scrollTop = 0;
+    });
+    if (els.presetList) els.presetList.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      var item = e.target.closest(".tm-preset-item");
+      if (!item) return;
+      var id = item.dataset.id;
+      var scr = opt.bld && opt.bld.scr;
+      if (!scr) return;
+      if (btn && btn.dataset.act === "rename") {
+        var p = findUserPreset(id);
+        if (!p) return;
+        presetEditingId = id;
+        if (els.presetName) { els.presetName.value = p.name; els.presetName.focus(); }
+        if (els.presetAdd) els.presetAdd.textContent = "保存修改";
+        if (els.presetTip) els.presetTip.textContent = "改名后点「保存修改」";
+        return;
+      }
+      if (btn && btn.dataset.act === "del") {
+        if (!window.confirm("删除这个预设？")) return;
+        scr.presets = (scr.presets || []).filter(function (x) { return x.id !== id; });
+        if (scr.preset === id) scr.preset = BUILTIN_PRESETS[0].id;
+        if (presetEditingId === id) {
+          presetEditingId = null;
+          if (els.presetAdd) els.presetAdd.textContent = "存为预设";
+          if (els.presetName) els.presetName.value = "";
+        }
+        saveOpt();
+        renderPresetUI();
+        scrTypeReapply();
+        return;
+      }
+      /* 点整行 = 选用该预设出题 */
+      scr.preset = id;
+      scr.mode = "preset";
+      scrPanelOpen = false;
+      saveOpt();
+      renderPresetUI();
+      syncScrtypeUI();
+      scrTypeReapply();
+      closePresetModal();
+    });
+    renderPresetUI();
     applyEventUI();
     applyBldCollapse();
     renderBldSummary();

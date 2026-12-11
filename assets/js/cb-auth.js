@@ -42,14 +42,57 @@
      cb-config 配了 supabaseProxyUrl 时，启动先并行探测「直连 + 代理」谁能通，
      通谁用谁（直连优先），并把结果记在 localStorage，下次直接用不重复探测。 */
   var BASE_MEM_KEY = 'cb_auth_base';
+  var BASE_MODE_KEY = 'cb_auth_base_mode';       /* auto | direct | proxy —— 换设备登录失败时可手动切通道 */
+  var PENDING_KEY = 'cb_auth_pending_v1';        /* 待验证码句柄：刷新页面后仍可输码 */
+  var PENDING_TTL = 15 * 60 * 1000;
 
   function normBase(u) { return String(u || '').replace(/\/+$/, ''); }
+
+  function baseMode() {
+    try {
+      var m = global.localStorage.getItem(BASE_MODE_KEY) || 'auto';
+      return (m === 'direct' || m === 'proxy') ? m : 'auto';
+    } catch (e) { return 'auto'; }
+  }
+
   function bases() {
     var c = cfg();
     var list = [];
+    var mode = baseMode();
+    if (mode === 'direct') {
+      if (c.supabaseUrl) list.push(normBase(c.supabaseUrl));
+      return list;
+    }
+    if (mode === 'proxy') {
+      if (c.supabaseProxyUrl) list.push(normBase(c.supabaseProxyUrl));
+      return list;
+    }
     if (c.supabaseUrl) list.push(normBase(c.supabaseUrl));
     if (c.supabaseProxyUrl) list.push(normBase(c.supabaseProxyUrl));
     return list;
+  }
+
+  function savePending(p) {
+    try { global.localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+  function loadPending() {
+    var raw = '';
+    try { raw = global.localStorage.getItem(PENDING_KEY) || ''; } catch (e) { return null; }
+    if (!raw) return null;
+    try {
+      var p = JSON.parse(raw);
+      if (!p || !p.account || !p.channel || !p.ts || Date.now() - p.ts > PENDING_TTL) {
+        global.localStorage.removeItem(PENDING_KEY);
+        return null;
+      }
+      return { channel: p.channel, account: p.account };
+    } catch (e) {
+      try { global.localStorage.removeItem(PENDING_KEY); } catch (e2) {}
+      return null;
+    }
+  }
+  function clearPending() {
+    try { global.localStorage.removeItem(PENDING_KEY); } catch (e) {}
   }
 
   /** 探测单个入口：GET <base>/auth/v1/health（带 apikey，否则 401 会误判为不通） */
@@ -354,7 +397,8 @@
           options: { shouldCreateUser: true }
         }).then(function (r) {
           if (r && r.error) throw r.error;          /* 原样抛出，交给外层 friendly() 翻译 */
-          state.pending = { channel: ch, account: acc };
+          state.pending = { channel: ch, account: acc, ts: Date.now() };
+          savePending(state.pending);
           return r && r.data;
         });
       }).catch(function (e) {
@@ -367,7 +411,9 @@
      * @param {string} token 验证码
      */
     verifyCode: function (token) {
-      if (!state.pending) return Promise.reject(new Error('请先获取验证码'));
+      /* 用户收到邮件后可能刷新过页面（或切到别的标签），内存句柄会丢 —— 从 localStorage 恢复 */
+      if (!state.pending) state.pending = loadPending();
+      if (!state.pending) return Promise.reject(new Error('请先获取验证码（若刚刷新过页面，请重新获取）'));
       var pending = state.pending;
       var code = String(token || '').trim();
       if (!/^\d{4,10}$/.test(code)) return Promise.reject(new Error('请输入验证码（4-10 位数字）'));
@@ -399,6 +445,7 @@
         throw err;
       }).then(function (r) {
         state.pending = null;
+        clearPending();
         return refresh().then(function () { emit(); return state.user; });
       }).catch(function (e) {
         throw new Error(friendly(e));
@@ -442,6 +489,58 @@
       });
     },
 
+    /**
+     * 重置密码邮件（换设备登录时忘记密码的自救入口）。
+     * 注意：Supabase 免费邮件服务同样受「仅团队成员 + 每小时 2 封」限制，
+     * 发不出去时界面会给出改用验证码登录的提示。
+     */
+    resetPassword: function (email) {
+      var acc = normEmail(email);
+      if (!RE_EMAIL.test(acc)) return Promise.reject(new Error('请填写正确的邮箱地址'));
+      return ensure().then(function (client) {
+        return client.auth.resetPasswordForEmail(acc).then(function (r) {
+          if (r && r.error) throw r.error;
+          return true;
+        });
+      }).catch(function (e) { throw new Error(friendly(e)); });
+    },
+
+    /** 当前通道模式：auto 直连优先 / direct 只走直连 / proxy 只走代理 */
+    baseMode: baseMode,
+    /** 手动切通道（换设备登录不上时自检用）——重建 client，避免沿用旧入口 */
+    setBaseMode: function (mode) {
+      mode = (mode === 'direct' || mode === 'proxy') ? mode : 'auto';
+      try { global.localStorage.setItem(BASE_MODE_KEY, mode); } catch (e) {}
+      try { global.localStorage.removeItem(BASE_MEM_KEY); } catch (e) {}
+      state.base = '';
+      state.client = null;
+      state.clientBase = '';
+      return mode;
+    },
+
+    /**
+     * 一键复制的排障信息：不含密钥，只有通道 / 网络状态 / SDK / 最近错误。
+     * 换设备登录失败时贴出来能快速分清「网络不通」还是「账号/验证码问题」。
+     */
+    diagnostics: function () {
+      var c = cfg();
+      return {
+        time: new Date().toISOString(),
+        href: location.href,
+        ua: navigator.userAgent || '',
+        sdk: (global.supabase && global.supabase.createClient) ? 'loaded' : 'not-loaded',
+        baseMode: baseMode(),
+        activeBase: state.base || '(未探测)',
+        direct: normBase(c.supabaseUrl) || '(未配置)',
+        proxy: normBase(c.supabaseProxyUrl) || '(未配置)',
+        online: navigator.onLine !== false,
+        secure: (window.isSecureContext === true || location.protocol === 'https:' ||
+                 location.hostname === 'localhost' || location.hostname === '127.0.0.1'),
+        loggedIn: CBAuth.isLoggedIn(),
+        lastError: state.error || ''
+      };
+    },
+
     /** 连通性自检：先选定入口（直连/代理自动二选一），再探 /auth/v1/health。
         只用于提示"网络是否通"，不阻塞登录。返回 Promise<boolean>（true = 能连上登录服务）。 */
     probe: function (timeoutMs) {
@@ -463,6 +562,7 @@
       return p.then(function () {
         state.user = null;
         state.pending = null;
+        clearPending();
         emit();
       });
     },
@@ -479,6 +579,7 @@
   };
 
   global.CBAuth = CBAuth;
+  try { state.pending = loadPending(); } catch (e) {}
 
   // 页面加载后自动恢复会话
   try {

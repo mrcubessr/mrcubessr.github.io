@@ -159,28 +159,44 @@
       }
       var remoteTs = r.data._ts || 0;
       var localTs = localStamp(p.id);   // 本机数据的真实版本（含未同步的本地改动）
-      if (!force && remoteTs <= localTs) {
-        /* alwaysMerge（课堂多端投屏）：远端时间戳不新，也可能带着别处刚加的课中计数，
-           照样做增量合并——合并是幂等的「只增」操作，不会丢本机数据 */
-        if (p.alwaysMerge) return applyRemote(p, r.data.data, { mode: 'merge', remoteTs: remoteTs });
-        setStat(p.id, { state: 'idle', lastTs: getTs(p.id) });
-        setResult(p.id, 'uptodate', '本机已是最新');
-        return { id: p.id, kind: 'uptodate', detail: '本机已是最新' };
-      }
-      // 铁律：云端是空数据而本机有数据 → 绝不应用，不用空数据抹掉本机
-      if (!force && snapEmpty(p, r.data.data)) {
-        return Promise.resolve(p.getSnapshot()).then(function (snap) {
+      /* v2.6.7：时间戳不能单独决定「谁是新版」。新电脑首次登录时，本机一个成绩
+         都没有，但页面初始化写过一次 opt（timer_options_v1），watcher 会把
+         sync_mod 打成「刚刚」—— 于是 localStamp 远大于云端旧数据的 _ts，
+         原实现据此判定「本机已是最新」直接返回，云端数据永远拉不下来
+         （实测复现：登录后成绩 0 条、引擎返回 uptodate/emptykept）。
+         本机为空而云端有数据时没有任何数据可丢，必须以云端为准。 */
+      return Promise.resolve(p.getSnapshot()).then(function (localSnap) {
+        var localEmpty = snapEmpty(p, localSnap);
+        var remoteIsEmpty = snapEmpty(p, r.data.data);
+        if (!force && localEmpty && !remoteIsEmpty) {
+          return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs })
+            .then(function (v) {
+              /* 把本机残留的 mod 戳压回云端水位，避免下次 pull 又被判「本机更新」 */
+              setMod(p.id, remoteTs);
+              return v;
+            });
+        }
+        if (!force && remoteTs <= localTs) {
+          /* alwaysMerge（课堂多端投屏）：远端时间戳不新，也可能带着别处刚加的课中计数，
+             照样做增量合并——合并是幂等的「只增」操作，不会丢本机数据 */
+          if (p.alwaysMerge) return applyRemote(p, r.data.data, { mode: 'merge', remoteTs: remoteTs });
+          setStat(p.id, { state: 'idle', lastTs: getTs(p.id) });
+          setResult(p.id, 'uptodate', '本机已是最新');
+          return { id: p.id, kind: 'uptodate', detail: '本机已是最新' };
+        }
+        // 铁律：云端是空数据而本机有数据 → 绝不应用，不用空数据抹掉本机
+        if (!force && remoteIsEmpty) {
           setStat(p.id, { state: 'idle', lastTs: getTs(p.id), error: '' });
-          if (!snapEmpty(p, snap)) {
+          if (!localEmpty) {
             setResult(p.id, 'emptykept', '云端为空，已保留本机数据');
             return { id: p.id, kind: 'emptykept', detail: '云端为空，已保留本机数据' };
           }
           setTs(p.id, remoteTs);
           setResult(p.id, 'uptodate', '本机与云端均为空');
           return { id: p.id, kind: 'uptodate', detail: '本机与云端均为空' };
-        });
-      }
-      return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs });
+        }
+        return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs });
+      });
     }).catch(function (e) {
       setStat(p.id, { state: 'error', error: e && e.message || String(e) });
       setResult(p.id, 'error', e && e.message || String(e));
@@ -219,11 +235,19 @@
           setResult(p.id, 'emptykept', '云端为空，已保留本机数据');
           return { id: p.id, kind: 'emptykept', detail: '云端为空，已保留本机数据' };
         }
-        // 铁律：本机是空数据而云端有数据 → 绝不上传，时间戳再新也不许空覆盖
+        /* 铁律：本机是空数据而云端有数据 → 绝不上传（时间戳再新也不许空覆盖）。
+           v2.6.7 修正：新电脑首次登录时，本机必然是空的（连 sync_mod 都是页面
+           初始化写 opt 时刚打的戳，比云端旧数据还"新"），原实现走到这里直接
+           emptykept 返回 → 云端数据永远拉不下来（实测复现：登录后仍 0 条成绩）。
+           正确做法是「先下载云端」，本机空没有任何数据可丢，不存在覆盖风险。 */
         if (!force && snapEmpty(p, snap) && !remoteEmpty(p, r)) {
-          setStat(p.id, { state: 'idle', lastTs: getTs(p.id), error: '' });
-          setResult(p.id, 'emptykept', '本机为空，已保留云端数据');
-          return { id: p.id, kind: 'emptykept', detail: '本机为空，已保留云端数据' };
+          return applyRemote(p, r.data.data, { mode: 'replace', remoteTs: remoteTs })
+            .then(function (v) {
+              /* 下载后把本机残留的 mod 戳对齐到云端，否则下一次 pull 仍会因
+                 mod > 远端 _ts 判定「本机更新」而跳过，形成永久卡死 */
+              setMod(p.id, Math.min(getMod(p.id), remoteTs) || remoteTs);
+              return v;
+            });
         }
         // 两边都空：无需上传，避免空文件反复互刷
         if (!force && snapEmpty(p, snap)) {
@@ -275,6 +299,25 @@
     });
   }
 
+  /* 补推「本机有未同步改动」的 scope。
+     场景：本地改动后 3 秒防抖还没到就关页 / 刷新，push 被丢掉；
+     之后每次登录或周期只 pullAll，会把状态显示成「本机已是最新」，
+     但云端其实还是旧版，这条改动就永远悬着。
+     判定用 sync_mod_* > sync_ts_*：push 成功后 ts 会追平/超过 mod，条件自然消失。 */
+  function flushOne(p) {
+    if (!ready()) return Promise.resolve({ id: p.id, kind: 'skipped', detail: '未就绪' });
+    if (getMod(p.id) <= getTs(p.id)) {
+      return Promise.resolve({ id: p.id, kind: 'skipped', detail: '无本机改动' });
+    }
+    return pushScope(p, false).catch(function () {
+      return { id: p.id, kind: 'error', detail: '补传失败' };
+    });
+  }
+  function flushLocal() {
+    if (!ready()) return Promise.resolve([]);
+    return Promise.all(SyncEngine.providers().map(flushOne));
+  }
+
   function schedulePush(p) {
     if (timers[p.id]) clearTimeout(timers[p.id]);
     timers[p.id] = setTimeout(function () {
@@ -322,8 +365,9 @@
         } catch (e) { /* 订阅失败不影响其它功能 */ }
       }
 
-      // 已登录则立即拉一次
-      if (ready()) pullScope(p);
+      // 已登录则立即拉一次；随后补推本机未同步改动
+      // （provider 可能晚于账号就绪才注册，此时 onAuthChange 的 flushLocal 已经跑过了）
+      if (ready()) pullScope(p).then(function () { flushOne(p); });
       emit();
       return p;
     },
@@ -359,6 +403,9 @@
         return pushScope(p, true).catch(function () { return { id: p.id, kind: 'error', detail: '上传失败' }; });
       }));
     },
+
+    /** 只补推本机有未同步改动的 scope（登录 / 启动 / 周期兜底，不盲覆盖） */
+    flushLocal: flushLocal,
 
     /** 安全双向同步：先拉云端更新，再推本机改动（均为 LWW，不丢数据） */
     syncAll: function () {
@@ -414,7 +461,7 @@
       pullTimer = setInterval(function () {
         if (!ready()) return;
         if (global.document && global.document.hidden) return; // 后台标签页不打扰
-        SyncEngine.pullAll();
+        SyncEngine.pullAll().then(function () { flushLocal(); });
       }, PULL_INTERVAL);
     },
     stop: function () {
@@ -434,7 +481,7 @@
     }
     if (ready()) {
       SyncEngine.start();
-      SyncEngine.pullAll();
+      SyncEngine.pullAll().then(function () { flushLocal(); });
     } else {
       SyncEngine.stop();
       Object.keys(stat).forEach(function (id) { stat[id] = Object.assign({}, stat[id], { state: 'idle', error: '' }); });
@@ -447,12 +494,14 @@
     global.addEventListener('cb:change', onAuthChange);          // 兼容旧监听
   } catch (e) {}
 
-  // 若脚本加载时已登录，启动一次
-  try { if (ready()) { SyncEngine.start(); } } catch (e) {}
-  // CloudBase 会话是异步恢复的，恢复后再拉一次
+  // 若脚本加载时已登录，启动一次并补推本机未同步改动
+  try { if (ready()) { SyncEngine.start(); SyncEngine.pullAll().then(function () { flushLocal(); }); } } catch (e) {}
+  // CloudBase 会话是异步恢复的，恢复后再拉一次 + 补推
   try {
     if (global.CBAuth && global.CBAuth.onChange) {
-      global.CBAuth.onChange(function () { if (ready()) { SyncEngine.start(); SyncEngine.pullAll(); } });
+      global.CBAuth.onChange(function () {
+        if (ready()) { SyncEngine.start(); SyncEngine.pullAll().then(function () { flushLocal(); }); }
+      });
     }
   } catch (e) {}
 
