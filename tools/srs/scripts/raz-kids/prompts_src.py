@@ -844,11 +844,13 @@ V2_SUBJECTS = {
 def get_subject(group, en):
     """取某组某词的主体描述；未覆盖时返回 None（由调用方报错）
 
-    v2 层的条目优先；返回 (风格, 主体) 元组时由 build_prompt 选择风格后缀。
+    优先级：v3 层 > v2 层 > 原始 SUBJECTS。
+    返回 (风格, 主体) 元组时由 build_prompt 选择风格后缀。
     """
-    g = V2_SUBJECTS.get(group)
-    if g and en in g:
-        return g[en]
+    for layer in (V3_SUBJECTS, V2_SUBJECTS):
+        g = layer.get(group)
+        if g and en in g:
+            return g[en]
     g = SUBJECTS.get(group)
     if not g:
         return None
@@ -858,7 +860,8 @@ def get_subject(group, en):
 def build_prompt(group, en):
     """生成完整提示词；未覆盖返回 None
 
-    v2 层的条目是 (风格, 主体) 元组：风格 'macro' 用 STYLE_MACRO，'std' 用 STYLE。
+    v2 / v3 层的条目是 (风格, 主体) 元组：风格 'macro' 用 STYLE_MACRO，
+    'text' 用 STYLE_TEXT，'std' 用 STYLE。
     """
     s = get_subject(group, en)
     if not s:
@@ -870,15 +873,82 @@ def build_prompt(group, en):
 
 
 def is_v2(group, en):
-    """该词是否已按 v2 重写（供 regen 脚本挑词）"""
-    g = V2_SUBJECTS.get(group)
+    """该词是否已按 v2 或 v3 重写（供 regen 脚本挑词）"""
+    for layer in (V3_SUBJECTS, V2_SUBJECTS):
+        g = layer.get(group)
+        if g and en in g:
+            return True
+    return False
+
+
+def is_v3(group, en):
+    """该词是否已按 v3 重写"""
+    g = V3_SUBJECTS.get(group)
     return bool(g and en in g)
 
 
-def v2_words():
-    """返回 v2 重写的全部 (组id, 英文)"""
+def v3_words():
+    """返回 v3 重写的全部 (组id, 英文)"""
     out = []
-    for g, d in V2_SUBJECTS.items():
+    for g, d in V3_SUBJECTS.items():
         for en in d:
             out.append((g, en))
     return out
+
+
+def v2_words():
+    """返回 v2 / v3 重写的全部 (组id, 英文)"""
+    out = []
+    for layer in (V3_SUBJECTS, V2_SUBJECTS):
+        for g, d in layer.items():
+            for en in d:
+                out.append((g, en))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# v3 层：身体部位二次修正（2026-12-11）
+#
+# 【为什么再改】v2 把身体部位改成「孤立特写」后解决了区分度，但解剖结构不稳：
+#   nose  写 "seen from the front" 被画成从下方仰视 → 鼻孔像眼睛，整张像怪脸
+#   hand  写 "five fingers spread apart" 反而画出 6 根手指
+#   arm   写 "raised straight up" → 露出腋毛，构图也不像手臂
+#   leg   写 "one single leg from the hip" → 像断肢
+#   foot  侧面特写 → 脚踝出现异常褶皱
+#
+# 【怎么改的】
+#   1. 保留人体上下文（不追求"只露部位"），模型有上下文时解剖更准
+#   2. 明确视角：camera at eye level / straight on，禁止仰视
+#   3. 数量写死：one thumb and four fingers / exactly five toes
+#   4. 负面词加：extra fingers, six fingers, fused fingers, body hair, armpit hair
+#   5. 每词出 4 个候选（test_v3.py），人工放大核对后挑一张
+#
+# 【已选定的候选】在 scripts/raz-kids/_test/v3/ 下，落地时直接复制：
+#   nose → noseE_1.jpg（俯视，鼻孔朝下不可见；noseD_1 是仰视鼻孔，已弃用）
+#   hand → hand_1.jpg    arm → arm_1.jpg
+#   leg  → leg_1.jpg      foot → foot_2.jpg
+#
+# 【怎么用】改完跑 `python regen_v2.py`（已兼容 v3 层）。
+# ---------------------------------------------------------------------------
+V3_SUBJECTS = {
+    'body': {
+        'nose': ('std', 'a photograph of a human nose taken from above, the camera looks down at '
+                        'the nose, the nose tip points down toward the bottom of the picture, '
+                        'the nostrils are completely hidden from view, only the nose bridge and '
+                        'the rounded tip are visible, the frame is cropped so that no eyes and '
+                        'no mouth are visible'),
+        'hand': ('std', 'a close-up of a single open human hand held up, palm facing the camera, '
+                        'the hand has exactly five digits: one thumb and four fingers, '
+                        'all five digits are clearly separated and visible, '
+                        'correct human hand anatomy'),
+        'arm': ('std', 'a single bare human arm stretched out horizontally to the side, '
+                       'seen from the front, showing the whole arm from the shoulder to the hand, '
+                       'smooth hairless skin, the arm is the only subject in the frame'),
+        'leg': ('std', 'the two bare legs of a young child standing on a wooden floor, '
+                       'seen from the front, showing both legs from the shorts down to the bare '
+                       'feet, the upper body is outside the frame, smooth hairless skin'),
+        'foot': ('std', 'the two bare feet of a young child standing side by side on a wooden '
+                        'floor, seen from the front at eye level, each foot has five toes, '
+                        'correct human foot anatomy'),
+    },
+}
