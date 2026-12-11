@@ -600,9 +600,255 @@ SUBJECTS = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# 统一风格后缀 · 部位/表情特写专用
+# 强调「只露该部位」+ 解剖正确，专治「画成整张小孩正脸」和「手脚混淆」
+# ---------------------------------------------------------------------------
+STYLE_MACRO = (
+    "extreme macro close-up photograph, DSLR photo, "
+    "the subject fills the entire frame, cropped tightly so that only the subject is visible, "
+    "sharp focus, soft even natural lighting, plain simple uncluttered background, "
+    "true-to-life colors, high detail, anatomically correct, natural proportions, "
+    "no text, no letters, no captions, no watermark, no logo, no border"
+)
+
+# 少数「教学内容本身就是文字」的词（word / letter / numbers 等）用这个后缀：
+# 去掉 no text 约束，但仍然禁止水印与边框。
+STYLE_TEXT = (
+    "real photograph, DSLR photo, natural daylight, soft even lighting, "
+    "the subject centered and filling most of the frame, sharp focus on the subject, "
+    "simple clean uncluttered background, true-to-life colors, high detail, "
+    "no watermark, no logo, no border"
+)
+
+# ---------------------------------------------------------------------------
+# v2 重写层（2026-12-11）
+#
+# 【为什么】首轮 462 张图用本机视觉模型（ollama qwen2.5vl:7b）逐张质检 +
+#   人工复核后，发现两类系统性问题：
+#   1. 身体部位/表情类：提示词用 "a young child ..." 作主语 → 模型画出整个小孩正脸，
+#      eye/nose/ear/mouth 四张几乎一样，毫无区分度；foot 甚至出现「手长成脚」的错误。
+#   2. 部分抽象词的情景没把词义演出来：sun 图里没有太阳、under 的球在桌上而非桌下、
+#      hot 的汤没有蒸汽、tail/beak 看不到目标部位、eight/nine/ten 一排苹果被画面裁切。
+#
+# 【怎么改】只重写有问题的词，其余沿用原提示词。改法原则：
+#   - 部位：主体直接写部位本身，不出现 "child"，用 STYLE_MACRO 强制特写
+#   - 抽象词：必须有「一眼可辨」的视觉线索（蒸汽/冰/对比参照/明确参照物）
+#   - 数量词：改成两排或网格，避免被画面裁切
+#   - 去掉画面里的文字（贺卡、胶水标签、警车字样等）
+#
+# 【怎么用】改完跑 `python gen_images.py --redo --only <组id>` 重做对应组，
+#   或 `python regen_v2.py` 一次重做本表全部词。
+# ---------------------------------------------------------------------------
+V2_SUBJECTS = {
+    # ---------------- body：13 个全部重写为部位特写 ----------------
+    'body': {
+        'eye': ('macro', 'an extreme macro close-up of a single human eye, showing the brown iris, '
+                         'the eyelashes and the eyebrow'),
+        'ear': ('macro', 'an extreme close-up of a single human ear seen from the side, '
+                         'with a little hair visible beside it'),
+        'nose': ('macro', 'an extreme close-up of a human nose seen from the front, '
+                          'showing only the nose and a little of both cheeks'),
+        'mouth': ('macro', 'an extreme close-up of a human mouth with the lips slightly parted'),
+        'teeth': ('macro', 'an extreme close-up of a wide smile showing a row of white teeth, '
+                           'only the mouth and teeth are visible'),
+        'hair': ('macro', 'an extreme close-up of a head of thick brown hair seen from behind, '
+                          'the hair fills the frame'),
+        'hand': ('macro', 'an extreme close-up of a single open human hand with five fingers '
+                          'spread apart, the palm facing the camera'),
+        'arm': ('std', 'one single bare human arm raised straight up vertically, '
+                       'showing the whole arm from the shoulder to the open hand, '
+                       'only one arm in the frame'),
+        'leg': ('std', 'one single bare human leg seen from the side, showing the whole leg '
+                       'from the hip down to the bare foot, standing on a wooden floor, '
+                       'only one leg in the frame'),
+        'foot': ('macro', 'an extreme close-up of a single bare human foot seen from the side, '
+                          'standing on a wooden floor'),
+        'face': ('std', 'a close-up portrait of a young child whole face, front view, '
+                        'the face fills the frame'),
+        'head': ('std', 'a close-up of a young child whole head in side profile view, '
+                        'the head fills the frame'),
+        'body': ('std', 'a full body photograph of a young child standing upright with both arms '
+                        'hanging at the sides, the whole body from head to feet is visible'),
+    },
+
+    # ---------------- adj-feel：表情夸张化 + 温度加视觉线索 ----------------
+    'adj-feel': {
+        'happy': ('macro', 'an extreme close-up of a young child face with a huge joyful smile, '
+                           'both arms raised high in the air'),
+        'sad': ('macro', 'an extreme close-up of a young child face crying, with tears running '
+                         'down both cheeks and a downturned mouth'),
+        'angry': ('macro', 'an extreme close-up of a young child face with a furious frown, '
+                           'deeply furrowed eyebrows and clenched teeth'),
+        'sleepy': ('macro', 'an extreme close-up of a sleepy young child face yawning with a wide '
+                            'open mouth and half closed eyes'),
+        'surprised': ('macro', 'an extreme close-up of a young child face with a shocked '
+                               'expression, both eyes wide open and the mouth wide open'),
+        'silly': ('macro', 'an extreme close-up of a young child face making a silly expression '
+                           'with the tongue sticking out and both eyes crossed'),
+        'hot': ('std', 'a bowl of hot soup with thick white steam rising high above the bowl, '
+                       'the steam is clearly visible'),
+        'cold': ('std', 'a glass of water with ice cubes and white frost covering the outside '
+                        'of the glass, on a wooden table'),
+        'warm': ('std', 'a cup of hot cocoa with thick white steam rising from the cup, '
+                        'the steam is clearly visible'),
+        'cool': ('std', 'a glass of cold lemonade with ice cubes floating in it and water drops '
+                        'on the outside of the glass'),
+    },
+
+    # ---------------- adj-size：对比必须一眼可见 ----------------
+    'adj-size': {
+        'big': ('std', 'a huge elephant standing right beside a tiny kitten on a lawn, '
+                       'the elephant is many times larger than the kitten'),
+        'small': ('std', 'a tiny kitten sitting right beside a huge elephant on a lawn, '
+                         'the kitten is many times smaller than the elephant'),
+        'little': ('std', 'a tiny baby bird sitting right beside a large adult bird on a branch, '
+                          'the baby bird is far smaller than the adult bird'),
+        'short': ('std', 'a very short stubby pencil lying right next to a very long pencil, '
+                         'the two pencils are clearly different lengths'),
+    },
+
+    # ---------------- adj-state：nice 去掉文字 ----------------
+    'adj-state': {
+        'nice': ('std', 'a beautifully decorated birthday cake with colorful sprinkles and '
+                        'cream flowers on a cake stand, no writing on the cake'),
+    },
+
+    # ---------------- position-time：方位关系必须清晰 ----------------
+    'position-time': {
+        'on': ('std', 'a red apple resting on top of a wooden table, the apple clearly sits '
+                      'on the table surface'),
+        'in': ('std', 'a small toy car sitting inside an open cardboard box, '
+                      'the car is clearly inside the box'),
+        'under': ('std', 'a red ball lying on the floor directly underneath a wooden table, '
+                         'the ball is clearly below the table top'),
+        'over': ('std', 'a wide calm blue lake filling the lower half of the frame, with one bird '
+                        'flying in the sky directly above the water, the bird is small and '
+                        'clearly above the lake'),
+        'behind': ('std', 'a dog partly hidden behind a thick tree trunk, only the dog head '
+                          'peeks out from behind the tree'),
+        'next to': ('std', 'a cat and a dog sitting side by side next to each other on a rug'),
+        'day': ('std', 'a bright sunny blue sky with the sun high above a green field, '
+                       'no people in the scene'),
+        'night': ('std', 'a deep blue night sky filled with many bright stars and a large glowing '
+                         'full moon above a small house with lit windows, no people'),
+    },
+
+    # ---------------- sky：主体必须是天体/天气本身 ----------------
+    'sky': {
+        'sun': ('std', 'the bright round sun shining in a clear blue sky, '
+                       'the sun is the only subject, no people'),
+        'rain': ('std', 'heavy rain falling with visible rain streaks and puddles on a lawn, '
+                        'no people in the scene'),
+        'storm': ('std', 'a dark stormy sky with heavy rain and a bright lightning bolt '
+                         'striking down, no people in the scene'),
+        'sunshine': ('std', 'bright golden sunbeams streaming down through the leaves of a tree, '
+                            'clear visible rays of light against a blue sky, no people'),
+        'weather': ('std', 'a sky showing the sun, white clouds and falling rain all in one view, '
+                           'no people in the scene'),
+    },
+
+    # ---------------- sight：代词手势必须明确可区分 ----------------
+    'sight': {
+        'I': ('std', 'a young child with one hand pressed flat on his own chest, '
+                     'smiling at the camera'),
+        'me': ('std', 'a young child pointing at his own nose with one finger, '
+                      'looking down at his own finger'),
+        'my': ('std', 'a young child hugging his own teddy bear tightly against his chest '
+                      'with both arms'),
+        'you': ('std', 'a young child pointing one finger straight at the camera, '
+                       'looking straight at the viewer'),
+        'we': ('std', 'three young children standing together holding hands, all smiling'),
+        'no': ('std', 'a young child crossing both arms in front of his chest in a clear '
+                      'refusal gesture, shaking his head'),
+    },
+
+    # ---------------- shapes：形状本身必须是主体 ----------------
+    'shapes': {
+        'oval': ('std', 'an oval shaped white plate seen from above on a wooden table, '
+                        'the plate is clearly longer than it is wide'),
+        'line': ('std', 'a single long straight black line drawn across a white sheet of paper, '
+                        'nothing else on the paper'),
+    },
+
+    # ---------------- animals-bug：部位必须是主体 ----------------
+    'animals-bug': {
+        'tail': ('macro', 'an extreme close-up of a fluffy dog tail sticking up, '
+                          'the tail fills the frame'),
+        'beak': ('macro', 'an extreme close-up of a bird beak seen from the side, '
+                          'the beak fills the frame'),
+        'ant': ('macro', 'an extreme macro close-up of a single black ant on a sandy path, '
+                         'the ant fills the frame'),
+    },
+
+    # ---------------- numbers：两排排列，避免裁切 ----------------
+    'numbers': {
+        'eight': ('std', 'eight red apples arranged in two neat rows of four on a wooden table, '
+                         'all eight apples fully visible'),
+        'nine': ('std', 'nine red apples arranged in three neat rows of three on a wooden table, '
+                        'all nine apples fully visible'),
+        'ten': ('std', 'ten red apples arranged in two neat rows of five on a wooden table, '
+                       'all ten apples fully visible'),
+    },
+
+    # ---------------- family：brother 要有两个人 ----------------
+    'family': {
+        'brother': ('std', 'two brothers, an older boy with his arm around his little brother, '
+                           'both smiling at the camera'),
+    },
+
+    # ---------------- holiday：party 要有派对气氛，card 要有图案 ----------------
+    'holiday': {
+        'party': ('std', 'a birthday party scene with a group of children wearing party hats, '
+                         'colorful balloons and streamers, a cake on the table'),
+        'card': ('std', 'a handmade greeting card with a colorful flower drawing on the front, '
+                        'standing open on a wooden table, no writing on the card'),
+        'birthday': ('std', 'a birthday cake with lit candles on a table, '
+                            'no writing on the cake'),
+    },
+
+    # ---------------- places：bookstore 要与 library 区分，gym 去掉人物 ----------------
+    'places': {
+        'bookstore': ('std', 'a bookstore interior with a display table of colorful picture books '
+                             'in the middle and bookshelves behind'),
+        'gym': ('std', 'an empty indoor gym with a basketball court, a basketball hoop '
+                       'and wooden floor, no people'),
+        'zoo': ('std', 'elephants in a zoo enclosure with a fence and green trees, '
+                       'no signs or text'),
+        'store': ('std', 'a grocery store aisle with shelves of colorful fruits and vegetables, '
+                         'no price tags or text'),
+    },
+
+    # ---------------- school：word 要能看出「单词」 ----------------
+    'school': {
+        'word': ('text', 'a white flashcard with the single English word CAT printed in large '
+                        'bold black letters, the card lies on a wooden table'),
+        'glue': ('std', 'a white glue stick standing on a wooden table, '
+                        'the glue stick has a plain blank label with no writing'),
+    },
+
+    # ---------------- street：sidewalk 要突出人行道 ----------------
+    'street': {
+        'sidewalk': ('std', 'a clean paved sidewalk running alongside a road with a street lamp, '
+                            'the sidewalk fills the lower half of the frame'),
+    },
+
+    # ---------------- vehicles：taxi 去掉文字 ----------------
+    'vehicles': {
+        'taxi': ('std', 'a yellow taxi cab with a roof light on a city street, '
+                        'no text or letters on the car'),
+    },
+}
+
 
 def get_subject(group, en):
-    """取某组某词的主体描述；未覆盖时返回 None（由调用方报错）"""
+    """取某组某词的主体描述；未覆盖时返回 None（由调用方报错）
+
+    v2 层的条目优先；返回 (风格, 主体) 元组时由 build_prompt 选择风格后缀。
+    """
+    g = V2_SUBJECTS.get(group)
+    if g and en in g:
+        return g[en]
     g = SUBJECTS.get(group)
     if not g:
         return None
@@ -610,8 +856,29 @@ def get_subject(group, en):
 
 
 def build_prompt(group, en):
-    """生成完整提示词；未覆盖返回 None"""
+    """生成完整提示词；未覆盖返回 None
+
+    v2 层的条目是 (风格, 主体) 元组：风格 'macro' 用 STYLE_MACRO，'std' 用 STYLE。
+    """
     s = get_subject(group, en)
     if not s:
         return None
+    if isinstance(s, (tuple, list)):
+        style = {'macro': STYLE_MACRO, 'text': STYLE_TEXT}.get(s[0], STYLE)
+        return s[1] + ', ' + style
     return s + ', ' + STYLE
+
+
+def is_v2(group, en):
+    """该词是否已按 v2 重写（供 regen 脚本挑词）"""
+    g = V2_SUBJECTS.get(group)
+    return bool(g and en in g)
+
+
+def v2_words():
+    """返回 v2 重写的全部 (组id, 英文)"""
+    out = []
+    for g, d in V2_SUBJECTS.items():
+        for en in d:
+            out.append((g, en))
+    return out

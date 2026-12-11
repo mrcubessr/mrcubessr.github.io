@@ -24,3 +24,10 @@ tools/cfop/scripts/.cache/
 # RAZ 配图生成日志与失败清单（本地运行产物，可重新生成）
 tools/srs/scripts/raz-kids/gen_images.log
 tools/srs/scripts/raz-kids/gen_failed.json
+
+# RAZ 配图质检与重做的临时产物（本地核对用，可重新生成）
+tools/srs/scripts/raz-kids/_test/
+tools/srs/scripts/raz-kids/_old_v1/
+tools/srs/scripts/raz-kids/audit.json
+tools/srs/scripts/raz-kids/audit.log
+tools/srs/scripts/raz-kids/_*.png
