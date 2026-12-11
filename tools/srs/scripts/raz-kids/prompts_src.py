@@ -614,6 +614,13 @@ STYLE_MACRO = (
 
 # 少数「教学内容本身就是文字」的词（word / letter / numbers 等）用这个后缀：
 # 去掉 no text 约束，但仍然禁止水印与边框。
+# 航拍全景后缀：用于「农场」这类需要一眼看出整体的上位词
+STYLE_AERIAL = (
+    "aerial drone photograph, real photograph, DSLR photo, natural daylight, soft even lighting, "
+    "sharp focus across the whole picture, true-to-life colors, high detail, "
+    "no text, no letters, no captions, no watermark, no logo, no border"
+)
+
 STYLE_TEXT = (
     "real photograph, DSLR photo, natural daylight, soft even lighting, "
     "the subject centered and filling most of the frame, sharp focus on the subject, "
@@ -861,13 +868,13 @@ def build_prompt(group, en):
     """生成完整提示词；未覆盖返回 None
 
     v2 / v3 层的条目是 (风格, 主体) 元组：风格 'macro' 用 STYLE_MACRO，
-    'text' 用 STYLE_TEXT，'std' 用 STYLE。
+    'text' 用 STYLE_TEXT，'aerial' 用 STYLE_AERIAL，'std' 用 STYLE。
     """
     s = get_subject(group, en)
     if not s:
         return None
     if isinstance(s, (tuple, list)):
-        style = {'macro': STYLE_MACRO, 'text': STYLE_TEXT}.get(s[0], STYLE)
+        style = {'macro': STYLE_MACRO, 'text': STYLE_TEXT, 'aerial': STYLE_AERIAL}.get(s[0], STYLE)
         return s[1] + ', ' + style
     return s + ', ' + STYLE
 
@@ -927,6 +934,7 @@ def v2_words():
 #   nose → noseE_1.jpg（俯视，鼻孔朝下不可见；noseD_1 是仰视鼻孔，已弃用）
 #   hand → hand_1.jpg    arm → arm_1.jpg
 #   leg  → leg_1.jpg      foot → foot_2.jpg
+#   farm → _test/farm/farm_4.jpg（航拍全景：原图是红谷仓近景，看不出"农场"整体）
 #
 # 【怎么用】改完跑 `python regen_v2.py`（已兼容 v3 层）。
 # ---------------------------------------------------------------------------
@@ -950,5 +958,12 @@ V3_SUBJECTS = {
         'foot': ('std', 'the two bare feet of a young child standing side by side on a wooden '
                         'floor, seen from the front at eye level, each foot has five toes, '
                         'correct human foot anatomy'),
+    },
+    # ---------------- 上位词：整体场景用航拍全景 ----------------
+    'animals-farm': {
+        'farm': ('aerial', 'an aerial photograph of a countryside farm taken from a drone, '
+                           'the whole farm spreads out below, large crop fields, a red barn, '
+                           'a silo, a farmhouse with a garden, a tractor, and sheep and cows '
+                           'grazing in a fenced field'),
     },
 }

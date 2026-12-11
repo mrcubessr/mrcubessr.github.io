@@ -35,3 +35,6 @@ tools/srs/scripts/raz-kids/_*.png
 # RAZ 配图 v3 候选与旧版备份（本地核对用）
 tools/srs/scripts/raz-kids/_test/v3/
 tools/srs/scripts/raz-kids/_old_v2/
+
+# RAZ 配图 farm 候选（本地核对用）
+tools/srs/scripts/raz-kids/_test/farm/
