@@ -20,3 +20,7 @@ tools/cfop/scripts/.cache/
 
 # WorkBuddy 编辑器的会话标记文件（本地工具产物，不进仓库）
 .wbapp_*.genie
+
+# RAZ 配图生成日志与失败清单（本地运行产物，可重新生成）
+tools/srs/scripts/raz-kids/gen_images.log
+tools/srs/scripts/raz-kids/gen_failed.json

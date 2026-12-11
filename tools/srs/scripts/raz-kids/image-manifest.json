@@ -1,0 +1,3698 @@
+[
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "chicken",
+  "zh": "鸡",
+  "emoji": "🐔",
+  "file": "data/img-kids/chicken.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "cow",
+  "zh": "奶牛",
+  "emoji": "🐮",
+  "file": "data/img-kids/cow.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "duck",
+  "zh": "鸭子",
+  "emoji": "🦆",
+  "file": "data/img-kids/duck.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "goat",
+  "zh": "山羊",
+  "emoji": "🐐",
+  "file": "data/img-kids/goat.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "pig",
+  "zh": "猪",
+  "emoji": "🐷",
+  "file": "data/img-kids/pig.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "sheep",
+  "zh": "绵羊",
+  "emoji": "🐑",
+  "file": "data/img-kids/sheep.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "horse",
+  "zh": "马",
+  "emoji": "🐴",
+  "file": "data/img-kids/horse.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "mouse",
+  "zh": "老鼠",
+  "emoji": "🐭",
+  "file": "data/img-kids/mouse.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "farm",
+  "zh": "农场",
+  "emoji": "🏡",
+  "file": "data/img-kids/farm.jpg"
+ },
+ {
+  "group": "animals-farm",
+  "groupName": "动物·农场",
+  "en": "animals",
+  "zh": "动物",
+  "emoji": "🐾",
+  "file": "data/img-kids/animals.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "dog",
+  "zh": "狗",
+  "emoji": "🐶",
+  "file": "data/img-kids/dog.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "cat",
+  "zh": "猫",
+  "emoji": "🐱",
+  "file": "data/img-kids/cat.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "bird",
+  "zh": "鸟",
+  "emoji": "🐦",
+  "file": "data/img-kids/bird.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "bunny",
+  "zh": "兔子",
+  "emoji": "🐰",
+  "file": "data/img-kids/bunny.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "goldfish",
+  "zh": "金鱼",
+  "emoji": "🐠",
+  "file": "data/img-kids/goldfish.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "hamster",
+  "zh": "仓鼠",
+  "emoji": "🐹",
+  "file": "data/img-kids/hamster.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "turtle",
+  "zh": "乌龟",
+  "emoji": "🐢",
+  "file": "data/img-kids/turtle.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "pet",
+  "zh": "宠物",
+  "emoji": "🐾",
+  "file": "data/img-kids/pet.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "puppy",
+  "zh": "小狗",
+  "emoji": "🐶",
+  "file": "data/img-kids/puppy.jpg"
+ },
+ {
+  "group": "animals-pet",
+  "groupName": "动物·宠物",
+  "en": "kitten",
+  "zh": "小猫",
+  "emoji": "🐱",
+  "file": "data/img-kids/kitten.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "elephant",
+  "zh": "大象",
+  "emoji": "🐘",
+  "file": "data/img-kids/elephant.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "giraffe",
+  "zh": "长颈鹿",
+  "emoji": "🦒",
+  "file": "data/img-kids/giraffe.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "zebra",
+  "zh": "斑马",
+  "emoji": "🦓",
+  "file": "data/img-kids/zebra.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "lion",
+  "zh": "狮子",
+  "emoji": "🦁",
+  "file": "data/img-kids/lion.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "tiger",
+  "zh": "老虎",
+  "emoji": "🐯",
+  "file": "data/img-kids/tiger.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "bear",
+  "zh": "熊",
+  "emoji": "🐻",
+  "file": "data/img-kids/bear.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "monkey",
+  "zh": "猴子",
+  "emoji": "🐒",
+  "file": "data/img-kids/monkey.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "panda",
+  "zh": "熊猫",
+  "emoji": "🐼",
+  "file": "data/img-kids/panda.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "camel",
+  "zh": "骆驼",
+  "emoji": "🐪",
+  "file": "data/img-kids/camel.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "deer",
+  "zh": "鹿",
+  "emoji": "🦌",
+  "file": "data/img-kids/deer.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "fox",
+  "zh": "狐狸",
+  "emoji": "🦊",
+  "file": "data/img-kids/fox.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "dinosaur",
+  "zh": "恐龙",
+  "emoji": "🦖",
+  "file": "data/img-kids/dinosaur.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "crocodile",
+  "zh": "鳄鱼",
+  "emoji": "🐊",
+  "file": "data/img-kids/crocodile.jpg"
+ },
+ {
+  "group": "animals-wild",
+  "groupName": "动物·野生",
+  "en": "snake",
+  "zh": "蛇",
+  "emoji": "🐍",
+  "file": "data/img-kids/snake.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "fish",
+  "zh": "鱼",
+  "emoji": "🐟",
+  "file": "data/img-kids/fish.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "whale",
+  "zh": "鲸鱼",
+  "emoji": "🐳",
+  "file": "data/img-kids/whale.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "dolphin",
+  "zh": "海豚",
+  "emoji": "🐬",
+  "file": "data/img-kids/dolphin.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "octopus",
+  "zh": "章鱼",
+  "emoji": "🐙",
+  "file": "data/img-kids/octopus.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "crab",
+  "zh": "螃蟹",
+  "emoji": "🦀",
+  "file": "data/img-kids/crab.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "starfish",
+  "zh": "海星",
+  "emoji": "⭐",
+  "file": "data/img-kids/starfish.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "frog",
+  "zh": "青蛙",
+  "emoji": "🐸",
+  "file": "data/img-kids/frog.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "pond",
+  "zh": "池塘",
+  "emoji": "🏞️",
+  "file": "data/img-kids/pond.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "snail",
+  "zh": "蜗牛",
+  "emoji": "🐌",
+  "file": "data/img-kids/snail.jpg"
+ },
+ {
+  "group": "animals-water",
+  "groupName": "动物·水边",
+  "en": "shark",
+  "zh": "鲨鱼",
+  "emoji": "🦈",
+  "file": "data/img-kids/shark.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "butterfly",
+  "zh": "蝴蝶",
+  "emoji": "🦋",
+  "file": "data/img-kids/butterfly.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "bee",
+  "zh": "蜜蜂",
+  "emoji": "🐝",
+  "file": "data/img-kids/bee.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "beetle",
+  "zh": "甲虫",
+  "emoji": "🪲",
+  "file": "data/img-kids/beetle.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "bug",
+  "zh": "小虫",
+  "emoji": "🐛",
+  "file": "data/img-kids/bug.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "ant",
+  "zh": "蚂蚁",
+  "emoji": "🐜",
+  "file": "data/img-kids/ant.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "ladybug",
+  "zh": "瓢虫",
+  "emoji": "🐞",
+  "file": "data/img-kids/ladybug.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "spider",
+  "zh": "蜘蛛",
+  "emoji": "🕷️",
+  "file": "data/img-kids/spider.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "worm",
+  "zh": "蚯蚓",
+  "emoji": "🪱",
+  "file": "data/img-kids/worm.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "wing",
+  "zh": "翅膀",
+  "emoji": "🕊️",
+  "file": "data/img-kids/wing.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "tail",
+  "zh": "尾巴",
+  "emoji": "🐾",
+  "file": "data/img-kids/tail.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "beak",
+  "zh": "喙",
+  "emoji": "🐧",
+  "file": "data/img-kids/beak.jpg"
+ },
+ {
+  "group": "animals-bug",
+  "groupName": "昆虫与动物身体",
+  "en": "feather",
+  "zh": "羽毛",
+  "emoji": "🪶",
+  "file": "data/img-kids/feather.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "red",
+  "zh": "红色",
+  "emoji": "🔴",
+  "file": "data/img-kids/red.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "blue",
+  "zh": "蓝色",
+  "emoji": "🔵",
+  "file": "data/img-kids/blue.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "green",
+  "zh": "绿色",
+  "emoji": "🟢",
+  "file": "data/img-kids/green.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "yellow",
+  "zh": "黄色",
+  "emoji": "🟡",
+  "file": "data/img-kids/yellow.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "orange",
+  "zh": "橙色",
+  "emoji": "🟠",
+  "file": "data/img-kids/orange-color.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "pink",
+  "zh": "粉色",
+  "emoji": "🩷",
+  "file": "data/img-kids/pink.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "purple",
+  "zh": "紫色",
+  "emoji": "🟣",
+  "file": "data/img-kids/purple.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "brown",
+  "zh": "棕色",
+  "emoji": "🟤",
+  "file": "data/img-kids/brown.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "black",
+  "zh": "黑色",
+  "emoji": "⚫",
+  "file": "data/img-kids/black.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "white",
+  "zh": "白色",
+  "emoji": "⚪",
+  "file": "data/img-kids/white.jpg"
+ },
+ {
+  "group": "colors",
+  "groupName": "颜色",
+  "en": "colorful",
+  "zh": "多彩的",
+  "emoji": "🌈",
+  "file": "data/img-kids/colorful.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "one",
+  "zh": "一",
+  "emoji": "1️⃣",
+  "file": "data/img-kids/one.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "two",
+  "zh": "二",
+  "emoji": "2️⃣",
+  "file": "data/img-kids/two.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "three",
+  "zh": "三",
+  "emoji": "3️⃣",
+  "file": "data/img-kids/three.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "four",
+  "zh": "四",
+  "emoji": "4️⃣",
+  "file": "data/img-kids/four.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "five",
+  "zh": "五",
+  "emoji": "5️⃣",
+  "file": "data/img-kids/five.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "six",
+  "zh": "六",
+  "emoji": "6️⃣",
+  "file": "data/img-kids/six.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "seven",
+  "zh": "七",
+  "emoji": "7️⃣",
+  "file": "data/img-kids/seven.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "eight",
+  "zh": "八",
+  "emoji": "8️⃣",
+  "file": "data/img-kids/eight.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "nine",
+  "zh": "九",
+  "emoji": "9️⃣",
+  "file": "data/img-kids/nine.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "ten",
+  "zh": "十",
+  "emoji": "🔟",
+  "file": "data/img-kids/ten.jpg"
+ },
+ {
+  "group": "numbers",
+  "groupName": "数字",
+  "en": "number",
+  "zh": "数字",
+  "emoji": "🔢",
+  "file": "data/img-kids/number.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "circle",
+  "zh": "圆",
+  "emoji": "⭕",
+  "file": "data/img-kids/circle.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "square",
+  "zh": "正方形",
+  "emoji": "🟦",
+  "file": "data/img-kids/square.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "triangle",
+  "zh": "三角形",
+  "emoji": "🔺",
+  "file": "data/img-kids/triangle.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "heart",
+  "zh": "心形",
+  "emoji": "❤️",
+  "file": "data/img-kids/heart.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "star",
+  "zh": "星星",
+  "emoji": "⭐",
+  "file": "data/img-kids/star.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "rectangle",
+  "zh": "长方形",
+  "emoji": "🟧",
+  "file": "data/img-kids/rectangle.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "oval",
+  "zh": "椭圆形",
+  "emoji": "🥚",
+  "file": "data/img-kids/oval.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "diamond",
+  "zh": "菱形",
+  "emoji": "🔶",
+  "file": "data/img-kids/diamond.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "line",
+  "zh": "线",
+  "emoji": "➖",
+  "file": "data/img-kids/line.jpg"
+ },
+ {
+  "group": "shapes",
+  "groupName": "形状",
+  "en": "dot",
+  "zh": "点",
+  "emoji": "⚫",
+  "file": "data/img-kids/dot.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "eye",
+  "zh": "眼睛",
+  "emoji": "👁️",
+  "file": "data/img-kids/eye.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "ear",
+  "zh": "耳朵",
+  "emoji": "👂",
+  "file": "data/img-kids/ear.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "nose",
+  "zh": "鼻子",
+  "emoji": "👃",
+  "file": "data/img-kids/nose.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "mouth",
+  "zh": "嘴",
+  "emoji": "👄",
+  "file": "data/img-kids/mouth.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "face",
+  "zh": "脸",
+  "emoji": "😐",
+  "file": "data/img-kids/face.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "head",
+  "zh": "头",
+  "emoji": "🧑",
+  "file": "data/img-kids/head.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "hair",
+  "zh": "头发",
+  "emoji": "💇",
+  "file": "data/img-kids/hair.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "hand",
+  "zh": "手",
+  "emoji": "✋",
+  "file": "data/img-kids/hand.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "arm",
+  "zh": "手臂",
+  "emoji": "💪",
+  "file": "data/img-kids/arm.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "leg",
+  "zh": "腿",
+  "emoji": "🦵",
+  "file": "data/img-kids/leg.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "foot",
+  "zh": "脚",
+  "emoji": "🦶",
+  "file": "data/img-kids/foot.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "body",
+  "zh": "身体",
+  "emoji": "🧍",
+  "file": "data/img-kids/body.jpg"
+ },
+ {
+  "group": "body",
+  "groupName": "身体",
+  "en": "teeth",
+  "zh": "牙齿",
+  "emoji": "🦷",
+  "file": "data/img-kids/teeth.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "mom",
+  "zh": "妈妈",
+  "emoji": "👩",
+  "file": "data/img-kids/mom.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "dad",
+  "zh": "爸爸",
+  "emoji": "👨",
+  "file": "data/img-kids/dad.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "baby",
+  "zh": "宝宝",
+  "emoji": "👶",
+  "file": "data/img-kids/baby.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "boy",
+  "zh": "男孩",
+  "emoji": "👦",
+  "file": "data/img-kids/boy.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "girl",
+  "zh": "女孩",
+  "emoji": "👧",
+  "file": "data/img-kids/girl.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "sister",
+  "zh": "姐妹",
+  "emoji": "👯",
+  "file": "data/img-kids/sister.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "brother",
+  "zh": "兄弟",
+  "emoji": "👦",
+  "file": "data/img-kids/brother.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "grandma",
+  "zh": "奶奶",
+  "emoji": "👵",
+  "file": "data/img-kids/grandma.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "grandpa",
+  "zh": "爷爷",
+  "emoji": "👴",
+  "file": "data/img-kids/grandpa.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "family",
+  "zh": "家庭",
+  "emoji": "👪",
+  "file": "data/img-kids/family.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "friend",
+  "zh": "朋友",
+  "emoji": "🤝",
+  "file": "data/img-kids/friend.jpg"
+ },
+ {
+  "group": "family",
+  "groupName": "家人",
+  "en": "people",
+  "zh": "人们",
+  "emoji": "👥",
+  "file": "data/img-kids/people.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "doctor",
+  "zh": "医生",
+  "emoji": "👩‍⚕️",
+  "file": "data/img-kids/doctor.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "nurse",
+  "zh": "护士",
+  "emoji": "🧑‍⚕️",
+  "file": "data/img-kids/nurse.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "firefighter",
+  "zh": "消防员",
+  "emoji": "🚒",
+  "file": "data/img-kids/firefighter.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "police",
+  "zh": "警察",
+  "emoji": "👮",
+  "file": "data/img-kids/police.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "farmer",
+  "zh": "农民",
+  "emoji": "👩‍🌾",
+  "file": "data/img-kids/farmer.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "mail carrier",
+  "zh": "邮递员",
+  "emoji": "📮",
+  "file": "data/img-kids/mail-carrier.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "student",
+  "zh": "学生",
+  "emoji": "🧑‍🎓",
+  "file": "data/img-kids/student.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "teacher",
+  "zh": "老师",
+  "emoji": "👩‍🏫",
+  "file": "data/img-kids/teacher.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "driver",
+  "zh": "司机",
+  "emoji": "🚗",
+  "file": "data/img-kids/driver.jpg"
+ },
+ {
+  "group": "jobs",
+  "groupName": "职业",
+  "en": "cook",
+  "zh": "厨师",
+  "emoji": "🧑‍🍳",
+  "file": "data/img-kids/cook.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "apple",
+  "zh": "苹果",
+  "emoji": "🍎",
+  "file": "data/img-kids/apple.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "banana",
+  "zh": "香蕉",
+  "emoji": "🍌",
+  "file": "data/img-kids/banana.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "orange",
+  "zh": "橙子",
+  "emoji": "🍊",
+  "file": "data/img-kids/orange.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "pear",
+  "zh": "梨",
+  "emoji": "🍐",
+  "file": "data/img-kids/pear.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "grapes",
+  "zh": "葡萄",
+  "emoji": "🍇",
+  "file": "data/img-kids/grapes.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "strawberry",
+  "zh": "草莓",
+  "emoji": "🍓",
+  "file": "data/img-kids/strawberry.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "watermelon",
+  "zh": "西瓜",
+  "emoji": "🍉",
+  "file": "data/img-kids/watermelon.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "lemon",
+  "zh": "柠檬",
+  "emoji": "🍋",
+  "file": "data/img-kids/lemon.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "blueberries",
+  "zh": "蓝莓",
+  "emoji": "🫐",
+  "file": "data/img-kids/blueberries.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "melon",
+  "zh": "甜瓜",
+  "emoji": "🍈",
+  "file": "data/img-kids/melon.jpg"
+ },
+ {
+  "group": "food-fruit",
+  "groupName": "水果",
+  "en": "fruit",
+  "zh": "水果",
+  "emoji": "🍓",
+  "file": "data/img-kids/fruit.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "vegetable",
+  "zh": "蔬菜",
+  "emoji": "🥦",
+  "file": "data/img-kids/vegetable.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "carrots",
+  "zh": "胡萝卜",
+  "emoji": "🥕",
+  "file": "data/img-kids/carrots.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "corn",
+  "zh": "玉米",
+  "emoji": "🌽",
+  "file": "data/img-kids/corn.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "pea",
+  "zh": "豌豆",
+  "emoji": "🫛",
+  "file": "data/img-kids/pea.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "bean",
+  "zh": "豆子",
+  "emoji": "🫘",
+  "file": "data/img-kids/bean.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "potato",
+  "zh": "土豆",
+  "emoji": "🥔",
+  "file": "data/img-kids/potato.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "tomato",
+  "zh": "西红柿",
+  "emoji": "🍅",
+  "file": "data/img-kids/tomato.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "onion",
+  "zh": "洋葱",
+  "emoji": "🧅",
+  "file": "data/img-kids/onion.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "pumpkin",
+  "zh": "南瓜",
+  "emoji": "🎃",
+  "file": "data/img-kids/pumpkin.jpg"
+ },
+ {
+  "group": "food-veg",
+  "groupName": "蔬菜",
+  "en": "broccoli",
+  "zh": "西兰花",
+  "emoji": "🥦",
+  "file": "data/img-kids/broccoli.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "bread",
+  "zh": "面包",
+  "emoji": "🍞",
+  "file": "data/img-kids/bread.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "egg",
+  "zh": "蛋",
+  "emoji": "🥚",
+  "file": "data/img-kids/egg.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "milk",
+  "zh": "牛奶",
+  "emoji": "🥛",
+  "file": "data/img-kids/milk.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "water",
+  "zh": "水",
+  "emoji": "💧",
+  "file": "data/img-kids/water.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "rice",
+  "zh": "米饭",
+  "emoji": "🍚",
+  "file": "data/img-kids/rice.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "noodles",
+  "zh": "面条",
+  "emoji": "🍜",
+  "file": "data/img-kids/noodles.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "soup",
+  "zh": "汤",
+  "emoji": "🍲",
+  "file": "data/img-kids/soup.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "juice",
+  "zh": "果汁",
+  "emoji": "🧃",
+  "file": "data/img-kids/juice.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "meat",
+  "zh": "肉",
+  "emoji": "🍖",
+  "file": "data/img-kids/meat.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "cereal",
+  "zh": "麦片",
+  "emoji": "🥣",
+  "file": "data/img-kids/cereal.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "pizza",
+  "zh": "披萨",
+  "emoji": "🍕",
+  "file": "data/img-kids/pizza.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "food",
+  "zh": "食物",
+  "emoji": "🍽️",
+  "file": "data/img-kids/food.jpg"
+ },
+ {
+  "group": "food-daily",
+  "groupName": "主食与饮品",
+  "en": "lunch",
+  "zh": "午饭",
+  "emoji": "🍱",
+  "file": "data/img-kids/lunch.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "cookie",
+  "zh": "饼干",
+  "emoji": "🍪",
+  "file": "data/img-kids/cookie.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "cake",
+  "zh": "蛋糕",
+  "emoji": "🍰",
+  "file": "data/img-kids/cake.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "cupcake",
+  "zh": "纸杯蛋糕",
+  "emoji": "🧁",
+  "file": "data/img-kids/cupcake.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "candy",
+  "zh": "糖果",
+  "emoji": "🍬",
+  "file": "data/img-kids/candy.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "pie",
+  "zh": "派",
+  "emoji": "🥧",
+  "file": "data/img-kids/pie.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "brownie",
+  "zh": "布朗尼",
+  "emoji": "🍫",
+  "file": "data/img-kids/brownie.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "ice cream",
+  "zh": "冰淇淋",
+  "emoji": "🍦",
+  "file": "data/img-kids/ice-cream.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "chocolate",
+  "zh": "巧克力",
+  "emoji": "🍫",
+  "file": "data/img-kids/chocolate.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "snack",
+  "zh": "零食",
+  "emoji": "🍿",
+  "file": "data/img-kids/snack.jpg"
+ },
+ {
+  "group": "food-sweet",
+  "groupName": "甜点与零食",
+  "en": "cream",
+  "zh": "奶油",
+  "emoji": "🍦",
+  "file": "data/img-kids/cream.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "hat",
+  "zh": "帽子",
+  "emoji": "🎩",
+  "file": "data/img-kids/hat.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "cap",
+  "zh": "帽子",
+  "emoji": "🧢",
+  "file": "data/img-kids/cap.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "shirt",
+  "zh": "衬衫",
+  "emoji": "👕",
+  "file": "data/img-kids/shirt.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "T-shirt",
+  "zh": "T恤",
+  "emoji": "👕",
+  "file": "data/img-kids/t-shirt.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "dress",
+  "zh": "连衣裙",
+  "emoji": "👗",
+  "file": "data/img-kids/dress.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "coat",
+  "zh": "外套",
+  "emoji": "🧥",
+  "file": "data/img-kids/coat.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "jacket",
+  "zh": "夹克",
+  "emoji": "🧥",
+  "file": "data/img-kids/jacket.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "sweater",
+  "zh": "毛衣",
+  "emoji": "🧥",
+  "file": "data/img-kids/sweater.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "pants",
+  "zh": "裤子",
+  "emoji": "👖",
+  "file": "data/img-kids/pants.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "jeans",
+  "zh": "牛仔裤",
+  "emoji": "👖",
+  "file": "data/img-kids/jeans.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "socks",
+  "zh": "袜子",
+  "emoji": "🧦",
+  "file": "data/img-kids/socks.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "shoes",
+  "zh": "鞋",
+  "emoji": "👟",
+  "file": "data/img-kids/shoes.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "boots",
+  "zh": "靴子",
+  "emoji": "🥾",
+  "file": "data/img-kids/boots.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "scarf",
+  "zh": "围巾",
+  "emoji": "🧣",
+  "file": "data/img-kids/scarf.jpg"
+ },
+ {
+  "group": "clothes",
+  "groupName": "衣服",
+  "en": "clothes",
+  "zh": "衣服",
+  "emoji": "👚",
+  "file": "data/img-kids/clothes.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "belt",
+  "zh": "腰带",
+  "emoji": "🪢",
+  "file": "data/img-kids/belt.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "sunglasses",
+  "zh": "太阳镜",
+  "emoji": "🕶️",
+  "file": "data/img-kids/sunglasses.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "helmet",
+  "zh": "头盔",
+  "emoji": "⛑️",
+  "file": "data/img-kids/helmet.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "swimsuit",
+  "zh": "泳衣",
+  "emoji": "🩱",
+  "file": "data/img-kids/swimsuit.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "skates",
+  "zh": "溜冰鞋",
+  "emoji": "⛸️",
+  "file": "data/img-kids/skates.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "mitten",
+  "zh": "连指手套",
+  "emoji": "🧤",
+  "file": "data/img-kids/mitten.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "gloves",
+  "zh": "手套",
+  "emoji": "🧤",
+  "file": "data/img-kids/gloves.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "bow",
+  "zh": "蝴蝶结",
+  "emoji": "🎀",
+  "file": "data/img-kids/bow.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "cape",
+  "zh": "斗篷",
+  "emoji": "🦸",
+  "file": "data/img-kids/cape.jpg"
+ },
+ {
+  "group": "clothes-acc",
+  "groupName": "穿戴与配饰",
+  "en": "mask",
+  "zh": "面具",
+  "emoji": "🎭",
+  "file": "data/img-kids/mask.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "toy",
+  "zh": "玩具",
+  "emoji": "🧸",
+  "file": "data/img-kids/toy.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "ball",
+  "zh": "球",
+  "emoji": "🏀",
+  "file": "data/img-kids/ball.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "blocks",
+  "zh": "积木",
+  "emoji": "🧱",
+  "file": "data/img-kids/blocks.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "doll",
+  "zh": "娃娃",
+  "emoji": "🪆",
+  "file": "data/img-kids/doll.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "kite",
+  "zh": "风筝",
+  "emoji": "🪁",
+  "file": "data/img-kids/kite.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "robot",
+  "zh": "机器人",
+  "emoji": "🤖",
+  "file": "data/img-kids/robot.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "drum",
+  "zh": "鼓",
+  "emoji": "🥁",
+  "file": "data/img-kids/drum.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "swing",
+  "zh": "秋千",
+  "emoji": "🎠",
+  "file": "data/img-kids/swing.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "slide",
+  "zh": "滑梯",
+  "emoji": "🛝",
+  "file": "data/img-kids/slide.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "puzzle",
+  "zh": "拼图",
+  "emoji": "🧩",
+  "file": "data/img-kids/puzzle.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "game",
+  "zh": "游戏",
+  "emoji": "🎲",
+  "file": "data/img-kids/game.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "teddy bear",
+  "zh": "泰迪熊",
+  "emoji": "🧸",
+  "file": "data/img-kids/teddy-bear.jpg"
+ },
+ {
+  "group": "toys",
+  "groupName": "玩具",
+  "en": "paint",
+  "zh": "颜料",
+  "emoji": "🎨",
+  "file": "data/img-kids/paint.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "baseball",
+  "zh": "棒球",
+  "emoji": "⚾",
+  "file": "data/img-kids/baseball.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "basketball",
+  "zh": "篮球",
+  "emoji": "🏀",
+  "file": "data/img-kids/basketball.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "football",
+  "zh": "橄榄球",
+  "emoji": "🏈",
+  "file": "data/img-kids/football.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "soccer",
+  "zh": "足球",
+  "emoji": "⚽",
+  "file": "data/img-kids/soccer.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "tennis",
+  "zh": "网球",
+  "emoji": "🎾",
+  "file": "data/img-kids/tennis.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "golf",
+  "zh": "高尔夫",
+  "emoji": "⛳",
+  "file": "data/img-kids/golf.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "volleyball",
+  "zh": "排球",
+  "emoji": "🏐",
+  "file": "data/img-kids/volleyball.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "bat",
+  "zh": "球棒",
+  "emoji": "🏏",
+  "file": "data/img-kids/bat.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "team",
+  "zh": "队",
+  "emoji": "🤝",
+  "file": "data/img-kids/team.jpg"
+ },
+ {
+  "group": "sports",
+  "groupName": "运动",
+  "en": "skateboard",
+  "zh": "滑板",
+  "emoji": "🛹",
+  "file": "data/img-kids/skateboard.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "car",
+  "zh": "汽车",
+  "emoji": "🚗",
+  "file": "data/img-kids/car.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "bus",
+  "zh": "公交车",
+  "emoji": "🚌",
+  "file": "data/img-kids/bus.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "truck",
+  "zh": "卡车",
+  "emoji": "🚚",
+  "file": "data/img-kids/truck.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "train",
+  "zh": "火车",
+  "emoji": "🚂",
+  "file": "data/img-kids/train.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "plane",
+  "zh": "飞机",
+  "emoji": "✈️",
+  "file": "data/img-kids/plane.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "boat",
+  "zh": "船",
+  "emoji": "🚤",
+  "file": "data/img-kids/boat.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "bike",
+  "zh": "自行车",
+  "emoji": "🚲",
+  "file": "data/img-kids/bike.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "taxi",
+  "zh": "出租车",
+  "emoji": "🚕",
+  "file": "data/img-kids/taxi.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "wagon",
+  "zh": "马车",
+  "emoji": "🚜",
+  "file": "data/img-kids/wagon.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "ship",
+  "zh": "轮船",
+  "emoji": "🚢",
+  "file": "data/img-kids/ship.jpg"
+ },
+ {
+  "group": "vehicles",
+  "groupName": "交通工具",
+  "en": "helicopter",
+  "zh": "直升机",
+  "emoji": "🚁",
+  "file": "data/img-kids/helicopter.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "house",
+  "zh": "房子",
+  "emoji": "🏠",
+  "file": "data/img-kids/house.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "door",
+  "zh": "门",
+  "emoji": "🚪",
+  "file": "data/img-kids/door.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "window",
+  "zh": "窗户",
+  "emoji": "🪟",
+  "file": "data/img-kids/window.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "room",
+  "zh": "房间",
+  "emoji": "🛋️",
+  "file": "data/img-kids/room.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "bed",
+  "zh": "床",
+  "emoji": "🛏️",
+  "file": "data/img-kids/bed.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "table",
+  "zh": "桌子",
+  "emoji": "🍽️",
+  "file": "data/img-kids/table.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "chair",
+  "zh": "椅子",
+  "emoji": "🪑",
+  "file": "data/img-kids/chair.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "desk",
+  "zh": "书桌",
+  "emoji": "🗄️",
+  "file": "data/img-kids/desk.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "sofa",
+  "zh": "沙发",
+  "emoji": "🛋️",
+  "file": "data/img-kids/sofa.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "lamp",
+  "zh": "台灯",
+  "emoji": "💡",
+  "file": "data/img-kids/lamp.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "pillow",
+  "zh": "枕头",
+  "emoji": "🛌",
+  "file": "data/img-kids/pillow.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "blanket",
+  "zh": "毯子",
+  "emoji": "🛏️",
+  "file": "data/img-kids/blanket.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "rug",
+  "zh": "地毯",
+  "emoji": "🧶",
+  "file": "data/img-kids/rug.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "wall",
+  "zh": "墙",
+  "emoji": "🧱",
+  "file": "data/img-kids/wall.jpg"
+ },
+ {
+  "group": "home",
+  "groupName": "家具与房间",
+  "en": "bathtub",
+  "zh": "浴缸",
+  "emoji": "🛁",
+  "file": "data/img-kids/bathtub.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "cup",
+  "zh": "杯子",
+  "emoji": "🥤",
+  "file": "data/img-kids/cup.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "bowl",
+  "zh": "碗",
+  "emoji": "🥣",
+  "file": "data/img-kids/bowl.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "plate",
+  "zh": "盘子",
+  "emoji": "🍽️",
+  "file": "data/img-kids/plate.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "spoon",
+  "zh": "勺子",
+  "emoji": "🥄",
+  "file": "data/img-kids/spoon.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "fork",
+  "zh": "叉子",
+  "emoji": "🍴",
+  "file": "data/img-kids/fork.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "napkin",
+  "zh": "餐巾",
+  "emoji": "🧻",
+  "file": "data/img-kids/napkin.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "bottle",
+  "zh": "瓶子",
+  "emoji": "🧴",
+  "file": "data/img-kids/bottle.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "pot",
+  "zh": "锅",
+  "emoji": "🍲",
+  "file": "data/img-kids/pot.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "box",
+  "zh": "盒子",
+  "emoji": "📦",
+  "file": "data/img-kids/box.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "bag",
+  "zh": "包",
+  "emoji": "🎒",
+  "file": "data/img-kids/bag.jpg"
+ },
+ {
+  "group": "kitchen",
+  "groupName": "厨房用品",
+  "en": "fridge",
+  "zh": "冰箱",
+  "emoji": "🗄️",
+  "file": "data/img-kids/fridge.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "book",
+  "zh": "书",
+  "emoji": "📖",
+  "file": "data/img-kids/book.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "pencil",
+  "zh": "铅笔",
+  "emoji": "✏️",
+  "file": "data/img-kids/pencil.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "paper",
+  "zh": "纸",
+  "emoji": "📄",
+  "file": "data/img-kids/paper.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "eraser",
+  "zh": "橡皮",
+  "emoji": "🧽",
+  "file": "data/img-kids/eraser.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "crayon",
+  "zh": "蜡笔",
+  "emoji": "🖍️",
+  "file": "data/img-kids/crayon.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "backpack",
+  "zh": "双肩包",
+  "emoji": "🎒",
+  "file": "data/img-kids/backpack.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "ruler",
+  "zh": "尺子",
+  "emoji": "📏",
+  "file": "data/img-kids/ruler.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "scissors",
+  "zh": "剪刀",
+  "emoji": "✂️",
+  "file": "data/img-kids/scissors.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "glue",
+  "zh": "胶水",
+  "emoji": "🧴",
+  "file": "data/img-kids/glue.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "letter",
+  "zh": "字母",
+  "emoji": "🔡",
+  "file": "data/img-kids/letter.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "word",
+  "zh": "单词",
+  "emoji": "🔤",
+  "file": "data/img-kids/word.jpg"
+ },
+ {
+  "group": "school",
+  "groupName": "学习用品",
+  "en": "page",
+  "zh": "页",
+  "emoji": "📄",
+  "file": "data/img-kids/page.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "key",
+  "zh": "钥匙",
+  "emoji": "🔑",
+  "file": "data/img-kids/key.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "clock",
+  "zh": "钟",
+  "emoji": "⏰",
+  "file": "data/img-kids/clock.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "phone",
+  "zh": "电话",
+  "emoji": "📱",
+  "file": "data/img-kids/phone.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "umbrella",
+  "zh": "雨伞",
+  "emoji": "☂️",
+  "file": "data/img-kids/umbrella.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "map",
+  "zh": "地图",
+  "emoji": "🗺️",
+  "file": "data/img-kids/map.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "suitcase",
+  "zh": "行李箱",
+  "emoji": "🧳",
+  "file": "data/img-kids/suitcase.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "TV",
+  "zh": "电视",
+  "emoji": "📺",
+  "file": "data/img-kids/tv.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "mirror",
+  "zh": "镜子",
+  "emoji": "🪞",
+  "file": "data/img-kids/mirror.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "towel",
+  "zh": "毛巾",
+  "emoji": "🛁",
+  "file": "data/img-kids/towel.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "soap",
+  "zh": "肥皂",
+  "emoji": "🧼",
+  "file": "data/img-kids/soap.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "toothbrush",
+  "zh": "牙刷",
+  "emoji": "🪥",
+  "file": "data/img-kids/toothbrush.jpg"
+ },
+ {
+  "group": "daily",
+  "groupName": "日常物品",
+  "en": "basket",
+  "zh": "篮子",
+  "emoji": "🧺",
+  "file": "data/img-kids/basket.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "hammer",
+  "zh": "锤子",
+  "emoji": "🔨",
+  "file": "data/img-kids/hammer.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "drill",
+  "zh": "电钻",
+  "emoji": "🛠️",
+  "file": "data/img-kids/drill.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "saw",
+  "zh": "锯子",
+  "emoji": "🪚",
+  "file": "data/img-kids/saw.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "rake",
+  "zh": "耙子",
+  "emoji": "🍂",
+  "file": "data/img-kids/rake.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "shovel",
+  "zh": "铲子",
+  "emoji": "🥄",
+  "file": "data/img-kids/shovel.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "hose",
+  "zh": "软管",
+  "emoji": "💦",
+  "file": "data/img-kids/hose.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "bench",
+  "zh": "长椅",
+  "emoji": "🪑",
+  "file": "data/img-kids/bench.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "fence",
+  "zh": "栅栏",
+  "emoji": "🚧",
+  "file": "data/img-kids/fence.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "bucket",
+  "zh": "桶",
+  "emoji": "🪣",
+  "file": "data/img-kids/bucket.jpg"
+ },
+ {
+  "group": "tools",
+  "groupName": "工具与户外",
+  "en": "ladder",
+  "zh": "梯子",
+  "emoji": "🪜",
+  "file": "data/img-kids/ladder.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "home",
+  "zh": "家",
+  "emoji": "🏠",
+  "file": "data/img-kids/home.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "school",
+  "zh": "学校",
+  "emoji": "🏫",
+  "file": "data/img-kids/school.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "classroom",
+  "zh": "教室",
+  "emoji": "🏫",
+  "file": "data/img-kids/classroom.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "library",
+  "zh": "图书馆",
+  "emoji": "📚",
+  "file": "data/img-kids/library.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "park",
+  "zh": "公园",
+  "emoji": "🏞️",
+  "file": "data/img-kids/park.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "zoo",
+  "zh": "动物园",
+  "emoji": "🦁",
+  "file": "data/img-kids/zoo.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "store",
+  "zh": "商店",
+  "emoji": "🏪",
+  "file": "data/img-kids/store.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "beach",
+  "zh": "海滩",
+  "emoji": "🏖️",
+  "file": "data/img-kids/beach.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "city",
+  "zh": "城市",
+  "emoji": "🏙️",
+  "file": "data/img-kids/city.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "garden",
+  "zh": "花园",
+  "emoji": "🌻",
+  "file": "data/img-kids/garden.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "backyard",
+  "zh": "后院",
+  "emoji": "🏡",
+  "file": "data/img-kids/backyard.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "playground",
+  "zh": "游乐场",
+  "emoji": "🎡",
+  "file": "data/img-kids/playground.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "gym",
+  "zh": "体育馆",
+  "emoji": "🏋️",
+  "file": "data/img-kids/gym.jpg"
+ },
+ {
+  "group": "places",
+  "groupName": "场所",
+  "en": "bookstore",
+  "zh": "书店",
+  "emoji": "📚",
+  "file": "data/img-kids/bookstore.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "street",
+  "zh": "街道",
+  "emoji": "🛣️",
+  "file": "data/img-kids/street.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "sidewalk",
+  "zh": "人行道",
+  "emoji": "🚶",
+  "file": "data/img-kids/sidewalk.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "building",
+  "zh": "建筑物",
+  "emoji": "🏢",
+  "file": "data/img-kids/building.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "step",
+  "zh": "台阶",
+  "emoji": "🪜",
+  "file": "data/img-kids/step.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "gate",
+  "zh": "大门",
+  "emoji": "🚪",
+  "file": "data/img-kids/gate.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "mailbox",
+  "zh": "邮箱",
+  "emoji": "📮",
+  "file": "data/img-kids/mailbox.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "seat",
+  "zh": "座位",
+  "emoji": "💺",
+  "file": "data/img-kids/seat.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "road",
+  "zh": "马路",
+  "emoji": "🛣️",
+  "file": "data/img-kids/road.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "bridge",
+  "zh": "桥",
+  "emoji": "🌉",
+  "file": "data/img-kids/bridge.jpg"
+ },
+ {
+  "group": "street",
+  "groupName": "街道",
+  "en": "lunchroom",
+  "zh": "食堂",
+  "emoji": "🍽️",
+  "file": "data/img-kids/lunchroom.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "sun",
+  "zh": "太阳",
+  "emoji": "☀️",
+  "file": "data/img-kids/sun.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "moon",
+  "zh": "月亮",
+  "emoji": "🌙",
+  "file": "data/img-kids/moon.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "sky",
+  "zh": "天空",
+  "emoji": "🌤️",
+  "file": "data/img-kids/sky.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "cloud",
+  "zh": "云",
+  "emoji": "☁️",
+  "file": "data/img-kids/cloud.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "rain",
+  "zh": "雨",
+  "emoji": "🌧️",
+  "file": "data/img-kids/rain.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "snow",
+  "zh": "雪",
+  "emoji": "❄️",
+  "file": "data/img-kids/snow.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "wind",
+  "zh": "风",
+  "emoji": "🌬️",
+  "file": "data/img-kids/wind.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "storm",
+  "zh": "暴风雨",
+  "emoji": "⛈️",
+  "file": "data/img-kids/storm.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "rainbow",
+  "zh": "彩虹",
+  "emoji": "🌈",
+  "file": "data/img-kids/rainbow.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "weather",
+  "zh": "天气",
+  "emoji": "🌦️",
+  "file": "data/img-kids/weather.jpg"
+ },
+ {
+  "group": "sky",
+  "groupName": "天空与天气",
+  "en": "sunshine",
+  "zh": "阳光",
+  "emoji": "☀️",
+  "file": "data/img-kids/sunshine.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "spring",
+  "zh": "春天",
+  "emoji": "🌸",
+  "file": "data/img-kids/spring.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "summer",
+  "zh": "夏天",
+  "emoji": "🌞",
+  "file": "data/img-kids/summer.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "fall",
+  "zh": "秋天",
+  "emoji": "🍂",
+  "file": "data/img-kids/fall.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "winter",
+  "zh": "冬天",
+  "emoji": "⛄",
+  "file": "data/img-kids/winter.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "tree",
+  "zh": "树",
+  "emoji": "🌳",
+  "file": "data/img-kids/tree.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "flower",
+  "zh": "花",
+  "emoji": "🌸",
+  "file": "data/img-kids/flower.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "grass",
+  "zh": "草",
+  "emoji": "🌿",
+  "file": "data/img-kids/grass.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "leaf",
+  "zh": "叶子",
+  "emoji": "🍃",
+  "file": "data/img-kids/leaf.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "seed",
+  "zh": "种子",
+  "emoji": "🌰",
+  "file": "data/img-kids/seed.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "plant",
+  "zh": "植物",
+  "emoji": "🌱",
+  "file": "data/img-kids/plant.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "acorn",
+  "zh": "橡果",
+  "emoji": "🌰",
+  "file": "data/img-kids/acorn.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "snowman",
+  "zh": "雪人",
+  "emoji": "⛄",
+  "file": "data/img-kids/snowman.jpg"
+ },
+ {
+  "group": "season",
+  "groupName": "四季与植物",
+  "en": "sled",
+  "zh": "雪橇",
+  "emoji": "🛷",
+  "file": "data/img-kids/sled.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "rock",
+  "zh": "石头",
+  "emoji": "🪨",
+  "file": "data/img-kids/rock.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "mountain",
+  "zh": "山",
+  "emoji": "⛰️",
+  "file": "data/img-kids/mountain.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "sand",
+  "zh": "沙子",
+  "emoji": "🏖️",
+  "file": "data/img-kids/sand.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "dirt",
+  "zh": "泥土",
+  "emoji": "🟤",
+  "file": "data/img-kids/dirt.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "mud",
+  "zh": "泥",
+  "emoji": "🟤",
+  "file": "data/img-kids/mud.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "hole",
+  "zh": "洞",
+  "emoji": "🕳️",
+  "file": "data/img-kids/hole.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "log",
+  "zh": "木头",
+  "emoji": "🪵",
+  "file": "data/img-kids/log.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "fire",
+  "zh": "火",
+  "emoji": "🔥",
+  "file": "data/img-kids/fire.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "ice",
+  "zh": "冰",
+  "emoji": "🧊",
+  "file": "data/img-kids/ice.jpg"
+ },
+ {
+  "group": "earth",
+  "groupName": "大地",
+  "en": "hill",
+  "zh": "小山",
+  "emoji": "🏞️",
+  "file": "data/img-kids/hill.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "ocean",
+  "zh": "海洋",
+  "emoji": "🌊",
+  "file": "data/img-kids/ocean.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "wave",
+  "zh": "波浪",
+  "emoji": "🌊",
+  "file": "data/img-kids/wave.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "lake",
+  "zh": "湖",
+  "emoji": "🏞️",
+  "file": "data/img-kids/lake.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "river",
+  "zh": "河",
+  "emoji": "🌊",
+  "file": "data/img-kids/river.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "coast",
+  "zh": "海岸",
+  "emoji": "🏖️",
+  "file": "data/img-kids/coast.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "cliff",
+  "zh": "悬崖",
+  "emoji": "⛰️",
+  "file": "data/img-kids/cliff.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "seaweed",
+  "zh": "海藻",
+  "emoji": "🌿",
+  "file": "data/img-kids/seaweed.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "coral",
+  "zh": "珊瑚",
+  "emoji": "🪸",
+  "file": "data/img-kids/coral.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "dock",
+  "zh": "码头",
+  "emoji": "⚓",
+  "file": "data/img-kids/dock.jpg"
+ },
+ {
+  "group": "ocean",
+  "groupName": "海洋与水",
+  "en": "lighthouse",
+  "zh": "灯塔",
+  "emoji": "🗼",
+  "file": "data/img-kids/lighthouse.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "go",
+  "zh": "去",
+  "emoji": "➡️",
+  "file": "data/img-kids/go.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "come",
+  "zh": "来",
+  "emoji": "⬅️",
+  "file": "data/img-kids/come.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "walk",
+  "zh": "走",
+  "emoji": "🚶",
+  "file": "data/img-kids/walk.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "run",
+  "zh": "跑",
+  "emoji": "🏃",
+  "file": "data/img-kids/run.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "jump",
+  "zh": "跳",
+  "emoji": "🤾",
+  "file": "data/img-kids/jump.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "sit",
+  "zh": "坐",
+  "emoji": "🧘",
+  "file": "data/img-kids/sit.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "stand",
+  "zh": "站",
+  "emoji": "🧍",
+  "file": "data/img-kids/stand.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "sleep",
+  "zh": "睡觉",
+  "emoji": "😴",
+  "file": "data/img-kids/sleep.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "eat",
+  "zh": "吃",
+  "emoji": "🍴",
+  "file": "data/img-kids/eat.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "drink",
+  "zh": "喝",
+  "emoji": "🥤",
+  "file": "data/img-kids/drink.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "swim",
+  "zh": "游泳",
+  "emoji": "🏊",
+  "file": "data/img-kids/swim.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "fly",
+  "zh": "飞",
+  "emoji": "🕊️",
+  "file": "data/img-kids/fly.jpg"
+ },
+ {
+  "group": "actions-body",
+  "groupName": "动作·身体",
+  "en": "play",
+  "zh": "玩",
+  "emoji": "🎮",
+  "file": "data/img-kids/play.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "look",
+  "zh": "看",
+  "emoji": "🔍",
+  "file": "data/img-kids/look.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "see",
+  "zh": "看见",
+  "emoji": "👀",
+  "file": "data/img-kids/see.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "read",
+  "zh": "读",
+  "emoji": "📖",
+  "file": "data/img-kids/read.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "sing",
+  "zh": "唱",
+  "emoji": "🎤",
+  "file": "data/img-kids/sing.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "draw",
+  "zh": "画",
+  "emoji": "🎨",
+  "file": "data/img-kids/draw.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "write",
+  "zh": "写",
+  "emoji": "✍️",
+  "file": "data/img-kids/write.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "open",
+  "zh": "打开",
+  "emoji": "🔓",
+  "file": "data/img-kids/open.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "close",
+  "zh": "关闭",
+  "emoji": "🔒",
+  "file": "data/img-kids/close.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "make",
+  "zh": "做",
+  "emoji": "🛠️",
+  "file": "data/img-kids/make.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "find",
+  "zh": "找",
+  "emoji": "🔍",
+  "file": "data/img-kids/find.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "help",
+  "zh": "帮助",
+  "emoji": "🤝",
+  "file": "data/img-kids/help.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "ride",
+  "zh": "骑",
+  "emoji": "🚴",
+  "file": "data/img-kids/ride.jpg"
+ },
+ {
+  "group": "actions-daily",
+  "groupName": "动作·日常",
+  "en": "wash",
+  "zh": "洗",
+  "emoji": "🚿",
+  "file": "data/img-kids/wash.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "hug",
+  "zh": "拥抱",
+  "emoji": "🤗",
+  "file": "data/img-kids/hug.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "kiss",
+  "zh": "亲吻",
+  "emoji": "😘",
+  "file": "data/img-kids/kiss.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "smile",
+  "zh": "微笑",
+  "emoji": "😊",
+  "file": "data/img-kids/smile.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "laugh",
+  "zh": "笑",
+  "emoji": "😄",
+  "file": "data/img-kids/laugh.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "cry",
+  "zh": "哭",
+  "emoji": "😢",
+  "file": "data/img-kids/cry.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "love",
+  "zh": "爱",
+  "emoji": "❤️",
+  "file": "data/img-kids/love.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "pat",
+  "zh": "轻拍",
+  "emoji": "👋",
+  "file": "data/img-kids/pat.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "wink",
+  "zh": "眨眼",
+  "emoji": "😉",
+  "file": "data/img-kids/wink.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "clap",
+  "zh": "拍手",
+  "emoji": "👏",
+  "file": "data/img-kids/clap.jpg"
+ },
+ {
+  "group": "actions-feel",
+  "groupName": "动作·情感",
+  "en": "fun",
+  "zh": "有趣",
+  "emoji": "🎉",
+  "file": "data/img-kids/fun.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "big",
+  "zh": "大的",
+  "emoji": "🐘",
+  "file": "data/img-kids/big.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "small",
+  "zh": "小的",
+  "emoji": "🐭",
+  "file": "data/img-kids/small.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "little",
+  "zh": "小的",
+  "emoji": "🐭",
+  "file": "data/img-kids/little.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "long",
+  "zh": "长的",
+  "emoji": "📏",
+  "file": "data/img-kids/long.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "short",
+  "zh": "短的/矮的",
+  "emoji": "✂️",
+  "file": "data/img-kids/short.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "tall",
+  "zh": "高的",
+  "emoji": "🗼",
+  "file": "data/img-kids/tall.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "round",
+  "zh": "圆的",
+  "emoji": "⭕",
+  "file": "data/img-kids/round.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "thin",
+  "zh": "瘦的",
+  "emoji": "🪶",
+  "file": "data/img-kids/thin.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "wide",
+  "zh": "宽的",
+  "emoji": "↔️",
+  "file": "data/img-kids/wide.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "heavy",
+  "zh": "重的",
+  "emoji": "🏋️",
+  "file": "data/img-kids/heavy.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "light",
+  "zh": "轻的",
+  "emoji": "🪶",
+  "file": "data/img-kids/light.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "many",
+  "zh": "许多",
+  "emoji": "🔢",
+  "file": "data/img-kids/many.jpg"
+ },
+ {
+  "group": "adj-size",
+  "groupName": "形容词·大小",
+  "en": "curly",
+  "zh": "卷曲的",
+  "emoji": "🌀",
+  "file": "data/img-kids/curly.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "happy",
+  "zh": "快乐的",
+  "emoji": "😊",
+  "file": "data/img-kids/happy.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "sad",
+  "zh": "伤心的",
+  "emoji": "😞",
+  "file": "data/img-kids/sad.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "angry",
+  "zh": "生气的",
+  "emoji": "😠",
+  "file": "data/img-kids/angry.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "sleepy",
+  "zh": "困的",
+  "emoji": "😪",
+  "file": "data/img-kids/sleepy.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "surprised",
+  "zh": "惊讶的",
+  "emoji": "😲",
+  "file": "data/img-kids/surprised.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "silly",
+  "zh": "傻傻的",
+  "emoji": "🤪",
+  "file": "data/img-kids/silly.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "hot",
+  "zh": "热的",
+  "emoji": "🔥",
+  "file": "data/img-kids/hot.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "cold",
+  "zh": "冷的",
+  "emoji": "🧊",
+  "file": "data/img-kids/cold.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "warm",
+  "zh": "温暖的",
+  "emoji": "🌡️",
+  "file": "data/img-kids/warm.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "cool",
+  "zh": "凉爽的",
+  "emoji": "🍃",
+  "file": "data/img-kids/cool.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "clean",
+  "zh": "干净的",
+  "emoji": "✨",
+  "file": "data/img-kids/clean.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "dirty",
+  "zh": "脏的",
+  "emoji": "🪣",
+  "file": "data/img-kids/dirty.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "fast",
+  "zh": "快的",
+  "emoji": "💨",
+  "file": "data/img-kids/fast.jpg"
+ },
+ {
+  "group": "adj-feel",
+  "groupName": "形容词·感受",
+  "en": "slow",
+  "zh": "慢的",
+  "emoji": "🐌",
+  "file": "data/img-kids/slow.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "new",
+  "zh": "新的",
+  "emoji": "🆕",
+  "file": "data/img-kids/new.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "old",
+  "zh": "旧的",
+  "emoji": "⏳",
+  "file": "data/img-kids/old.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "good",
+  "zh": "好的",
+  "emoji": "👍",
+  "file": "data/img-kids/good.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "bad",
+  "zh": "坏的",
+  "emoji": "👎",
+  "file": "data/img-kids/bad.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "nice",
+  "zh": "好的",
+  "emoji": "👌",
+  "file": "data/img-kids/nice.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "quiet",
+  "zh": "安静的",
+  "emoji": "🤫",
+  "file": "data/img-kids/quiet.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "loud",
+  "zh": "大声的",
+  "emoji": "📢",
+  "file": "data/img-kids/loud.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "soft",
+  "zh": "软的",
+  "emoji": "🧸",
+  "file": "data/img-kids/soft.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "hard",
+  "zh": "硬的",
+  "emoji": "🧱",
+  "file": "data/img-kids/hard.jpg"
+ },
+ {
+  "group": "adj-state",
+  "groupName": "形容词·状态",
+  "en": "wet",
+  "zh": "湿的",
+  "emoji": "💧",
+  "file": "data/img-kids/wet.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "on",
+  "zh": "在…上",
+  "emoji": "☝️",
+  "file": "data/img-kids/on.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "in",
+  "zh": "在…里",
+  "emoji": "📥",
+  "file": "data/img-kids/in.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "under",
+  "zh": "在…下",
+  "emoji": "⬇️",
+  "file": "data/img-kids/under.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "over",
+  "zh": "在…上方",
+  "emoji": "🔼",
+  "file": "data/img-kids/over.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "up",
+  "zh": "向上",
+  "emoji": "⬆️",
+  "file": "data/img-kids/up.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "down",
+  "zh": "向下",
+  "emoji": "🔽",
+  "file": "data/img-kids/down.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "behind",
+  "zh": "在…后面",
+  "emoji": "🔄",
+  "file": "data/img-kids/behind.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "next to",
+  "zh": "在…旁边",
+  "emoji": "↔️",
+  "file": "data/img-kids/next-to.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "out",
+  "zh": "出去",
+  "emoji": "📤",
+  "file": "data/img-kids/out.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "day",
+  "zh": "白天",
+  "emoji": "☀️",
+  "file": "data/img-kids/day.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "night",
+  "zh": "夜晚",
+  "emoji": "🌃",
+  "file": "data/img-kids/night.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "morning",
+  "zh": "早上",
+  "emoji": "🌅",
+  "file": "data/img-kids/morning.jpg"
+ },
+ {
+  "group": "position-time",
+  "groupName": "方位与时间",
+  "en": "evening",
+  "zh": "晚上",
+  "emoji": "🌇",
+  "file": "data/img-kids/evening.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "I",
+  "zh": "我",
+  "emoji": "🇮",
+  "file": "data/img-kids/i.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "me",
+  "zh": "我",
+  "emoji": "🔤",
+  "file": "data/img-kids/me.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "my",
+  "zh": "我的",
+  "emoji": "🔤",
+  "file": "data/img-kids/my.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "you",
+  "zh": "你",
+  "emoji": "🔤",
+  "file": "data/img-kids/you.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "we",
+  "zh": "我们",
+  "emoji": "🔤",
+  "file": "data/img-kids/we.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "it",
+  "zh": "它",
+  "emoji": "🔤",
+  "file": "data/img-kids/it.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "is",
+  "zh": "是",
+  "emoji": "🔤",
+  "file": "data/img-kids/is.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "can",
+  "zh": "能",
+  "emoji": "🔤",
+  "file": "data/img-kids/can.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "like",
+  "zh": "喜欢",
+  "emoji": "❤️",
+  "file": "data/img-kids/like.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "yes",
+  "zh": "是",
+  "emoji": "✅",
+  "file": "data/img-kids/yes.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "no",
+  "zh": "不",
+  "emoji": "❌",
+  "file": "data/img-kids/no.jpg"
+ },
+ {
+  "group": "sight",
+  "groupName": "高频词",
+  "en": "not",
+  "zh": "不",
+  "emoji": "❌",
+  "file": "data/img-kids/not.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "birthday",
+  "zh": "生日",
+  "emoji": "🎂",
+  "file": "data/img-kids/birthday.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "party",
+  "zh": "派对",
+  "emoji": "🎉",
+  "file": "data/img-kids/party.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "gift",
+  "zh": "礼物",
+  "emoji": "🎁",
+  "file": "data/img-kids/gift.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "card",
+  "zh": "贺卡",
+  "emoji": "💌",
+  "file": "data/img-kids/card.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "candle",
+  "zh": "蜡烛",
+  "emoji": "🕯️",
+  "file": "data/img-kids/candle.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "Christmas",
+  "zh": "圣诞节",
+  "emoji": "🎄",
+  "file": "data/img-kids/christmas.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "Santa",
+  "zh": "圣诞老人",
+  "emoji": "🎅",
+  "file": "data/img-kids/santa.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "lights",
+  "zh": "灯",
+  "emoji": "💡",
+  "file": "data/img-kids/lights.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "stocking",
+  "zh": "长袜",
+  "emoji": "🧦",
+  "file": "data/img-kids/stocking.jpg"
+ },
+ {
+  "group": "holiday",
+  "groupName": "节日与庆祝",
+  "en": "balloon",
+  "zh": "气球",
+  "emoji": "🎈",
+  "file": "data/img-kids/balloon.jpg"
+ }
+]
