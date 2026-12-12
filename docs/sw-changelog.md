@@ -4,6 +4,9 @@
 > 规则：**凡是改动 `APP_SHELL` 清单里的文件，都要递增 `sw.js` 的 `CACHE` 常量**，
 > 否则已安装的 PWA 用户会一直拿到旧缓存。新版本请追加到本文件顶部（按版本倒序不必强制，但请注明日期）。
 
+## v63（2026-12-12）
+- v2.6.8：二阶打乱能力集合到 `tools/bldscramble/`（新增 bld2-core.js 引用）、`tools/2x2` 出题去重（缓存失效，递增以防旧页驻留）。
+
 ## v62（2026-12-10）
 - v2.6.7：三盲翻色口径修复（`/tools/timer/timer.js`、`/tools/timer/timer.css`、`/tools/timer/index.html`
   加「翻色口径」下拉、`scrCfgOf()` 透传 `eFlipMode/cFlipMode`）；外观同步注册

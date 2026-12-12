@@ -90,6 +90,32 @@
     padding-top: 12px; border-top: 1px dashed var(--line); line-height: 1.7;
   }
 
+  .related-tools { max-width: 1100px; margin: 0 auto 16px; padding: 10px 16px;
+                   display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+                   font-size: 0.8rem; color: var(--fg-3); }
+  .related-tools a { color: var(--brand); text-decoration: none; font-weight: 700; }
+  .related-tools a:hover { text-decoration: underline; }
+
+  /* ===== 二阶子模式 ===== */
+  .mode-tabs { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--line);
+               padding: 3px; margin-bottom: 14px; flex-wrap: wrap; }
+  .mtab { flex: 1; min-width: 90px; padding: 7px 6px; border: none; border-radius: 5px;
+          background: transparent; color: var(--fg-3); cursor: pointer; font: inherit;
+          font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  .mtab.active { background: var(--brand); color: var(--on-brand); }
+  .two-hint { font-size: 0.75rem; color: var(--fg-3); line-height: 1.7; margin: 4px 0 10px; }
+  .two-example { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 8px; }
+  .ex2 { padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px;
+         background: var(--bg-soft); color: var(--fg-2); cursor: pointer; font: inherit; font-size: 0.76rem; }
+  .ex2:hover { border-color: var(--brand); color: var(--brand); }
+  .two-alpha { margin-top: 10px; line-height: 2; font-size: 0.78rem; }
+  .two-alpha .chip { display: inline-block; padding: 1px 7px; margin: 0 3px 3px 0;
+                     border: 1px solid var(--line); border-radius: 4px; color: var(--fg-2); }
+  .two-alpha .chip.grp { border-color: var(--brand); color: var(--brand); font-weight: 700; }
+  .verify-line { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--fg-3); }
+  .verify-line .ok { color: var(--green); }
+  .verify-line .bad { color: var(--red); }
+
   /* ===== 右侧输出 ===== */
   .output-card { display: flex; flex-direction: column; min-height: 480px; }
   .output-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -165,6 +191,14 @@
   <p class="page-sub">彳亍编码 · 按编码特征生成 WCA 打乱 · 严格满足参数</p>
 </header>
 
+<div class="related-tools">
+  <span>相关工具：</span>
+  <a href="/tools/2bld/">二阶编码转打乱</a>
+  <a href="/tools/2x2/">二阶练习纸</a>
+  <a href="/tools/practice/">练习题生成器</a>
+  <a href="/tools/3bld/association.html">联想词出题（三阶）</a>
+</div>
+
 <main class="container">
   <aside class="card panel-card">
     <div class="tabs">
@@ -219,30 +253,75 @@
 
       <div id="twoParams" style="display:none">
         <div class="group-title">二阶设置</div>
-        <div class="field"><label for="twoCode">编码数量（错位角块）</label>
-          <select id="twoCode">
-            <option value="any">不限（随机打乱）</option>
-            <option value="3">3 个</option>
-            <option value="4" selected>4 个</option>
-            <option value="5">5 个</option>
-            <option value="6">6 个</option>
-            <option value="7">7 个</option>
-            <option value="8">8 个</option>
-          </select>
+        <div class="mode-tabs" id="twoModeTabs">
+          <button type="button" class="mtab active" data-two-mode="param">参数出题</button>
+          <button type="button" class="mtab" data-two-mode="letters">按字母出题</button>
+          <button type="button" class="mtab" data-two-mode="code">给定编码出打乱</button>
         </div>
-        <div class="field"><label for="twoFlip">翻色数量（扭曲角块）</label>
-          <select id="twoFlip">
-            <option value="any">不限</option>
-            <option value="0">0 个</option>
-            <option value="1">1 个（自动转 2）</option>
-            <option value="2" selected>2 个</option>
-            <option value="3">3 个</option>
-            <option value="4">4 个</option>
-            <option value="5">5 个</option>
-            <option value="6">6 个</option>
-          </select>
+
+        <!-- 模式1：参数出题（原功能 + 全编码长度） -->
+        <div class="two-pane" data-two-pane="param">
+          <div class="field"><label for="twoCode">编码长度（错位角块）</label>
+            <select id="twoCode">
+              <option value="any">不限（随机打乱）</option>
+              <option value="1">1 个（单块不可能，自动按 3）</option>
+              <option value="2">2 个（物理不可达，自动按 3）</option>
+              <option value="3">3 个</option>
+              <option value="4" selected>4 个</option>
+              <option value="5">5 个</option>
+              <option value="6">6 个</option>
+              <option value="7">7 个</option>
+              <option value="8">8 个</option>
+            </select>
+          </div>
+          <div class="field"><label for="twoFlip">翻色数量（扭曲角块）</label>
+            <select id="twoFlip">
+              <option value="any">不限</option>
+              <option value="0">0 个</option>
+              <option value="1">1 个（自动转 2）</option>
+              <option value="2" selected>2 个</option>
+              <option value="3">3 个</option>
+              <option value="4">4 个</option>
+              <option value="5">5 个</option>
+              <option value="6">6 个</option>
+              <option value="7">7 个</option>
+              <option value="8">8 个</option>
+            </select>
+          </div>
+          <div class="two-hint">二阶盲拧编码长度 = 错位角块数。物理上 1、2 个错位不可独立存在，会自动按 3 处理；3~8 全覆盖。</div>
         </div>
-        
+
+        <!-- 模式2：按字母出题（来自 tools/2bld 的批量出题） -->
+        <div class="two-pane" data-two-pane="letters" hidden>
+          <div class="field"><label for="twoTokens">要练的字母 <span class="hint">空格分隔，单个字母或字母对，如 M T FC</span></label>
+            <input type="text" id="twoTokens" placeholder="例如 S T RT 或 M T FC" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field"><label for="twoCap">码长上限</label>
+            <select id="twoCap">
+              <option value="0">不限</option>
+              <option value="12" selected>≤ 12</option>
+              <option value="10">≤ 10</option>
+              <option value="8">≤ 8</option>
+            </select>
+          </div>
+          <div class="two-hint">每条打乱的编码都会包含你填的字母。生成条数用上方「生成条数」控制（最多 50）。</div>
+          <div class="two-alpha" id="twoAlpha"></div>
+        </div>
+
+        <!-- 模式3：给定编码出打乱（来自 tools/2bld 的单个编码） -->
+        <div class="two-pane" data-two-pane="code" hidden>
+          <div class="field"><label for="twoInputCode">编码 <span class="hint">字母，可用空格或 - 分隔，如 HRCWFO 或 AWGD</span></label>
+            <input type="text" id="twoInputCode" placeholder="例如 HRCWFO 或 AWGD" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="two-example">
+            <button type="button" class="ex2" data-code="HRCWFO">6 循环</button>
+            <button type="button" class="ex2" data-code="GHDEAB">三个翻角</button>
+            <button type="button" class="ex2" data-code="AWGD" title="4 个不同字母，合法">4 字母</button>
+            <button type="button" class="ex2" data-code="G">单个交换</button>
+          </div>
+          <div class="two-hint">按编码反推出打乱公式，并自动读回验证。编码里同一字母只会出现一次。</div>
+        </div>
+
       </div>
     </section>
 
@@ -336,7 +415,7 @@
   <section class="card output-card">
     <div class="output-head">
       <span class="output-title">生成结果</span>
-      <span class="output-tip">生成后自动复制，可直接粘贴到计时器</span>
+      <span class="output-tip" id="outputTip">生成后自动复制，可直接粘贴到计时器</span>
     </div>
     <div class="output-area" id="output">
       <div class="placeholder">点击「开始生成」生成盲拧打乱公式</div>
@@ -352,6 +431,7 @@
 <div class="toast" id="toast"><div class="tick">✓</div><div>已添加到剪贴板</div></div>
 
 <script src="/assets/js/bld-scramble-core.js"></script>
+<script src="/assets/js/bld2-core.js"></script>
 <script>
 "use strict";
 
@@ -668,15 +748,29 @@ function scramble2x2Controlled(k, f) {
   return invertMoves(S);
 }
 
-function render2x2() {
-  const count = Math.max(1, parseInt($('count').value, 10) || 1);
-  const showNo = $('setNo').value === '1';
+// 当前二阶子模式
+let twoMode = 'param';
+
+function esc2(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// 确保 bld2 引擎表已构建（首次用时构建，约百毫秒）
+let bld2Ready = false;
+function ensureBld2() {
+  if (bld2Ready) return true;
+  if (!window.Bld2) return false;
+  try { window.Bld2.buildTables(); bld2Ready = true; } catch (e) { return false; }
+  return true;
+}
+
+// 模式1：参数出题（原逻辑）
+function render2x2Param(count, showNo) {
   const codeMode = $('twoCode').value;
   const flipMode = $('twoFlip').value;
-  const status = $('status');
-  const out = $('output');
-  status.className = 'status';
-  status.textContent = '生成中…';
+  const status = $('status'), out = $('output');
   setTimeout(() => {
     const results = [];
     let meta = '';
@@ -689,13 +783,14 @@ function render2x2() {
         seq = generate2x2Scramble(len).join(' ');
         meta = '随机打乱（仅 R/U/F，相邻不同面）';
       } else {
-        const k = parseInt(codeMode, 10);
+        let k = parseInt(codeMode, 10);
+        if (k < 3) k = 3;   // 1、2 个错位物理不可达，自动按 3
         const f = flipMode === 'any' ? -1 : parseInt(flipMode, 10);
         seq = scramble2x2Controlled(k, f).join(' ');
         const fTxt = f < 0 ? '翻色不限' : ('翻色 ' + (f === 1 ? 2 : f) + ' 个');
         meta = '编码 ' + k + ' 个 · ' + fTxt + ' · 求解器逆推最优步';
       }
-      results.push('<div class="scramble-item"><span class="scramble">' + (showNo ? (i + 1) + '. ' + seq : seq) + '</span></div>');
+      results.push('<div class="scramble-item"><span class="scramble">' + (showNo ? (i + 1) + '. ' : '') + esc2(seq) + '</span></div>');
     }
     out.innerHTML = results.join('\n\n');
     status.className = 'status ok';
@@ -705,10 +800,121 @@ function render2x2() {
   }, 30);
 }
 
+// 模式2：按字母出题（复用 bld2-core.batchGenerate）
+function render2x2Letters(count, showNo) {
+  const status = $('status'), out = $('output');
+  const raw = ($('twoTokens').value || '').trim();
+  status.className = 'status';
+  if (!raw) { status.className = 'status err'; status.textContent = '请先填要练的字母，例如 S T RT'; return; }
+  if (!ensureBld2()) { status.className = 'status err'; status.textContent = '二阶引擎未加载，请刷新页面重试'; return; }
+  status.textContent = '生成中…';
+  setTimeout(() => {
+    const cap = parseInt($('twoCap').value, 10) || 0;
+    let res;
+    try { res = window.Bld2.batchGenerate(raw, Math.min(50, count), { maxLen: cap }); }
+    catch (e) {
+      status.className = 'status err'; status.textContent = e.message || String(e);
+      out.innerHTML = '<div class="placeholder">生成失败，请调整字母组合</div>';
+      return;
+    }
+    const tokens = window.Bld2.parseTokens(raw);
+    const results = [];
+    res.items.forEach((it, i) => {
+      let seq = '', steps = 0;
+      try { const r = window.Bld2.codeToScramble(it.code); seq = r.moves.join(' '); steps = r.moves.length; }
+      catch (e) { seq = ''; steps = 0; }
+      const capTxt = res.relaxed ? '（码长上限已放宽到 ' + (res.capUsed ? '≤ ' + res.capUsed : '不限') + '）' : '';
+      results.push('<div class="scramble-item"><span class="scramble">' + (showNo ? (i + 1) + '. ' : '') + esc2(seq) + '</span>'
+        + '<span class="formula-block">编码 ' + esc2(it.code) + ' · ' + steps + ' 步' + capTxt + '</span></div>');
+    });
+    out.innerHTML = results.join('\n\n');
+    status.className = 'status ok';
+    status.textContent = '已生成 ' + res.items.length + ' 条 · 每条编码都含 ' + tokens.map(esc2).join(' / ');
+    copyText(results.map(r => r.replace(/<[^>]+>/g, '')).join('\n\n'));
+    showToast();
+  }, 30);
+}
+
+// 模式3：给定编码出打乱（复用 bld2-core.codeToScramble + 读回验证）
+function render2x2Code() {
+  const status = $('status'), out = $('output');
+  const raw = ($('twoInputCode').value || '').trim();
+  status.className = 'status';
+  if (!raw) { status.className = 'status err'; status.textContent = '请先填编码，例如 HRCWFO'; return; }
+  if (!ensureBld2()) { status.className = 'status err'; status.textContent = '二阶引擎未加载，请刷新页面重试'; return; }
+  let code = '';
+  try { code = window.Bld2.parseCode(raw).join(''); }
+  catch (e) { status.className = 'status err'; status.textContent = e.message || String(e); return; }
+  if (!code) { status.className = 'status err'; status.textContent = '没识别出编码字母'; return; }
+  setTimeout(() => {
+    let r;
+    try { r = window.Bld2.codeToScramble(code); }
+    catch (e) {
+      status.className = 'status err'; status.textContent = e.message || String(e);
+      out.innerHTML = '<div class="placeholder">生成失败，请换一个编码试试</div>';
+      return;
+    }
+    const seq = (r.moves || []).join(' ');
+    // 读回验证
+    let back = '', verified = false;
+    try { back = window.Bld2.scrambleToCode(seq).code || ''; verified = (back === code); } catch (e) {}
+    out.innerHTML = '<div class="scramble-item"><span class="scramble">' + esc2(seq) + '</span>'
+      + '<span class="formula-block">输入编码 ' + esc2(code) + ' · ' + (r.moves || []).length + ' 步</span></div>'
+      + '<div class="verify-line">读回验证：' + esc2(back || '（失败）')
+      + (verified ? ' <span class="ok">✓ 一致</span>' : ' <span class="bad">✗ 不一致</span>') + '</div>';
+    status.className = verified ? 'status ok' : 'status warn';
+    status.textContent = verified ? '给定编码 ' + code + ' 已生成打乱并读回验证通过' : '已生成打乱，但读回编码与输入不一致';
+    copyText(seq);
+    showToast();
+  }, 30);
+}
+
+function render2x2() {
+  const count = Math.max(1, parseInt($('count').value, 10) || 1);
+  const showNo = $('setNo').value === '1';
+  if (twoMode === 'letters') return render2x2Letters(count, showNo);
+  if (twoMode === 'code') return render2x2Code();
+  return render2x2Param(count, showNo);
+}
+
+// 二阶子模式切换
+document.querySelectorAll('#twoModeTabs .mtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    twoMode = btn.dataset.twoMode;
+    document.querySelectorAll('#twoModeTabs .mtab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('#twoParams .two-pane').forEach(p => { p.hidden = (p.dataset.twoPane !== twoMode); });
+    const tips = {
+      param: '按编码长度与翻色数量出题',
+      letters: '按指定字母批量出题',
+      code: '输入编码反推打乱公式'
+    };
+    $('outputTip').textContent = tips[twoMode] || '';
+  });
+});
+
+// 字母色块表（按字母查所在角位/颜色）
+(function renderTwoAlpha() {
+  const host = $('twoAlpha');
+  if (!host || !window.Bld2) return;
+  try { window.Bld2.buildTables(); } catch (e) {}
+  const B = window.Bld2, html = [];
+  for (let p = 0; p < B.CW.length; p++) {
+    const cls = B.CW[p][0] === B.BUFFER ? ' grp' : '';
+    html.push('<span class="chip' + cls + '" title="' + esc2(B.POSNAME[p]) + '">' + esc2(B.CW[p][0]) + '</span>');
+  }
+  host.innerHTML = '<div>字母 → 角位（<span style="color:var(--brand);font-weight:700">' + esc2(B.CW[B.BUFFER][0]) + '</span> 为缓冲）：</div>' + html.join('');
+})();
+
+// 示例编码按钮
+document.querySelectorAll('.ex2').forEach(btn => {
+  btn.addEventListener('click', () => { $('twoInputCode').value = btn.dataset.code || ''; });
+});
+
 $('puzzleType').addEventListener('change', () => {
   const is2 = $('puzzleType').value === '2x2';
   $('threeParams').style.display = is2 ? 'none' : '';
   $('twoParams').style.display = is2 ? '' : 'none';
+  $('outputTip').textContent = is2 ? '按编码长度与翻色数量出题' : '';
 });
 // 参数框实时回显识别结果：填了区间却识别不出来时当场就能看见，不用等生成
 BldCore.PICK_FIELDS.forEach(f => {
