@@ -261,6 +261,211 @@
     }));
   }
 
+  /* ---------------- 预置牌组：RAZ 启蒙词库（5 岁前），按组拆成独立子牌组 ----------------
+   * 词表来自 data/raz-kids.js（由 scripts/raz-kids/build_raz_kids.py 生成）。
+   * 与旧 raz-aa 牌组的关系：本地只要还残留旧牌组，就按单词把旧卡的 SM-2 调度字段
+   * 与复习记录迁到新卡，迁完删除旧牌组。是否迁移以"本地实际数据"为准（见
+   * ensureRazKidsPresets 里的 hasNew 判据），settings 里的标记只记录最近一次迁移时间。
+   * ------------------------------------------------------------------------- */
+  var RAZK_PREFIX = 'raz-kids';
+  /** 最近一次迁移/清理的时间戳（仅作记录，不作为是否迁移的判据） */
+  var RAZK_MIGRATED_KEY = 'razKidsMigrated_v1';
+  /** 新卡继承旧卡时复制的调度字段（created 不动，保持新卡排序） */
+  var RAZK_INHERIT_FIELDS = [
+    'state', 'step', 'ease', 'interval', 'reps', 'lapses',
+    'due', 'lastReviewed', 'totalTimeMs', 'flags', 'mark'
+  ];
+
+  function razKidsGroups() { return (root.RAZ_KIDS_GROUPS || []).slice(); }
+  function razKidsDeckId(gid) { return RAZK_PREFIX + '-' + gid; }
+
+  /** 新词在旧 raz-aa 词表里对应的键：有 legacyEn 用 legacyEn，否则用 en 本身 */
+  function razKidsOldKeys(w) { return w.legacyEn ? [w.legacyEn] : [w.en]; }
+
+  function buildRazKidsDeck(g, now) {
+    var c = deckCfg();
+    c.dirMode = 'en2zh';   // 单向：英文 → 中文
+    c.heads = [g.id];
+    c.showHint = false;
+    c.dailyNew = 10;       // 适合幼儿：每天最多新学 10 张
+    c.dailyReview = 200;
+    return {
+      id: razKidsDeckId(g.id),
+      name: 'RAZ 启蒙 · ' + g.name,
+      type: RAZ_TYPE,
+      desc: '英文 → 中文（' + g.cat + ' · ' + g.name + '，' + g.count + ' 词，单向认读）',
+      config: c,
+      created: now,
+      _group: g.id,
+      _level: g.level,
+      _cat: g.cat
+    };
+  }
+
+  function buildRazKidsCards(g, now) {
+    var out = [], id = razKidsDeckId(g.id);
+    (root.RAZ_KIDS || []).forEach(function (w) {
+      if (w.group !== g.id) return;
+      var s = SM2.newCard(id + ':en2zh:' + w.en, id, now);
+      out.push(Object.assign(s, {
+        front: w.en, back: w.zh, hint: '', dir: 'en2zh', head: g.id, created: now,
+        emoji: w.emoji || '', img: w.img || '', src: w.src || ''
+      }));
+    });
+    return out;
+  }
+
+  /** 把旧卡的调度进度写到新卡上（只在新卡刚创建时调用，不覆盖已有进度） */
+  function razKidsInherit(card, w, oldByWord) {
+    var keys = razKidsOldKeys(w), old = null, i;
+    for (i = 0; i < keys.length; i++) {
+      if (oldByWord[keys[i]]) { old = oldByWord[keys[i]]; break; }
+    }
+    if (!old) return false;
+    RAZK_INHERIT_FIELDS.forEach(function (k) {
+      if (old[k] !== undefined) card[k] = old[k];
+    });
+    return true;
+  }
+
+  /** 读旧 raz-aa 牌组 / 卡片 / 复习记录；本地没有旧数据时返回 null */
+  function razKidsReadLegacy() {
+    return DB.getDecks().then(function (decks) {
+      var legacyDecks = (decks || []).filter(function (d) {
+        return d && d.id && d.id.indexOf(RAZ_PREFIX + '-') === 0;
+      });
+      if (!legacyDecks.length) return null;
+      return DB.getAllCards().then(function (cards) {
+        var legacyCards = (cards || []).filter(function (c) {
+          return c.deckId && c.deckId.indexOf(RAZ_PREFIX + '-') === 0;
+        });
+        return DB.getReviews().then(function (reviews) {
+          return { decks: legacyDecks, cards: legacyCards, reviews: reviews || [] };
+        });
+      });
+    });
+  }
+
+  function ensureRazKidsPresets() {
+    var now = Date.now();
+    var groups = razKidsGroups();
+    if (!groups.length) return Promise.resolve();
+
+    return DB.getDecks().then(function (decks) {
+      // 新牌组是否已经建过。建过 = 进度早已迁完；此时本地若还残留旧牌组
+      // （多设备云同步把旧数据带回来了），只做清理，不再继承进度 / 迁移复习记录，
+      // 否则复习记录会重复。判据用"本地实际数据"而不是 settings 里的标记，
+      // 因为标记会随云同步走，另一台设备可能标记已设但本地仍是旧数据。
+      var hasNew = (decks || []).some(function (d) {
+        return d && d.id && d.id.indexOf(RAZK_PREFIX + '-') === 0;
+      });
+      return razKidsReadLegacy().then(function (legacy) {
+        return { legacy: legacy, inherit: !!legacy && !hasNew };
+      });
+    }).then(function (ctx) {
+      var legacy = ctx.legacy, inherit = ctx.inherit;
+      // 旧卡索引：单词 → 旧卡（同词多张时取复习次数更多的）
+      var oldByWord = {}, oldIdToWord = {};
+      if (inherit) {
+        legacy.cards.forEach(function (c) {
+          var k = String(c.front || '');
+          oldIdToWord[c.id] = k;
+          var prev = oldByWord[k];
+          if (!prev || (c.reps || 0) > (prev.reps || 0)) oldByWord[k] = c;
+        });
+      }
+      var wordByEn = {};
+      (root.RAZ_KIDS || []).forEach(function (w) { wordByEn[w.group + '\u0000' + w.en] = w; });
+
+      return Promise.all(groups.map(function (g) {
+        var id = razKidsDeckId(g.id);
+        return DB.getDeck(id).then(function (d) {
+          if (d) {
+            return DB.getCards(id).then(function (cards) {
+              var have = {};
+              cards.forEach(function (c) { have[c.id] = 1; });
+              var fresh = buildRazKidsCards(g, now).filter(function (c) { return !have[c.id]; });
+              fresh.forEach(function (c) {
+                var w = wordByEn[g.id + '\u0000' + c.front];
+                if (inherit && w) razKidsInherit(c, w, oldByWord);
+              });
+              // 词表是配图的唯一权威：卡上的 img/emoji 与词表不一致就写回。
+              // 注意不能只判空——旧卡的 img 指向已删除的 data/img/（RAZ 原书截图），
+              // 必须按词表改成 data/img-kids/ 才会换用新图。
+              // 用户自己上传的 data: 内嵌图不动。
+              var emojiByEn = {}, imgByEn = {};
+              (root.RAZ_KIDS || []).forEach(function (w) {
+                if (w.group !== g.id) return;
+                emojiByEn[w.en] = w.emoji || '';
+                imgByEn[w.en] = w.img || '';
+              });
+              var upd = cards.filter(function (c) {
+                var wi = imgByEn[c.front], we = emojiByEn[c.front];
+                var userImg = typeof c.img === 'string' && c.img.indexOf('data:') === 0;
+                return (wi && !userImg && c.img !== wi) || (we && c.emoji !== we);
+              }).map(function (c) {
+                c.emoji = emojiByEn[c.front] || c.emoji || '';
+                if (imgByEn[c.front]) c.img = imgByEn[c.front];
+                return c;
+              });
+              return Promise.all([
+                fresh.length ? DB.putCards(fresh) : null,
+                upd.length ? DB.putCards(upd) : null
+              ]);
+            });
+          }
+          return DB.putDeck(buildRazKidsDeck(g, now)).then(function () {
+            var fresh = buildRazKidsCards(g, now);
+            fresh.forEach(function (c) {
+              var w = wordByEn[g.id + '\u0000' + c.front];
+              if (inherit && w) razKidsInherit(c, w, oldByWord);
+            });
+            return DB.putCards(fresh);
+          });
+        });
+      })).then(function () {
+        if (!legacy) return null;
+
+        // 复习记录迁移：旧 cardId → 旧单词 → 新 cardId
+        var moved = [];
+        if (inherit) {
+          var newIdByOldWord = {};
+          (root.RAZ_KIDS || []).forEach(function (w) {
+            var nid = razKidsDeckId(w.group) + ':en2zh:' + w.en;
+            razKidsOldKeys(w).forEach(function (k) { newIdByOldWord[k] = nid; });
+          });
+          moved = legacy.reviews.filter(function (r) {
+            var word = oldIdToWord[r.cardId];
+            return word && newIdByOldWord[word];
+          }).map(function (r) {
+            var nid = newIdByOldWord[oldIdToWord[r.cardId]];
+            var o = {};
+            for (var k in r) if (k !== 'id') o[k] = r[k];   // 去掉 id，让 IndexedDB 重新自增
+            o.cardId = nid;
+            o.deckId = nid.slice(0, nid.indexOf(':en2zh:'));
+            return o;
+          });
+        }
+        return Promise.all(moved.map(function (r) { return DB.addReview(r); }))
+          .then(function () {
+            // 旧牌组连同旧卡、旧复习记录一并删除
+            return Promise.all(legacy.decks.map(function (d) { return DB.delDeck(d.id); }));
+          })
+          .then(function () {
+            return DB.setSetting(RAZK_MIGRATED_KEY, String(now));
+          });
+      });
+    });
+  }
+
+  function resetRazKidsPreset() {
+    return Promise.all(razKidsGroups().map(function (g) {
+      return DB.getDeck(razKidsDeckId(g.id)).then(function (d) {
+        return d ? DB.delDeck(razKidsDeckId(g.id)) : null;
+      });
+    }));
+  }
+
   /* ---------------- 队列 ---------------- */
   function matchDir(card, mode) {
     if (!mode || mode === 'mix') return true;
@@ -484,6 +689,8 @@
     ensurePresets: ensurePresets, resetPreset: resetPreset,
     ensureRazPresets: ensureRazPresets, resetRazPreset: resetRazPreset,
     razThemes: razThemes, razDeckId: razDeckId,
+    razKidsGroups: razKidsGroups, razKidsDeckId: razKidsDeckId,
+    ensureRazKidsPresets: ensureRazKidsPresets, resetRazKidsPreset: resetRazKidsPreset,
     buildQueue: buildQueue, answer: answer,
     buildMarkDeck: buildMarkDeck, MARK_NAMES: MARK_NAMES,
     todayNewCount: todayNewCount, todayReviewCount: todayReviewCount,

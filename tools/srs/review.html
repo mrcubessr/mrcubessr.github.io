@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/css/site-nav.css">
 <link rel="stylesheet" href="/assets/css/components.css">
 <link rel="stylesheet" href="/assets/css/site-layout.css">
-<link rel="stylesheet" href="/tools/srs/srs.css?v=2.1.1">
+<link rel="stylesheet" href="/tools/srs/srs.css?v=2.2.0">
 <script>(function(){try{var d=document.documentElement,q=location.search;var off=/[?&]glass=off(?:&|$)/.test(q)||localStorage.getItem('mf_glass_on')==='0';d.setAttribute('data-glass',off?'off':'on');var w=localStorage.getItem('mf_glass_wall');d.setAttribute('data-g-wall',(w==='aurora'||w==='aurora-b'||w==='none'||w==='image')?w:'aurora');}catch(e){document.documentElement.setAttribute('data-glass','on');}})();</script>
 <link rel="stylesheet" href="/assets/css/glass.css" data-glass-css>
 <script src="/assets/js/glass-theme.js" defer></script>
@@ -65,9 +65,9 @@
 <script src="js/sm2.js"></script>
 <script src="js/db.js"></script>
 <script src="data/assoc-words.js?v=2.1.4"></script>
-<script src="data/assoc-img-map.js?v=2.1.2"></script>
-<script src="data/raz-aa.js?v=2.1.0"></script>
-<script src="js/app.js?v=2.1.3"></script>
+<script src="data/assoc-img-map.js?v=2.1.3"></script>
+<script src="data/raz-kids.js?v=1.1.0"></script>
+<script src="js/app.js?v=2.2.0"></script>
 <script src="/assets/js/sync-boot.js"></script>
 <script src="js/sync-provider.js"></script>
 <script>
@@ -79,7 +79,44 @@
   var mode = q.get('mode') || '';
   // 配图缓存戳：data/img 下的图片文件名固定，内容更新后必须递增此值，
   // 否则浏览器/GitHub Pages 会继续用旧缓存图（红线上「字节数同≠内容已更新」同理）。
-  var IMG_VER = '20261103';
+  // 2026-12-11：全部配图改 WebP（img-kids / assoc-img），旧 .jpg 路径已下线。
+  var IMG_VER = '20261212';
+  var IS_RAZK = deckId.indexOf('raz-kids-') === 0;
+
+  // 预加载：提前把后面几张卡的配图拉进浏览器缓存，翻卡时直接命中、零等待。
+  // 只预取队列里还剩的前 PRELOAD_AHEAD 张，避免一次性请求整组图片拖慢首屏。
+  var PRELOAD_AHEAD = 3;
+  var preloaded = {};
+  function picUrl(img) {
+    if (!img || img.indexOf('data:') === 0) return '';
+    // 兜底：历史数据（本地 IndexedDB / 云同步的旧卡）里仍指向已下线的 .jpg/.png，
+    // 统一改写成 .webp，否则这些卡会 404 回退成 emoji。
+    var fixed = img.replace(/^(.*\/)([^/?#]+)\.(jpg|jpeg|png)(\?.*)?$/i, function (m, dir, name) {
+      return /(^|\/)(assoc-img|img-kids)\/$/.test(dir) ? dir + name + '.webp' : m;
+    });
+    var src = fixed.charAt(0) === '/' ? fixed
+      : new URL(fixed, location.href.replace(/[^/]*$/, '')).href;
+    if (src.indexOf('?') < 0) src += '?v=' + IMG_VER;
+    return src;
+  }
+  function preloadAhead() {
+    var n = Math.min(PRELOAD_AHEAD, queue.length);
+    for (var i = 0; i < n; i++) {
+      var c = queue[i];
+      if (!c) continue;
+      var list = [c.img, c.frontType === 'image' ? c.frontImg : ''];
+      if (c.backType === 'image' && c.backImg) list.push(c.backImg);
+      else if (window.ASSOC_IMG_MAP && window.ASSOC_IMG_MAP[c.front]) list.push(window.ASSOC_IMG_MAP[c.front]);
+      list.forEach(function (p) {
+        var u = picUrl(p);
+        if (!u || preloaded[u]) return;
+        preloaded[u] = 1;
+        var im = new Image();
+        im.decoding = 'async';
+        im.src = u;
+      });
+    }
+  }
 
   var deck = null, allCards = [], queue = [], relearn = [], sessionIds = [];
   var cur = null, shownAt = 0, answered = 0, correct = 0, sessionStart = Date.now();
@@ -90,14 +127,17 @@
     var isMark = deckId.indexOf('mark:') === 0;
     var mark = isMark ? deckId.slice(5) : '';
     // 自检：RAZ 词表是否加载成功（未加载会导致所有卡无图）
-    if (deckId.indexOf('raz-aa') === 0 && !(window.RAZ_AA && window.RAZ_AA.length)) {
+    if (IS_RAZK && !(window.RAZ_KIDS && window.RAZ_KIDS.length)) {
       document.body.insertAdjacentHTML('afterbegin',
         '<div style="padding:12px 16px;background:#fff3cd;color:#8a6d3b;border-bottom:1px solid #ffe69c">' +
-        '词表未加载（raz-aa.js），请强制刷新（Ctrl+F5）或清缓存重试。' +
+        '词表未加载（raz-kids.js），请强制刷新（Ctrl+F5）或清缓存重试。' +
         '<a href="index.html">返回</a></div>');
       return;
     }
     SRS.ensurePresets().then(function () {
+      // RAZ 启蒙牌组可能被直接打开（书签/分享），这里补一次幂等建组
+      return IS_RAZK ? SRS.ensureRazKidsPresets() : null;
+    }).then(function () {
       // 虚拟牌组：跨所有联想词字母组收集某标记色的卡（用于"按标记练习"），默认反复练习
       if (isMark) {
         return SRS.buildMarkDeck(mark).then(function (md) {
@@ -149,13 +189,13 @@
     // 统一转绝对路径：避免在不同层级的页面（index.html / review.html）
     // 解析相对路径时产生歧义，导致图片 404。data: 内嵌图（用户上传的 base64）直接当 src
     var isData = img.indexOf('data:') === 0;
-    var src = isData ? img
-      : (img.charAt(0) === '/' ? img
-        : new URL(img, location.href.replace(/[^/]*$/, '')).href);
+    var src = isData ? img : picUrl(img);
     if (!isData && src.indexOf('?') < 0) { src += '?v=' + IMG_VER; }   // 图片内容更新后靠这个绕缓存
     i.src = src;
     i.alt = '';
     i.loading = 'eager';
+    i.decoding = 'async';
+    i.fetchPriority = 'high';
     i.onerror = function () { showEmoji(el, emoji); };   // 图 404 时回退 emoji
     el.appendChild(i);
     el.style.display = 'block';
@@ -241,6 +281,7 @@
 
     buildGrades();
     updateProg();
+    preloadAhead();
   }
 
   /* ---------- 4 档评分按钮 ---------- */

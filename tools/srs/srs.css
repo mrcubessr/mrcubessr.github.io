@@ -239,6 +239,18 @@
 .srs-deck--raz { border-left: 4px solid #e8590c; }
 .srs-deck--custom { border-left: 4px solid var(--line-2); }
 
+/* ---------- RAZ 启蒙词库：第一阶 / 第二阶分段 ---------- */
+.srs-razsec { margin-bottom: 26px; }
+.srs-razsec__title {
+  margin: 0 0 10px; padding-left: 10px;
+  border-left: 4px solid #e8590c;
+  font-size: 15px; font-weight: 700; color: var(--fg); line-height: 1.4;
+}
+.srs-razsec__title small {
+  margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- 折叠分组（三盲联想词按字头） ---------- */
 .srs-group { margin-bottom: 18px; border: 1px solid var(--line); background: var(--surface); border-radius: 0; }
 .srs-group__head {
