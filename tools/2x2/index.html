@@ -200,6 +200,13 @@
             font-weight: bold;
             color: var(--fg);
         }
+
+        .dup-note {
+            font-size: 13px;
+            color: var(--brand);
+            margin: 0 0 14px;
+            line-height: 1.6;
+        }
         
         /* 角块编码认读练习样式 */
         .hexagons-container {
@@ -532,23 +539,58 @@
             const formulaContainer = document.getElementById('formulaContainer');
             const hexagonContainer = document.getElementById('hexagonContainer');
             
-            // 生成符合规则的随机公式
+            // 生成符合规则的随机公式（保留：单个编码仍按随机排列）
             function generateFormula(letters) {
                 // 确保前三个字母不重复
                 let firstThree = [];
                 let availableLetters = letters.split('');
-                
+
                 for (let i = 0; i < 3; i++) {
                     const randomIndex = Math.floor(Math.random() * availableLetters.length);
                     firstThree.push(availableLetters[randomIndex]);
                     availableLetters.splice(randomIndex, 1);
                 }
-                
+
                 // 第四位是前三个字母的中间字母
                 const middleIndex = 1; // 因为前三个字母，中间的是索引1
                 const fourthLetter = firstThree[middleIndex];
-                
+
                 return firstThree.join('') + fourthLetter;
+            }
+
+            // 枚举某组字母能组成的全部唯一编码（3 个不同字母 → 6 种排列）
+            // 规则与 generateFormula 一致：第 4 位 = 前 3 位的中间字母
+            function allCodesOf(letters) {
+                const cs = letters.split('');
+                const out = [];
+                for (let a = 0; a < cs.length; a++)
+                    for (let b = 0; b < cs.length; b++)
+                        for (let c = 0; c < cs.length; c++) {
+                            if (a === b || b === c || a === c) continue;
+                            out.push(cs[a] + cs[b] + cs[c] + cs[b]);
+                        }
+                return out;
+            }
+
+            // 洗牌（Fisher-Yates）
+            function shuffle(arr) {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            // 从选中字母组构造去重编码池，洗牌后按顺序无放回抽取，保证同一页不出现两道相同题
+            function buildUniquePool(letterGroups, want) {
+                const seen = Object.create(null);
+                letterGroups.forEach(function (g) {
+                    allCodesOf(g).forEach(function (code) { seen[code] = true; });
+                });
+                const pool = shuffle(Object.keys(seen));
+                // want 超过唯一编码总数时无法做到全不重复，返回实际可出数量
+                return pool.slice(0, Math.min(want, pool.length));
             }
             
             // 生成角块编码认读练习
@@ -638,48 +680,58 @@
                 
                 // 如果有公式选项，生成公式练习
                 if (formulaOptions.length > 0) {
+                    // 构造去重编码池并洗牌：同一页内每道题都不同（例如不会出现两个 STRT）
+                    const pool = buildUniquePool(formulaOptions, 10);
+                    if (!pool.length) {
+                        formulaContainer.innerHTML = '<p>这些字母组合无法生成有效编码，请换一组</p>';
+                        return;
+                    }
+
+                    // 提示：只选 1 组时最多 6 种唯一编码，出不满 10 道
+                    if (pool.length < 10) {
+                        const note = document.createElement('p');
+                        note.className = 'dup-note';
+                        note.textContent = `当前只选了 ${formulaOptions.length} 组字母，最多只能出 ${pool.length} 道不重复的题（多选几组可出满 10 道）。`;
+                        formulaContainer.appendChild(note);
+                    }
+
                     // 创建两列
                     const leftColumn = document.createElement('div');
                     leftColumn.className = 'formula-column';
-                    
+
                     const rightColumn = document.createElement('div');
                     rightColumn.className = 'formula-column';
-                    
-                    // 生成10个公式，分别放入两列
-                    for (let i = 1; i <= 10; i++) {
+
+                    // 按去重池顺序出题（无放回），左右两列按实际数量均分
+                    const total = pool.length;
+                    const leftCount = Math.ceil(total / 2);
+                    for (let i = 0; i < total; i++) {
                         const lineDiv = document.createElement('div');
                         lineDiv.className = 'formula-line';
-                        
+
                         const lineNumber = document.createElement('span');
                         lineNumber.className = 'line-number';
-                        lineNumber.textContent = `${i}.`;
-                        
+                        lineNumber.textContent = `${i + 1}.`;
+
                         const formulaSpan = document.createElement('span');
                         formulaSpan.className = 'formula';
-                        
-                        // 从选中的选项中随机选择一个
-                        const randomOptionIndex = Math.floor(Math.random() * formulaOptions.length);
-                        const selectedLetters = formulaOptions[randomOptionIndex];
-                        
-                        // 生成公式
-                        formulaSpan.textContent = generateFormula(selectedLetters);
-                        
+                        formulaSpan.textContent = pool[i];
+
                         lineDiv.appendChild(lineNumber);
                         lineDiv.appendChild(formulaSpan);
-                        
-                        // 前5个放入左列，后5个放入右列
-                        if (i <= 5) {
+
+                        if (i < leftCount) {
                             leftColumn.appendChild(lineDiv);
                         } else {
                             rightColumn.appendChild(lineDiv);
                         }
                     }
-                    
+
                     const formulaGrid = document.createElement('div');
                     formulaGrid.className = 'formula-container';
                     formulaGrid.appendChild(leftColumn);
                     formulaGrid.appendChild(rightColumn);
-                    
+
                     formulaContainer.appendChild(formulaGrid);
                 }
             });
